@@ -2,13 +2,13 @@
 
 An art piece: twelve AI players and one conductor perform excerpts from ten classical pieces in your browser.
 
-**See and hear it: https://joshrabinowitz.github.io/Orchestron/**
+**See and hear it:** [joshrabinowitz.github.io/Orchestron](https://joshrabinowitz.github.io/Orchestron/)
 
 [![The orchestra pit, with twelve players, a conductor, and the play bar](docs/screenshot.png)](https://joshrabinowitz.github.io/Orchestron/)
 
 ## What it does
 
-Each player rearranges the melody by their own rule. The violin can't leave a long note alone, the cello always arrives a little late, and the oboe plays exactly what is written.
+Each player changes their own part by their own rule. The violin can't leave a long note alone, the cello always arrives a little late, and the oboe plays exactly what is written.
 
 - **Players:** tap one to hear them alone.
 - **Conductor:** tap to change the tempo.

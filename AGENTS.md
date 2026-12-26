@@ -1,8 +1,10 @@
 # AGENTS.md: Orrrchestra
 
-Orrrchestra is an iPhone app. We design it first, then build it.
+Orrrchestra is a website: twelve AI players and one conductor perform classical
+excerpts. It is an art piece. Background: `CONTEXT1.md`
 
-Current phase: design (update this line when the phase changes)
+Current phase: build. The site is live at https://joshrabinowitz.github.io/Orchestron/
+(update this line when the phase changes)
 
 ## Superpowers
 
@@ -12,17 +14,17 @@ imitate them from memory. Load a skill before doing the work it covers.
 
 Instructions from the user and this file take precedence over skills.
 
-## Phase 1: Design
+## Designing a major feature
 
-1. `superpowers:brainstorming`: work out what the app is and why, compare
-   approaches, and write the design doc.
+1. `superpowers:brainstorming`: work out what the feature is and why,
+   compare approaches, and write the design doc.
 2. The user approves the design doc.
 3. `superpowers:writing-plans`: turn the approved design into a plan.
 
-No app code, Xcode project, or dependencies until the design doc is approved.
+No feature code or dependencies until the design doc is approved.
 Throwaway spikes are fine if the user agrees to them; label them as throwaway.
 
-## Phase 2: Build
+## Building
 
 - Isolate the work: `superpowers:using-git-worktrees`
 - Execute the plan: `superpowers:subagent-driven-development` or
@@ -38,10 +40,24 @@ user rather than quietly diverging from it.
 
 ## Where things go
 
+- Page, styles, and code: `index.html`
+- Music, one file per piece: `songs/` (sources and licenses: `songs/README.md`)
+- Recorded instruments: `sounds/` (source and license: `sounds/README.md`)
+- README image: `docs/screenshot.png` (retake it after a big visual change)
 - Design docs: `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
 - Plans: `docs/superpowers/plans/YYYY-MM-DD-<topic>.md`
 
 ## Tech stack and commands
 
-Not decided yet. Once the design is approved, record here: minimum iOS version,
-UI framework, dependencies, and the exact build, test, and lint commands.
+- Plain HTML, CSS, and JavaScript, with SVG and the Web Audio API. No
+  dependencies, build step, linter, or automated tests.
+- Run: `open index.html`. It must keep working from a folder, without a server,
+  so load data with `<script>` tags, not `fetch`.
+- Deploy: push to `main`. GitHub Pages publishes it within a few minutes.
+- Check changes at desktop and phone widths, and play at least one piece.
+
+## Content rules
+
+- Use only music and recordings we may publish, and credit them in the folder's
+  README. `songs/moonlight.js` and `songs/air.js` must stay CC BY-SA 4.0.
+- Label made-up content, such as the rehearsal numbers, as made up.

@@ -1,49 +1,44 @@
 # Orrrchestra: context as of 2026-12-26
 
-Phase: design, still brainstorming. There is no design doc yet and no app code.
-Workflow rules are in `AGENTS.md`.
+What it does and how to use it: `README.md`. Workflow rules: `AGENTS.md`.
 
 ## The concept (from the user's chat with a friend)
 
-There's an orchestra pit, 
-
-An  art idea about an orchestra of AI musicians, led by a conductor. 
-This is an art piece.
+An art piece about an orchestra of AI musicians in an orchestra pit, led by a
+conductor.
 
 - Musicians: each instrument is played by its own entity, with its own style,
   training, and special skills. Entities might create their own look.
-
-- There is an advanced Entity that is the Conductor, we plan 
-  to add a human conductor concept later.
-
+- Conductor: an advanced entity. A human conductor may come later.
 - Arc: rehearsals refine a piece, then it is performed.
+- Music: well-known public domain classics. The players embellish, subtract, and
+  improvise, based on the piece and on their own and the composer's desires,
+  skills, and styles.
+- Wrong notes: players should be able to notice off notes in the source, sometimes
+  play them, and decide whether to keep or drop the changes. The conductor may get
+  involved in any aspect of changing the music.
+- Look: an orchestra pit, possibly 3D. Each player has a music stand and appears at
+  their seat as a projection. Other ideas: TV screens (Nam June Paik), projections
+  on flat or player-shaped surfaces, a mannequin with a projected moving face
+  (Laurie Anderson), or small multiples like a massive zoom call (Tufte).
 
-- Music: we suggest it starts from public domain MIDI of well-known classics. The bots
-  embellish, subtract, and improvise, based on the piece and on the bots' and
-  composer's desires, skills, and styles.
+## Decisions so far
 
-- The players should be able to detect off notes in the midi files in 
-  addition to sometimes playing them and deciding to keep or drop the changes. 
-  The conductor may also get involved in any aspectof changing the music. 
+- Platform: a website, expected to get about half its traffic from phones.
+- Look: the user's website mockup, with the artwork later redrawn in more detail.
+- Improvisation: musical rules plus personality, not a generative AI model.
 
-- Look: an orchestra pit, possibly 3D. Each player has a music stand and appears
-  at their seat as a projection. Other ideas raised: for the AI, TV screens 
-  (Nam June Paik), flat surfaces with projections, player-shaped surfaces, 
-  perhaps a mannequin with a projected moving face (Laurie Anderson). 
-  It could also all be on one screen, or a series of small multiples like a massive
-  zoom call (Tufte).
+## What exists and what does not
 
-Other proposals:
+- Built: the pit, twelve players with their own parts and habits, tempo and
+  intensity controls, style sliders, four zooms, and ten pieces.
+- Recorded instruments: violin, cello, and horn, as a trial. The other nine are
+  synthesized, awaiting the user's verdict on the trial.
+- Only illustrated, not real: the rehearsals, the arguments, and the wrong notes.
+  Players do not yet listen to each other or change between performances.
+- Not started: a human conductor, 3D, and projections.
 
-- Play music live, note by note, so bots can respond to the conductor.
-
-- Improvise with musical rules plus bot personality, not a generative AI model.
-
-- Platform: Website.
-
-- The friend was still thinking about what the player controls.
-
-### Pieces (hand-picked by the user)
+## Pieces (hand-picked by the user)
 
 1. In the Hall of the Mountain King, Grieg (the theme)
 2. Toccata and Fugue in D minor, Bach
@@ -56,59 +51,6 @@ Other proposals:
 9. Flight of the Bumblebee, Rimsky-Korsakov
 10. Symphony No. 7, Allegretto, Beethoven
 
-Music notes:
-- A MIDI file can have its own copyright even when the composition is public
-  domain. Check each file or make our own.
-- 2, 3, 5, and 6 are solo keyboard pieces and need orchestral arrangements.
-- Star Wars and Talking Heads were mentioned but need licenses. Proposed: leave
-  them out of the first version.
-
-## Toolkits we thought related to only iphone. (proposals; the user has not chosen any)
-
-GitHub licenses and activity were checked 2026-12-26. Nothing has been built or
-tested.
-
-Proposed core:
-- Godot (MIT): game engine. 4.8 is current.
-- sfizz (BSD-2): plays sampled instruments. Needs a connector to Godot.
-- VSCO 2 Community Edition (CC0): orchestral samples. Archived.
-
-Proposed helpers:
-- LimboAI (MIT): bot behavior
-- Phantom Camera (MIT): camera moves
-- godot-midi (MIT): MIDI file reading
-- music21 (BSD-3): score analysis on the Mac, not the phone
-- Mutopia: scores. Check each piece's license.
-- GUT: Godot tests. GitHub reports no license; check it.
-
-Only if the design needs them:
-- MediaPipe (Apache-2.0): conducting by camera
-- Dialogue Manager (MIT): musicians that talk
-- godot-vrm (check license): VRM avatars
-- Verovio (LGPL-3.0): sheet music on the stands
-- SwiftGodotKit (MIT): Godot inside a Swift app
-
-Advised against:
-- OctopusKit: unmaintained and 2D only. Its author moved to Godot.
-- Magenta RealTime: real-time use is documented for Apple Silicon Macs, not
-  iPhones.
-- NobodyWho: its Godot version has no iOS export.
-- Sonatina Symphonic Orchestra: origin of some samples is unknown.
-- FluidSynth: LGPL is awkward for App Store apps.
-- Bevy: code-first Rust, a poor fit for an art-led project.
-- AudioKit is a good choice only if we go all-Swift instead of Godot.
-
-
-Godot on iOS (from its docs):
-- Exports an Xcode project, which needs macOS and Xcode.
-- The iOS simulator supports only the Compatibility renderer.
-- C# export to iOS is experimental.
-- Its docs advise against GDScript for real-time audio generation, for
-  performance reasons.
-
-## Next steps
-
-1. Answer open questions 1 and 2, then cover the topics in 3.
-2. Compare approaches and have the user pick one.
-3. Write the design doc in `docs/superpowers/specs/` and get it approved.
-4. Write the plan with `superpowers:writing-plans`.
+An edition or MIDI file can have its own copyright even when the composition is
+public domain, so check each source. Star Wars and Talking Heads were mentioned but
+need licenses, so they are left out.
