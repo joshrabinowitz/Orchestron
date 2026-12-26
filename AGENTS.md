@@ -43,6 +43,8 @@ user rather than quietly diverging from it.
 - Page, styles, and code: `index.html`
 - Music, one file per piece: `songs/` (sources and licenses: `songs/README.md`)
 - Recorded instruments: `sounds/` (source and license: `sounds/README.md`)
+- Scripts that build those two folders: `tools/`. Edit the scripts, not the
+  generated `.js` files.
 - README image: `docs/screenshot.png` (retake it after a big visual change)
 - Design docs: `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
 - Plans: `docs/superpowers/plans/YYYY-MM-DD-<topic>.md`
@@ -53,6 +55,9 @@ user rather than quietly diverging from it.
   dependencies, build step, linter, or automated tests.
 - Run: `open index.html`. It must keep working from a folder, without a server,
   so load data with `<script>` tags, not `fetch`.
+- Rebuild the music: `python3 tools/songs.py`
+- Rebuild the recordings (Mac only): `python3 tools/sounds.py`. The files change
+  slightly on every run because they contain timestamps.
 - Deploy: push to `main`. GitHub Pages publishes it within a few minutes.
 - Check changes at desktop and phone widths, and play at least one piece.
 
