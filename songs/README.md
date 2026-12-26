@@ -1,0 +1,16 @@
+# Songs
+
+Each file holds one part per player, as excerpts converted from free scores. The players' embellishments are added in the browser.
+
+| File | Source | License | What we changed |
+|---|---|---|---|
+| `grieg.js` | [Mutopia: Dans l'antre du roi de la montagne](https://www.mutopiaproject.org/ftp/GriegE/O46/Dans_l_antre_du_roi_de_la_montagne/) | CC0 | Piano score, orchestrated |
+| `toccata.js` | [Mutopia: Toccata and Fugue](https://www.mutopiaproject.org/ftp/BachJS/BWV565/ToccataFugue/) | CC0 | Organ score, orchestrated |
+| `elise.js` | [Mutopia: Für Elise](https://www.mutopiaproject.org/ftp/BeethovenLv/WoO59/fur_Elise_WoO59/) | CC0 | Piano score, orchestrated |
+| `fifth.js` | [Mutopia: Symphony No. 5, 1st movement](https://www.mutopiaproject.org/ftp/BeethovenLv/O67/Symphony5_1/) | CC0 | Full score; trombone plays second violin |
+| `moonlight.js` | [Mutopia: Sonata No. 14](https://www.mutopiaproject.org/ftp/BeethovenLv/O27/moonlight/), typeset by Stewart Holmes | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Piano score, orchestrated |
+| `gymnopedie.js` | [Mutopia: Gymnopédie No. 1](https://www.mutopiaproject.org/ftp/SatieE/gymnopedie_1/) | CC0 | Piano score, orchestrated |
+| `nachtmusik.js` | [Mutopia: Eine kleine Nachtmusik, 1st movement](https://www.mutopiaproject.org/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/) | CC0 | String parts; winds and brass added |
+| `air.js` | [Mutopia: Air, BWV 1068](https://www.mutopiaproject.org/ftp/BachJS/BWV1068/bach-air/), typeset by jeff covey | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | String parts; winds and brass added |
+| `bumblebee.js` | Melody entered by hand | Public domain melody | Accompaniment and form are ours |
+| `seventh.js` | [Mutopia: Symphony No. 7, 2nd movement](https://www.mutopiaproject.org/ftp/BeethovenLv/O92/Symphony7_2/) | CC0 | Full score; trombone plays second violin |

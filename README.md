@@ -1,6 +1,6 @@
 # Orrrchestra
 
-An art piece: twelve AI players and one conductor perform short classical openings in your browser.
+An art piece: twelve AI players and one conductor perform excerpts from ten classical pieces in your browser.
 
 **See and hear it: https://joshrabinowitz.github.io/Orchestron/**
 
@@ -19,11 +19,13 @@ Each player rearranges the melody by their own rule. The violin can't leave a lo
 
 ## How it works
 
-Everything is in one file: `index.html`. It needs no build step, libraries, or server, so you can also download it and open it in a browser.
+The page is `index.html`, with the music in `songs/` and recorded instruments in `sounds/`. It needs no build step, libraries, or server, so you can also download the folder and open the page in a browser.
 
-The players follow musical rules plus personality, not a generative AI model. The sound is synthesized live with the Web Audio API, and the pit is drawn in SVG.
+The players follow musical rules plus personality, not a generative AI model. Each starts from a written part and changes it by their own habits. The violin, cello, and horn use recordings; the rest are synthesized live with the Web Audio API. The pit is drawn in SVG.
 
-The melodies are lightly arranged openings. The rehearsal numbers and arguments on the page are made up, and the world styles are sketches, not the real traditions.
+The notes come from free editions, mostly by the [Mutopia Project](https://www.mutopiaproject.org/), and were orchestrated for these twelve players where needed. Two song files are CC BY-SA 4.0: see `songs/README.md`. The recordings are CC0: see `sounds/README.md`.
+
+The rehearsal numbers and arguments on the page are made up, and the world styles are sketches, not the real traditions.
 
 ## Project notes
 
