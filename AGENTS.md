@@ -56,7 +56,7 @@ user rather than quietly diverging from it.
   generated `.js` files.
 - Concept and the user's decisions: `CONCEPT.md`. Replace outdated decisions; don't
   keep a diary.
-- What changed in each version: `CHANGELOG.md` (see Versions)
+- What changed in each semantic version: `CHANGELOG.md` (see Versions)
 - README image: `docs/screenshot.png` (retake it after a big visual change)
 - Design docs: `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
 - Plans: `docs/superpowers/plans/YYYY-MM-DD-<topic>.md`
@@ -73,6 +73,8 @@ user rather than quietly diverging from it.
   slightly on every run because they contain timestamps.
 - Deploy: push to `main`. GitHub Pages publishes it within a few minutes.
 - Check changes at desktop and phone widths, and play at least one piece.
+- Run one headless Chrome at a time, always close it, and check for leftovers afterward. How, and why:
+  `CHROME-OVERLOAD.md`
 
 ## Versions
 
@@ -83,9 +85,9 @@ user rather than quietly diverging from it.
 - Raise the middle number only for a major change, and reset the third to 0. If unsure,
   it isn't major.
 - The first number stays 0 until the user calls the piece finished.
-- Keep a `CHANGELOG.md`, newest version first. Add each change a visitor would see or hear under
-  "Unreleased", in plain words, in the same commit as the change. When publishing, rename that
-  heading to the new version and date.
+- Keep a `CHANGELOG.md` (create it if it's missing), with one section per semantic version, newest first.
+  Add each change a visitor would see or hear under "Unreleased", in plain words, in the same commit as the
+  change. When publishing, rename that heading to the new version and date.
 - Commit and PR titles: put the version before the slug, like `Add chairs v0.1.0 (slug)`.
 
 ## Content rules
