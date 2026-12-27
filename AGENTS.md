@@ -84,6 +84,8 @@ It has 4 cores and 8 GB, and one test Chrome can use more than a core and about 
 - Add `--still` to any check that doesn't look at the drawing.
 - Put several small checks in one script, and keep it under a minute.
 - When giving work to a subagent, tell it these rules, and don't run your own checks while it runs its own.
+- Never do anything that makes the Mac ask for local network access: no local web servers, no local network
+  addresses, no looking for devices. Test the file itself, or the published page.
 - Afterward, check for leftovers. Never use `pkill Chrome`: it closes the user's own windows.
 - Don't open the page for the user more than once per round of changes: an open tab keeps animating.
 
