@@ -32,6 +32,7 @@ conductor.
   bar or note views, because nobody will look at MIDI sequences. The Grieg sounds good.
 - Then: a slower Toccata with a natural swing, and intensity cut to half, so the styles
   and world sliders do more of the work.
+- Clicking a player in the pit urges them to change their style.
 - Pieces never end early unless the listener chooses to, so they are complete scores or
   movements, not excerpts. Exception: the Bumblebee, whose form is ours.
 

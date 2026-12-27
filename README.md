@@ -10,7 +10,7 @@ An art piece: twelve AI players and one conductor perform ten classical pieces i
 
 Each player changes their own part by their own rule. The violin can't leave a long note alone, the cello always arrives a little late, and the oboe plays exactly what is written.
 
-- **Players:** tap one to hear them alone.
+- **Players:** tap one in the pit to urge them into a new style. Tap their card, further down, to hear them alone.
 - **Conductor:** tap to change the tempo.
 - **Shape:** every piece starts with its own, an arch for each phrase, tallest where the music peaks. Draw your own to change how intense the music gets: higher is louder, faster, and fuller.
 - **Style:** mix in jazz, swing, avant-garde, or musical traits from twelve world regions.
