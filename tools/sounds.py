@@ -3,12 +3,13 @@
 Run on a Mac (it uses afconvert): python3 tools/sounds.py [output folder, default sounds/]
 
 To add an instrument, add its recordings to L below, then its volume to LOUD in index.html.
+The two singers are cut from longer recordings: see VOICES.
 Resolve any line marked <<<CHECK: the measured pitch disagrees with the file's label.
 """
-import sys,os,json,subprocess,urllib.parse,wave,array,math,base64,re
+import sys,os,io,json,subprocess,urllib.parse,urllib.request,zipfile,random,statistics,wave,array,math,base64,re
 HERE=os.path.dirname(os.path.abspath(__file__));S=os.path.join(HERE,'cache')
 OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(HERE,'..','sounds')
-for d in('vsco','work'):os.makedirs(f'{S}/{d}',exist_ok=True)
+for d in('vsco','work','voices'):os.makedirs(f'{S}/{d}',exist_ok=True)
 V='Strings/Solo Violin/';C='Strings/Cello Section/';H='Brass/F Horn/'
 L={'Violin':{'sus':[V+f'Arco Vib/LLVln_ArcoVib_{n}_f.wav' for n in'C4 G4 C5 E5 A5 C6 E6 A6'.split()],
  'pz':[V+f'Pizz/LLVln_Pizz_{n}_f_RR1.wav' for n in'G4 C5 E5 A5 E6'.split()],
@@ -51,7 +52,6 @@ def job(a):
     pk=max(map(abs,x));st=next(i for i,v in enumerate(x) if abs(v)>pk*(.06 if kind=='sus' else .1));x=x[max(0,st-130):][:int(44100*LEN[kind])]
     if kind=='hit':n=re.search(r'Timpani(\d)',p)[1];return finish(x,kind,b,ins,n,DRUM[n],0)
     # pitch: autocorrelation at 22 kHz on the steady part
-    import statistics
     ms=[]
     for T in ([.35,.55,.75,.95,1.15,1.35,1.55,1.75,1.95,2.15,2.35] if kind=='sus' else [.06]):
         o=int(44100*T);y=[(x[i]+x[i+1])/2 for i in range(o,min(len(x)-1,o+9000),2)];n=len(y)//2;e0=sum(v*v for v in y[:n])
@@ -74,12 +74,54 @@ def finish(x,kind,b,ins,name,midi,dc):
     w2=f'{S}/work/{b}_t.wav';f=wave.open(w2,'wb');f.setnchannels(1);f.setsampwidth(2);f.setframerate(44100);f.writeframes(x.tobytes());f.close()
     m4=f'{S}/work/{b}.m4a';subprocess.run(['afconvert','-f','m4af','-d','aac','-b','72000',w2,m4],check=True)
     return ins,kind,name,midi,dc,base64.b64encode(open(m4,'rb').read()).decode()
+# The singers: one VocalSet singer each, on a plain "oo" without vibrato. [file, start and end of the steady part, in seconds]
+VOCALSET='https://zenodo.org/api/records/1193957/files/VocalSet.zip/content'
+VOICES={'Soprano':('female5','f5',[('arpeggios',.5,1.34),('arpeggios',1.46,2.3),('arpeggios',2.42,3.32),('long',6.5,10.2),('long',12.43,14.65)]),
+ 'Baritone':('male8','m8',[('long',.5,2.72),('arpeggios',4.52,5.36),('arpeggios',2.12,2.78),('long',3.26,5.84),('long',6.2,8.47)])}
+class Remote(io.RawIOBase): # read a few files from the 2 GB zip without downloading it all
+    def __init__(s):
+        with urllib.request.urlopen(urllib.request.Request(VOCALSET,headers={'Range':'bytes=0-0'}),timeout=60) as r:s.url=r.geturl();s.n=int(r.headers['Content-Range'].split('/')[1])
+        s.p=0
+    def seekable(s):return True
+    def readable(s):return True
+    def tell(s):return s.p
+    def seek(s,o,w=0):s.p=o+(0,s.p,s.n)[w];return s.p
+    def readinto(s,b):
+        if s.p>=s.n:return 0
+        with urllib.request.urlopen(urllib.request.Request(s.url,headers={'Range':f'bytes={s.p}-{min(s.n,s.p+len(b))-1}'}),timeout=60) as r:d=r.read()
+        b[:len(d)]=d;s.p+=len(d);return len(d)
+def vocalset():
+    z=None
+    for who,k,_ in VOICES.values():
+        for kind in('long','arpeggios'):
+            to=f'{S}/voices/{k}_{kind}.wav'
+            if os.path.exists(to):continue
+            z=z or zipfile.ZipFile(io.BufferedReader(Remote(),1<<20));folder='long_tones' if kind=='long' else kind
+            n=[n for n in z.namelist() if f'/{who}/{folder}/straight/' in n and n.endswith('_u.wav') and '__MACOSX' not in n];assert len(n)==1,n
+            open(to,'wb').write(z.read(n[0]))
+def voice(a):
+    ins,k,(kind,t0,t1)=a;R=44100;f=wave.open(f'{S}/voices/{k}_{kind}.wav');assert (f.getframerate(),f.getnchannels(),f.getsampwidth())==(R,1,2)
+    f.setpos(int((t0+.06)*R));x=list(array.array('h',f.readframes(int((t1-t0-.1)*R))));N=len(x)
+    # even out the loudness, so repeats don't pulse
+    q=[0];[q.append(q[-1]+v*v) for v in x];h=R//12;x=[v/math.sqrt((q[min(N,i+h)]-q[max(0,i-h)])/(min(N,i+h)-max(0,i-h))+1)*3000 for i,v in enumerate(x)]
+    # pitch: the median of short measurements
+    ms=[]
+    for o in range(0,N-6000,2200):
+        y=x[o:o+6000];n=3000;c={g:sum(y[i]*y[i+g] for i in range(0,n,3)) for g in range(55,480)};top=max(c.values());g=next(g for g in range(56,479) if c[g]>.93*top and c[g]>=c[g-1] and c[g]>=c[g+1])
+        a,b,d=c[g-1],c[g],c[g+1];ms.append(69+12*math.log2(R/(g+(a-d)/(2*(a-2*b+d)))/440))
+    midi=statistics.median(ms)
+    # 7 seconds, longer than any note they sing: overlap pieces of the steady part, each lined up with the wave before it
+    X=int(.14*R);G=min(int(.7*R),int(N*.75));per=int(R/(440*2**((midi-69)/12)))+2;rnd=random.Random(k+kind);out=x[:G]
+    while len(out)<7*R:
+        tail=out[-X:];p=rnd.randrange(0,N-G-per);p+=max(range(per),key=lambda s:sum(tail[i]*x[p+s+i] for i in range(0,X,5)))
+        out[-X:]=[tail[i]*(1-i/X)+x[p+i]*i/X for i in range(X)];out+=x[p+X:p+G]
+    NN='C C# D D# E F F# G G# A A# B'.split();r=round(midi);return finish(out[:7*R],'sus',f'voice_{ins}_{r}',ins,NN[r%12]+str(r//12-1),midi,0)
 jobs=[(i,k,p) for i,d in L.items() for k,v in d.items() for p in v]
 from concurrent.futures import ProcessPoolExecutor
 if __name__=='__main__':
-    with ProcessPoolExecutor(6) as ex:R=list(ex.map(job,jobs))
+    vocalset()
+    with ProcessPoolExecutor(6) as ex:V_=ex.map(voice,[(i,k,c) for i,(_,k,cs) in VOICES.items() for c in cs]);R=list(ex.map(job,jobs));V_=list(V_)
     os.makedirs(OUT,exist_ok=True)
-    import statistics
     lab=lambda n:12*int(n[-1])+12+NC[n[:-1]]
     off={}
     for i,k,n,m,dc,b in R:
@@ -92,3 +134,6 @@ if __name__=='__main__':
                 o.setdefault(k,[]).append([round(m,2),b]);print(ins,k,n,'measured %.2f'%m,'off label by %+.0f cents'%(dc*100),'<<<CHECK' if abs(dc)>.6 else '')
         t=f'(window.SND=window.SND||{{}}).{ins}={json.dumps(o,separators=(",",":"))};window.gotSound&&gotSound("{ins}");\n'
         open(f'{OUT}/{ins.lower()}.js','w').write(t);print(ins,len(t)//1024,'KB')
+    for ins in VOICES:
+        o=sorted([round(m,2),b] for i,k,n,m,dc,b in V_ if i==ins);print(ins,'measured',[m for m,b in o])
+        open(f'{OUT}/{ins.lower()}.js','w').write(f'/* From VocalSet by Wilkins, Seetharaman, Wahl, and Pardo, CC BY 4.0, https://doi.org/10.5281/zenodo.1193957. Changed: see README.md */\n(window.SND=window.SND||{{}}).{ins}={json.dumps(dict(sus=o),separators=(",",":"))};window.gotSound&&gotSound("{ins}");\n')

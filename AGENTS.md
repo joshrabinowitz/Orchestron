@@ -1,6 +1,6 @@
 # AGENTS.md: Orrrchestra
 
-Orrrchestra is a website: fifteen AI players and one conductor perform classical
+Orrrchestra is a website: fifteen AI players, two singers, and one conductor perform classical
 pieces. It is an art piece. Concept and decisions: `CONCEPT.md`
 
 Current phase: build. The site is live at https://joshrabinowitz.github.io/Orchestron/
@@ -80,4 +80,5 @@ user rather than quietly diverging from it.
 
 - Use only music and recordings we may publish, and credit them in the folder's
   README. `songs/moonlight.js` and `songs/air.js` must stay CC BY-SA 4.0.
+- Keep the VocalSet credit (CC BY 4.0) in the page footer, `sounds/README.md`, and both voice files.
 - Label made-up content as made up.

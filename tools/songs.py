@@ -1,4 +1,4 @@
-"""Build songs/*.js: download the free scores, then give each of the fifteen players a part.
+"""Build songs/*.js: download the free scores, then give each of the fifteen players and two singers a part.
 
 Run: python3 tools/songs.py [output folder, default songs/]
 
@@ -49,6 +49,37 @@ def roots(voices,L,w):
         best=max(((h[r]*1.2+max(h[(r+q)%12]*1.0 for q in[t])+h[(r+7)%12]*.8+h[(r+10)%12]*.3+(.35*sum(h) if r==low%12 else 0),r,t) for r in range(12) for t in(3,4)))
         last=(best[1],best[2]);out.append(last)
     return out
+# The two singers, written by hand: they sing only in the slow, lyrical pieces, at chosen moments. Each has long quiet notes
+# under other players and a few phrases of the tune. 'beat note length', or (player or 'tune', from, to, semitones to move)
+VOX={'air':(['0 F#5 4.2',('tune',52,64,0),'74 A4 2.5'],['52 A3 1, 53 B3 2, 55 C#4 1, 56 A#3 1, 57 B3 3, 72 A3 1, 73 G3 1, 74 F#3 2.5']),
+ 'moonlight':([('tune',91,109,0),('tune',188,203,0),'272 G#4 5'],['147 C#3 1, 148 C3 2, 150 D#3 1, 151 C#3 1, 152 C3 2, 154 D3 1, 155 C#3 1, 156 C3 2.5, 192 G#3 4, 196 A3 2, 198 G#3 5, 272 C#3 5']),
+ 'gymnopedie':([('tune',48,62,0),('tune',114,135,0),'138 D5 5'],['36 B3 3, 39 A3 3, 42 B3 3, 45 A3 3, 117 B3 3, 120 A3 3, 123 G#3 3, 126 E3 3, 129 A3 3, 138 A3 5']),
+ 'seventh':([('Violin',148,178,-12),'201 E5 2, 203 C#5 1, 204 A4 1, 205 C#5 1, 206 C#5 1, 207 B4 2, 209 A4 1, 210 G#4 1, 211 A4 1, 212 B4 1, 213 C#5 1, 214 D5 1, 215 E5 1, 216 D5 1, 217 C#5 1.5'],
+  [('Viola',68,99,0),'207 D3 2, 209 C#3 1, 210 B2 1, 211 C#3 1, 212 D3 1, 213 E3 1, 214 F#3 1, 215 G#3 1, 216 B3 1, 217 A3 1.5, 447 E4 2, 449 C#4 1, 450 A3 1, 451 C#4 1, 452 C#4 1, 453 B3 2, 455 A3 1, 456 G#3 1, 457 A3 1, 458 B3 1, 459 C#4 1, 460 D4 1, 461 E4 1, 462 D4 1, 463 C#4 1.5'])}
+def sung(lines,lo,hi,tune,P,u):
+    o={}
+    for x in lines:
+        if isinstance(x,str):
+            for y in x.split(', '):
+                b,n,d=y.split();o[float(b)]=(12*int(n[-1])+12+'C C# D D# E F F# G G# A A# B'.split().index(n[:-1]),float(d))
+        else:
+            src,a,b,k=x;q=0;v=[]
+            if src=='tune':v=top(tune)
+            else:
+                f=P[ORD.index(src)][1]
+                for i in range(0,len(f),3):q+=f[i];v.append((q/48,f[i+2]/48,f[i+1]))
+                v=top(v)
+            for s,d,n in v:
+                if a-.01<=s<b-.01:
+                    n+=k
+                    while n<lo:n+=12
+                    while n>hi:n-=12
+                    o[s]=(n,d)
+    t=sorted(o);t=[s for i,s in enumerate(t) if i+1==len(t) or (t[i+1]-s)*u>.12] # no ornaments too short to sing
+    flat=[];q=0
+    for i,s in enumerate(t):
+        n,d=o[s];d=min(d,t[i+1]-s) if i+1<len(t) else d;k=round(s*48);flat+=[k-q,n,max(2,round(d*48))];q=k
+    return [0,flat]
 def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,harm,w,mel,swing=None,early=0,rush=None,mellow=None):
     assert arc[-1][0]==L and L%seg==0,id
     rt=roots(harm,L,w);P=[];lone={}
@@ -82,6 +113,7 @@ def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,har
         flat=[];q=0
         for s,n,d in sorted(o):flat+=[s-q,n,d];q=s
         P.append([tier,flat])
+    if id in VOX:P+=[sung(VOX[id][0],60,81,mel,P,u),sung(VOX[id][1],47,66,mel,P,u)]
     m=[];q=0
     for s,d,n in mel:
         m+=[round(s*48)-q,n,max(2,round(d*48))];q=round(s*48)
@@ -109,7 +141,7 @@ song(1,'toccata','Toccata and Fugue in D minor','Johann Sebastian Bach, c. 1705'
 # 3 Für Elise: the pickup moves to the end of an empty bar
 a,b=tr('elise',0,161,1);m=top(a);l=b
 bas=[(s,1.4,n) for s,d,n in top(b,False) if abs((s/1.5)%1)<.02]
-song(2,'elise','Für Elise','Ludwig van Beethoven, 1810','Begins as a question','Ends still asking',.78,1.1,1.5,6,162,9,1,.5,[(13,.45),(37,.6),(58,.85,.7),(91,.5),(127,1),(162,.4,.4)],CC%MU+'BeethovenLv/WoO59/fur_Elise_WoO59/ (CC0), a piano score orchestrated for fifteen players.',
+song(2,'elise','Für Elise','Ludwig van Beethoven, 1810','Begins as a question','Ends still asking',1.0,1.1,1.5,6,162,9,1,.5,[(13,.45),(37,.6),(58,.85,.7),(91,.5),(127,1),(162,.4,.4)],CC%MU+'BeethovenLv/WoO59/fur_Elise_WoO59/ (CC0), a piano score orchestrated for fifteen players.',
  {'Oboe':(m,0,A),'Cello':(l,0,-12),'Bass':(bas,0,A),'Violin':(m,2,A),'Viola':(rest(a)+l,2,-12),'Clarinet':(m,4,A),'Flute':(m,5,A),'Flute 2':(l,3,A),'Viola 2':((0,1),2.4,0),'Cello 2':(bas,1.5,A),'Bassoon':(l,4,-12),'Horn':((0,2),3,0),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':('timp',6,0)},[a,b],1.5,m)
 # 4 Symphony 5: Beethoven's own parts; the trombone takes second violin an octave down
 t=tr('sym5',0,1016)

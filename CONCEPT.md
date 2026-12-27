@@ -43,6 +43,11 @@ in the user's chat with a friend.
 - Each piece has its own arc, which decides who plays when, and its own intensity presets.
 - Fifteen players: twelve instruments, with a second viola, cello, and flute. A second is
   a full character with their own part, not a copy.
+- Two singers, a soprano and a baritone, sing pure notes with no words. They sing only in the
+  slow, lyrical pieces (Air, Moonlight, Gymnopédie, Seventh) and only at featured moments:
+  long harmony notes in quiet passages, the melody at the peaks. Judicious, never mechanical,
+  so their parts are written by hand. They are silent below intensity -2.
+- Visitors control the pace, mostly to slow it down. Für Elise is unhurried by default.
 - Pieces never end early unless the listener chooses to.
 - Each player's looks and dance represent their instrument. Everyone has a chair, and a
   music stand they could really read.

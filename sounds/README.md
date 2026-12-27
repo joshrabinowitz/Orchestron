@@ -1,8 +1,20 @@
 # Sounds
 
+## Instruments
+
 Recordings of all twelve instruments, from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE)
 by Versilian Studios, released under CC0 1.0 (public domain).
 
 They are trimmed, mixed to mono, leveled, and compressed to AAC. Each file holds
 `[measured MIDI pitch, base64 audio]` pairs: `sus` is held, `pz` is plucked, `sp` is short,
 `hit` is a timpani stroke.
+
+## Voices
+
+`soprano.js` and `baritone.js` are from [VocalSet](https://doi.org/10.5281/zenodo.1193957) by Julia Wilkins,
+Prem Seetharaman, Alison Wahl, and Bryan Pardo (2018), licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The credit must stay.
+
+Each is one singer (`female5` and `male8`) on five notes, singing "oo" without vibrato. We cut out the
+steady part of each note, evened its loudness, extended it to 7 seconds by overlapping pieces of itself, and
+compressed it. "Baritone" is our label, from the notes he sings.

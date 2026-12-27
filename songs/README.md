@@ -7,6 +7,8 @@ The arrangements for fifteen players were made by an AI, Claude, as rules in `to
 - **Fifth and Seventh:** the second violin part (viola), the lower cello and bassoon notes (cello), and the lower flute notes (flute, which also covers second violin in the Fifth).
 - **Other pieces:** inner lines, doubled lines, or simple harmony we added.
 
+The soprano and baritone parts in `air.js`, `moonlight.js`, `gymnopedie.js`, and `seventh.js` are also Claude's: phrases borrowed from the score, and long harmony notes chosen by hand. None of these pieces was written for voices.
+
 | File | Source | License | What we changed |
 |---|---|---|---|
 | `grieg.js` | [Mutopia: Dans l'antre du roi de la montagne](https://www.mutopiaproject.org/ftp/GriegE/O46/Dans_l_antre_du_roi_de_la_montagne/) | CC0 | Piano score, orchestrated |
