@@ -1,0 +1,56 @@
+# Changelog
+
+What changed in each version of [Orrrchestra](https://joshrabinowitz.github.io/Orchestron/), newest first.
+Versions before 0.2.7 were filled in later, from the commit history.
+
+## 0.2.7 (2026-12-27)
+
+- A new piece, *Dance of the Sugar Plum Fairy*, and a new player to lead it: a celesta with a snow globe for a head.
+  It also plays a few notes in Für Elise, Moonlight, and Gymnopédie.
+- Four conductors to choose from: Traditional, Minimal, Romantic, and Lively.
+- Eine kleine Nachtmusik plays at 75% of its old speed.
+
+## 0.2.6 (2026-12-26)
+
+- Two singers, a soprano and a baritone, join the slow, lyrical pieces.
+- A pace slider.
+- Für Elise is slower.
+
+## 0.2.5 (2026-12-26)
+
+- Room controls.
+- The conductor beats real patterns.
+- Some players are left-handed.
+- Fewer players at intensity 0, and bows no longer touch the other hand.
+- The featured player is whoever has the tune.
+
+## 0.2.4 (2026-12-26)
+
+- The page credits the arrangements.
+
+## 0.2.3 (2026-12-26)
+
+- Hands move as the notes are really played.
+- Intensity -5 is a bare melody: one woodwind, with a cello playing a sparse bass line.
+
+## 0.2.2 (2026-12-26)
+
+- The conductor is calm, kind, and specific: how many bars, which beat, which note.
+
+## 0.2.1 (2026-12-26)
+
+- A second viola, cello, and flute.
+- Calmer players at rest, and pieces listed in date order.
+- Tapping a player draws the conductor's attention instead of changing their style.
+
+## 0.2.0 (2026-12-26)
+
+- The conductor is traditional by default: requests shape phrasing, balance, and emphasis only.
+- Notes start together more exactly.
+- A softer violin in the Fifth, and a lower clarinet everywhere.
+
+## 0.1.0 (2026-12-26)
+
+- The first numbered version. The conductor has attitude, players have moods and chairs, and world styles have
+  their own rhythms.
+- Intensity runs from -5 to 5.

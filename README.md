@@ -1,10 +1,10 @@
 # Orrrchestra
 
-An art piece: fifteen AI players, two singers, and one conductor perform ten classical pieces in your browser.
+An art piece: sixteen AI players, two singers, and a conductor you choose perform eleven classical pieces in your browser.
 
 **See and hear it:** [joshrabinowitz.github.io/Orchestron](https://joshrabinowitz.github.io/Orchestron/)
 
-[![The orchestra pit, with fifteen players, two singers, a conductor, and the play bar](docs/screenshot.png)](https://joshrabinowitz.github.io/Orchestron/)
+[![The orchestra pit, with sixteen players, two singers, a conductor, and the play bar](docs/screenshot.png)](https://joshrabinowitz.github.io/Orchestron/)
 
 ## What it does
 
@@ -12,13 +12,14 @@ The players start by playing what is written. Move a style slider and they chang
 
 - **Players:** each looks and dances like their instrument, moves their hands as the notes would really be played (strings, fingerings, valves, slide, bow, and sticks), and has a motivation and changing moods, shown under their name. Tap one to ask the conductor to pay attention to them.
 - **Conductor:** turns to a player, points, and says exactly what they want, always calmly and kindly: "Grow louder over 2 bars, toward the high G." By default they are traditional: phrasing, balance, and emphasis, with every note as written. Move a style slider and they ask for more, like fewer notes or swing. Tap to change the pace.
+- **Choice of conductor:** Traditional, Minimal, Romantic, or Lively. Each has their own tempo, swells, note lengths, favorite instruments, gestures, and way of asking. None of them changes the written notes, though Minimal leaves many of them out.
 - **Singers:** a soprano (a rose) and a baritone (a lion) sing without words at chosen moments in the four slow, lyrical pieces. They sit until they are cued, then stand.
 - **Pace:** slow the music to half speed, or speed it up by a quarter. The pitch stays the same.
 - **Intensity:** runs from -5 to 5 and starts at 0. Draw on the bars, or pick a shape made for the piece: higher is louder, faster, and fuller. At -5 only the melody and one sparse accompaniment are left.
 - **Room:** move the players to a studio, chamber room, recital hall, concert hall, cathedral, or outdoors. Set the echo, your seat, and the tone, or add applause and an old-record sound.
 - **Style:** mix in jazz, swing, avant-garde, or rhythms and scales from twelve world regions.
 - **Zoom:** see the whole pit or one player.
-- **Pieces:** choose from ten at the top of the page, from Bach to Rimsky-Korsakov, oldest first.
+- **Pieces:** choose from eleven at the top of the page, from Bach to Rimsky-Korsakov, oldest first.
 
 ## How it works
 
@@ -26,7 +27,7 @@ The page is `index.html`, with the music in `songs/` and recorded instruments in
 
 The players follow musical rules plus personality, not a generative AI model. Each starts from a written part and changes it when you move a style slider. All use recorded instruments, played through the Web Audio API, with a synthesizer as a fallback and a switch to compare. The pit is drawn in SVG.
 
-The notes come from free editions, mostly by the [Mutopia Project](https://www.mutopiaproject.org/), and were orchestrated for these fifteen players where needed. Two song files are CC BY-SA 4.0: see `songs/README.md`. The instrument recordings are CC0, and the voices are CC BY 4.0: see `sounds/README.md`.
+The notes come from free editions, mostly by the [Mutopia Project](https://www.mutopiaproject.org/) (the *Sugar Plum Fairy* was entered by hand), and were orchestrated for these sixteen players where needed. Two song files are CC BY-SA 4.0: see `songs/README.md`. The instrument recordings are CC0, and the voices are CC BY 4.0: see `sounds/README.md`.
 
 The world styles are sketches, not the real traditions.
 

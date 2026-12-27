@@ -1,4 +1,4 @@
-"""Build songs/*.js: download the free scores, then give each of the fifteen players and two singers a part.
+"""Build songs/*.js: download the free scores, then give each of the sixteen players and two singers a part.
 
 Run: python3 tools/songs.py [output folder, default songs/]
 
@@ -26,6 +26,7 @@ for name,path in SCORES.items():
         open(M+name+'.mid','wb').write(data)
 ORD='Violin Viola Cello Bass Flute Oboe Clarinet Bassoon Horn Trumpet Trombone Timpani'.split()+['Viola 2','Cello 2','Flute 2']
 REG=dict(zip(ORD,[76,62,50,36,82,74,67,48,58,68,50,45,58,48,73]));LO=dict(zip(ORD,[55,48,36,28,60,58,46,34,41,54,40,38,48,36,60]));HI=dict(zip(ORD,[100,84,76,60,98,91,79,72,77,84,71,57,81,72,88]))
+REG['Celesta'],LO['Celesta'],HI['Celesta']=84,60,108 # sits after the singers in each file, so it is not in ORD
 def tr(f,a,b,off=0):
     return [[(s-a+off,d,n) for s,d,n,v in t[2] if a-1e-6<=s<b-1e-6] for t in load(M+f+'.mid')[0]]
 def top(v,hi=True):
@@ -91,7 +92,7 @@ def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,har
             for k in ks:o.append((j*w,(e-j)*w*.95,oct+(rt[j][0]+(0,rt[j][1],7)[k]-oct)%12))
             j=e
         return o
-    for p in ORD:
+    for p in ORD+['Celesta']:
         a=parts.get(p)
         if not a:P.append([9,[]]);continue
         v,tier,sh=a
@@ -113,7 +114,9 @@ def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,har
         flat=[];q=0
         for s,n,d in sorted(o):flat+=[s-q,n,d];q=s
         P.append([tier,flat])
+    celesta=P.pop()
     if id in VOX:P+=[sung(VOX[id][0],60,81,mel,P,u),sung(VOX[id][1],47,66,mel,P,u)]
+    if celesta[1]:P+=[[9,[]] for _ in range(17-len(P))]+[celesta]
     m=[];q=0
     for s,d,n in mel:
         m+=[round(s*48)-q,n,max(2,round(d*48))];q=round(s*48)
@@ -128,6 +131,7 @@ CC='Notes converted from the Mutopia Project edition: %s'
 def cover(own,other,n=8): # where a player rests for a whole section, they take another's line
     busy={int(q/n) for s,d,_ in own for q in(s,s+d-.01)}
     return own+[x for x in top(other) if int(x[0]/n) not in busy]
+part=lambda v,*spans:[x for x in v if any(a<=x[0]<b for a,b in spans)] # only these beats
 MU='https://www.mutopiaproject.org/ftp/'
 A='auto'
 # 1 Grieg: piano score, orchestrated here
@@ -142,7 +146,7 @@ song(1,'toccata','Toccata and Fugue in D minor','Johann Sebastian Bach, c. 1705'
 a,b=tr('elise',0,161,1);m=top(a);l=b
 bas=[(s,1.4,n) for s,d,n in top(b,False) if abs((s/1.5)%1)<.02]
 song(2,'elise','Für Elise','Ludwig van Beethoven, 1810','Begins as a question','Ends still asking',1.0,1.1,1.5,6,162,9,1,.5,[(13,.45),(37,.6),(58,.85,.7),(91,.5),(127,1),(162,.4,.4)],CC%MU+'BeethovenLv/WoO59/fur_Elise_WoO59/ (CC0), a piano score orchestrated for fifteen players.',
- {'Oboe':(m,0,A),'Cello':(l,0,-12),'Bass':(bas,0,A),'Violin':(m,2,A),'Viola':(rest(a)+l,2,-12),'Clarinet':(m,4,A),'Flute':(m,5,A),'Flute 2':(l,3,A),'Viola 2':((0,1),2.4,0),'Cello 2':(bas,1.5,A),'Bassoon':(l,4,-12),'Horn':((0,2),3,0),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':('timp',6,0)},[a,b],1.5,m)
+ {'Oboe':(m,0,A),'Cello':(l,0,-12),'Bass':(bas,0,A),'Violin':(m,2,A),'Viola':(rest(a)+l,2,-12),'Clarinet':(m,4,A),'Flute':(m,5,A),'Flute 2':(l,3,A),'Viola 2':((0,1),2.4,0),'Cello 2':(bas,1.5,A),'Bassoon':(l,4,-12),'Horn':((0,2),3,0),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':('timp',6,0),'Celesta':(part(m,(80,91),(146,162)),0,12)},[a,b],1.5,m)
 # 4 Symphony 5: Beethoven's own parts; the trombone takes second violin an octave down
 t=tr('sym5',0,1016)
 # where a score writes two notes for the flutes, the second flute takes the lower; the second viola takes second violin; the second cello the lower bassoon and cello notes
@@ -159,15 +163,15 @@ song(3,'fifth','Symphony No. 5','Ludwig van Beethoven, 1808','Begins with a knoc
 # 5 Moonlight
 a,b=tr('moonlight1',0,280);ar=[x for x in a if x[1]<.34 and abs(x[0]*3-round(x[0]*3))<.02];m=[x for x in a if x not in ar];bl=top(b,False)
 song(4,'moonlight','Moonlight Sonata','Ludwig van Beethoven, 1801','Begins underwater','Ends just at the surface',1.0,1.0,4,8,280,1,1,1,[(20,.3),(60,.5),(92,.6),(112,.75),(148,1,.5),(168,.4),(216,.65),(240,.55),(280,.35,.2)],CC%MU+'BeethovenLv/O27/moonlight/ by Stewart Holmes, orchestrated for fifteen players. This file is licensed CC BY-SA 4.0.',
- {'Viola':(ar,0,0),'Clarinet':(ar,3,0),'Violin':(top(m),0,A),'Cello':(bl,0,A),'Bass':(bl,0,A),'Oboe':(top(m),2,0),'Flute':(top(m),5,12),'Flute 2':(top(m),3,A),'Viola 2':((1,2),1.6,0),'Cello 2':(top(b),1,A),'Horn':((0,2),2,0),'Bassoon':(top(b),3,A),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':('timp',6,0)},[a,b],2,cover(top(m),ar,4)) # the tune, and the ripples where it rests
+ {'Viola':(ar,0,0),'Clarinet':(ar,3,0),'Violin':(top(m),0,A),'Cello':(bl,0,A),'Bass':(bl,0,A),'Oboe':(top(m),2,0),'Flute':(top(m),5,12),'Flute 2':(top(m),3,A),'Viola 2':((1,2),1.6,0),'Cello 2':(top(b),1,A),'Horn':((0,2),2,0),'Bassoon':(top(b),3,A),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':('timp',6,0),'Celesta':(part(top(m),(218,237)),0,12)},[a,b],2,cover(top(m),ar,4)) # the tune, and the ripples where it rests
 # 6 Gymnopedie
 a,b=tr('gym',0,144);ch=[x for x in a if abs(x[0]%3-1)<.01 and x[1]==2];m=[x for x in a if x not in ch]
 song(5,'gymnopedie','Gymnopédie No. 1','Erik Satie, 1888','Begins without hurrying','Ends without arriving',.86,1.0,3,12,144,2,0,1,[(12,.35),(39,.6),(63,.55),(84,.75),(120,1),(144,.4,.2)],CC%MU+'SatieE/gymnopedie_1/ (CC0), a piano score orchestrated for fifteen players.',
- {'Viola':(top(ch),0,0),'Clarinet':(top(rest(ch)),0,0),'Horn':(top(ch,False),0,0),'Bass':(b,0,A),'Cello':(b,0,A),'Oboe':(top(m),0,0),'Flute':(top(m),2,0),'Flute 2':(top(ch),2.4,A),'Viola 2':(top(rest(ch)),1.2,0),'Cello 2':((2,),1.8,0),'Violin':(top(m),4,0),'Bassoon':(top(ch,False),4,0),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':(b,6,A)},[a,b],3,top(m),early=.03)
+ {'Viola':(top(ch),0,0),'Clarinet':(top(rest(ch)),0,0),'Horn':(top(ch,False),0,0),'Bass':(b,0,A),'Cello':(b,0,A),'Oboe':(top(m),0,0),'Flute':(top(m),2,0),'Flute 2':(top(ch),2.4,A),'Viola 2':(top(rest(ch)),1.2,0),'Cello 2':((2,),1.8,0),'Violin':(top(m),4,0),'Bassoon':(top(ch,False),4,0),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':(b,6,A),'Celesta':(part(top(m),(96,108)),0,12)},[a,b],3,top(m),early=.03)
 # 7 Nachtmusik: string parts, winds doubling
 q=tr('nacht1',0,768)
 def quart(q,hvy):return {'Violin':(q[0],0,0),'Clarinet':(top(q[1]),0,0),'Viola':(q[2],0,0),'Cello':(q[3],0,0),'Bass':(top(q[3],False),0,-12),'Oboe':(top(q[1]),2,0),'Flute':(top(q[0]),4,0),'Flute 2':(top(q[1]),3,A),'Viola 2':(top(q[1]),1.2,0),'Cello 2':(top(q[3]),2,A),'Bassoon':(top(q[3]),3,0),'Horn':((0,2) if hvy else top(q[2]),3,0),'Trombone':(top(q[2]),5,-12),'Trumpet':((0,2),6,0),'Timpani':('timp',5,0)}
-song(6,'nachtmusik','Eine kleine Nachtmusik','Wolfgang Amadeus Mozart, 1787','Begins with a bow','Ends with a bigger bow',.43,1.1,4,16,768,7,0,1,[(40,.9,0),(80,.95,.7),(140,.5),(220,.95,.9),(260,.85,0),(300,.95,.7),(360,.5),(440,.95,.9),(480,.6,.4),(520,.75),(556,.9,0),(600,.9,.7),(660,.5),(768,1,1)],CC%MU+'MozartWA/KV525/eine-kleine-nachtmusik-mvt1/ (CC0), string parts with winds and brass added.',quart(q,1),q,2,top(q[0]))
+song(6,'nachtmusik','Eine kleine Nachtmusik','Wolfgang Amadeus Mozart, 1787','Begins with a bow','Ends with a bigger bow',.573,1.1,4,16,768,7,0,1,[(40,.9,0),(80,.95,.7),(140,.5),(220,.95,.9),(260,.85,0),(300,.95,.7),(360,.5),(440,.95,.9),(480,.6,.4),(520,.75),(556,.9,0),(600,.9,.7),(660,.5),(768,1,1)],CC%MU+'MozartWA/KV525/eine-kleine-nachtmusik-mvt1/ (CC0), string parts with winds and brass added.',quart(q,1),q,2,top(q[0]))
 # 8 Air
 q=tr('bach-air-score',0,80)
 song(7,'air','Air on the G String','Johann Sebastian Bach, c. 1730','Begins as one long breath','Ends as fifteen',1.5,1.0,4,8,80,2,0,.5,[(28,.5),(52,.8),(80,1,.7)],CC%MU+'BachJS/BWV1068/bach-air/ by jeff covey, string parts with winds and brass added. This file is licensed CC BY-SA 4.0.',quart(q,0),q,1,top(q[0]))
@@ -191,3 +195,16 @@ song(8,'bumblebee','Flight of the Bumblebee','Nikolai Rimsky-Korsakov, 1900','Be
 # 10 Symphony 7
 t=tr('sym7',0,560);p7=o5(t)
 song(9,'seventh','Symphony No. 7, Allegretto','Ludwig van Beethoven, 1812','Begins as footsteps','Ends as a procession',.62,1.1,2,16,560,9,1,1,[(52,.2),(100,.4),(148,.7),(198,1),(298,.55),(368,.65,.7),(412,.4),(450,1,.4),(500,.6),(560,.4,.2)],CC%MU+'BeethovenLv/O92/Symphony7_2/ (CC0), full orchestral score. The trombone borrows the second violin part.',p7,t,2,lead([x for x in t if x]))
+# 11 Sugar Plum Fairy: entered by hand, see sugarplum.py. Bars of 2 beats; the middle section is bars 21 to 32
+import sugarplum
+ur,ul,lr,ll=sugarplum.voices();bars=lambda v,*spans:part(v,*[(2*a-2,2*b) for a,b in spans]);MID=(21,32);TUNE=[(1,20),(33,52)]
+answers=bars(ul,(23,24),(27,28));answers=[x for x in answers if x[0]%2<1.5]
+run=[x for x in lr+ll if x[1]==.125 or (x[1]==1.5 and x in lr and x not in bars(lr,MID))] # the falling runs and the notes they land on
+deep=[x for x in run if x in bars(run,(12,12))] # too low for the clarinet
+trip=[x for x in lr if abs(x[1]-1/6)<.01];ch=[x for x in lr if x not in run and x not in trip];held=[x for x in bars(ch,MID) if x[2] in(57,59) and x in top(ch) and x in top(ch,False)]
+ch=[x for x in ch if x not in held];lb=[x for x in ll if x not in run];lowB=[x for x in bars(lb,MID) if x[2] in(35,47)];lb=[x for x in lb if x not in lowB]
+up,dn=bars(ur,MID),[x for x in bars(ul,MID) if x not in answers];up=[x for x in up if x[1]>.07];cad=[x for x in ur if x[1]<.07 and x[0]<64] # the fast run starts at the end of bar 32
+song(10,'sugarplum','Dance of the Sugar Plum Fairy','Pyotr Ilyich Tchaikovsky, 1892','Begins on tiptoe','Ends with a curtsy',1.25,1.0,2,8,104,4,1,.5,[(8,.2),(24,.45),(32,.5),(40,.65),(64,.75,.8),(72,1,.6),(88,.85),(96,.7),(104,.8,.9)],'Notes entered by hand from a public domain edition: E. Langer, piano four hands (New York: G. Schirmer, 1918), https://archive.org/details/suiteforfullorch00tcha, orchestrated for sixteen players.',
+ {'Celesta':(bars(ur,*TUNE)+bars(ul,*TUNE)+cad,0,0),'Flute':(top(up),0,0),'Flute 2':(rest(up)+top(bars(ur,(5,20),(37,52))),1.2,0),'Clarinet':(top(dn)+[x for x in run if x not in deep],0,0),'Oboe':(answers+rest(rest(dn)),0,0),'Bassoon':(deep+rest(dn),0,0),
+  'Violin':(top(ch),0,0),'Viola':(top(rest(ch)),0,0),'Viola 2':(rest(rest(ch))+trip,0,0),'Cello':(top(lb),0,0),'Cello 2':(rest(lb)+[x for x in lowB if x[2]==47],0,0),'Bass':([x for x in top(lb,False) if x[2]<56]+[x for x in lowB if x[2]==35],0,0),'Horn':(held,0,0)},
+ [ur,ul,lr,ll],1,cover(top([x for x in ur if x not in up]+up+dn+answers),ch,8))

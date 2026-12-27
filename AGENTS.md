@@ -1,6 +1,6 @@
 # AGENTS.md: Orrrchestra
 
-Orrrchestra is a website: fifteen AI players, two singers, and one conductor perform classical
+Orrrchestra is a website: sixteen AI players, two singers, and a conductor perform classical
 pieces. It is an art piece. Concept and decisions: `CONCEPT.md`
 
 Current phase: build. The site is live at https://joshrabinowitz.github.io/Orchestron/
@@ -13,6 +13,14 @@ If its skills aren't available in your session, stop and tell the user; don't
 imitate them from memory. Load a skill before doing the work it covers.
 
 Instructions from the user and this file take precedence over skills.
+
+## Asking the user
+
+- When there is a choice to make, offer numbered options, so the user can answer with just "2".
+- For several questions at once, number the questions and put a lettered sublist (a, b, c) under each, so they
+  can answer "1b, 2a". The sublist can hold the options, or the parts of a bigger question.
+- Put the recommended option first and say why in a few words. Two to four options is usually enough.
+- Don't ask about small things with an obvious answer: pick one and say so.
 
 ## Designing a major feature
 
@@ -48,6 +56,7 @@ user rather than quietly diverging from it.
   generated `.js` files.
 - Concept and the user's decisions: `CONCEPT.md`. Replace outdated decisions; don't
   keep a diary.
+- What changed in each version: `CHANGELOG.md` (see Versions)
 - README image: `docs/screenshot.png` (retake it after a big visual change)
 - Design docs: `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
 - Plans: `docs/superpowers/plans/YYYY-MM-DD-<topic>.md`
@@ -67,13 +76,16 @@ user rather than quietly diverging from it.
 
 ## Versions
 
-- Use [semantic versioning](https://semver.org/): MAJOR.MINOR.PATCH. The only copy is
-  `<small id="version">` in `index.html`, shown beside the name.
+- Use [semantic versioning](https://semver.org/): MAJOR.MINOR.PATCH. The current
+  version is `<small id="version">` in `index.html`, shown beside the name.
 - Raise it once per publish. Most changes raise the third number (0.2.0 to 0.2.1),
   including ordinary new features, fixes, and changes to the look or sound.
 - Raise the middle number only for a major change, and reset the third to 0. If unsure,
   it isn't major.
 - The first number stays 0 until the user calls the piece finished.
+- Keep a `CHANGELOG.md`, newest version first. Add each change a visitor would see or hear under
+  "Unreleased", in plain words, in the same commit as the change. When publishing, rename that
+  heading to the new version and date.
 - Commit and PR titles: put the version before the slug, like `Add chairs v0.1.0 (slug)`.
 
 ## Content rules

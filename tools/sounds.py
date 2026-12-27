@@ -1,6 +1,6 @@
 """Build sounds/*.js: download recordings, measure their pitch, trim, level, and compress them.
 
-Run on a Mac (it uses afconvert): python3 tools/sounds.py [output folder, default sounds/]
+Run on a Mac (it uses afconvert): python3 tools/sounds.py [output folder, default sounds/] [instruments, default all]
 
 To add an instrument, add its recordings to L below, then its volume to LOUD in index.html.
 The two singers are cut from longer recordings: see VOICES.
@@ -40,16 +40,20 @@ add('Trumpet',sus=[(T+'Trumpet/susvib/Sum_SHTrumpet_susvib_*_v2_rr1.wav','F2 A2 
 add('Trombone',sus=[(T+'Tenor Trombone/sus/tenortbn_sus_*_v2_1.wav','F1 A#1 D2 F2 C3 D#3 F3')],
  sp=[(T+'Tenor Trombone/stac/tenortbn_stac_*_v3_rr1.wav','F1 A#1 F2 A#2 D3 F3')])
 add('Timpani',hit=[('Percussion/Timpani/Timpani*_Hit_v3_rr1_Sum.wav','1 2 3 4 5')])
+# The celesta, from another library, already tuned: one key in every four, C4 to G#7
+CELESTA='https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/main/samples/'
+add('Celesta',hit=[('Celesta/*.wav','060_C4 064_E4 068_Gs4 072_C5 076_E5 080_Gs5 084_C6 088_E6 092_Gs6 096_C7 100_E7 104_Gs7')])
 DRUM={'1':41.43,'2':46.79,'3':49.48,'4':52.43,'5':54.60} # measured fundamentals: drum files have no note names
 SET={'Ctbss_Pizz_E2_v1':0,'Ctbss_Pizz_C#2_v1':.05,'Ctbss_Spic_E2_v1':0,'ViolaEns_pizz_G2_v2':.05,'DCClar_stac_A#2_v3':-.05,'Ctbss_Spic_E0_v3':.05,'ViolaEns_pizz_A3_v2':0} # semitones off label, measured from overtones: the autocorrelation misreads these
 NC={'C':0,'C#':1,'D':2,'D#':3,'E':4,'F':5,'F#':6,'G':7,'G#':8,'A':9,'A#':10,'B':11};LEN={'sus':3.2,'pz':1.0,'sp':.5,'hit':2.4}
 def job(a):
     ins,kind,p=a;b=re.sub(r'\W','_',p);raw=f'{S}/vsco/{b}.wav'
-    if not os.path.exists(raw):subprocess.run(['curl','-sf','-m','60','-o',raw,'https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/'+urllib.parse.quote(p)],check=True)
+    if not os.path.exists(raw):subprocess.run(['curl','-sf','-m','60','-o',raw,CELESTA+p[8:] if ins=='Celesta' else 'https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/'+urllib.parse.quote(p)],check=True)
     w=f'{S}/work/{b}.wav';subprocess.run(['afconvert','-f','WAVE','-d','LEI16@44100',raw,w],check=True)
     f=wave.open(w);ch=f.getnchannels();x=array.array('h',f.readframes(f.getnframes()))
     if ch==2:x=[(x[i]+x[i+1])/2 for i in range(0,len(x)-1,2)]
     pk=max(map(abs,x));st=next(i for i,v in enumerate(x) if abs(v)>pk*(.06 if kind=='sus' else .1));x=x[max(0,st-130):][:int(44100*LEN[kind])]
+    if ins=='Celesta':return finish(x,kind,b,ins,p[12:-4],int(p[8:11])+.08,0) # all of its notes are 8 cents sharp
     if kind=='hit':n=re.search(r'Timpani(\d)',p)[1];return finish(x,kind,b,ins,n,DRUM[n],0)
     # pitch: autocorrelation at 22 kHz on the steady part
     ms=[]
@@ -116,6 +120,8 @@ def voice(a):
         tail=out[-X:];p=rnd.randrange(0,N-G-per);p+=max(range(per),key=lambda s:sum(tail[i]*x[p+s+i] for i in range(0,X,5)))
         out[-X:]=[tail[i]*(1-i/X)+x[p+i]*i/X for i in range(X)];out+=x[p+X:p+G]
     NN='C C# D D# E F F# G G# A A# B'.split();r=round(midi);return finish(out[:7*R],'sus',f'voice_{ins}_{r}',ins,NN[r%12]+str(r//12-1),midi,0)
+ONLY=sys.argv[2:]
+if ONLY:L={k:v for k,v in L.items() if k in ONLY};VOICES={k:v for k,v in VOICES.items() if k in ONLY}
 jobs=[(i,k,p) for i,d in L.items() for k,v in d.items() for p in v]
 from concurrent.futures import ProcessPoolExecutor
 if __name__=='__main__':

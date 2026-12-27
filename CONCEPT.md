@@ -41,13 +41,20 @@ in the user's chat with a friend.
   entrances on time and shapes phrases. Bows never touch the other hand.
 - Hands move realistically, from physical models of how each instrument plays its part.
 - Each piece has its own arc, which decides who plays when, and its own intensity presets.
-- Fifteen players: twelve instruments, with a second viola, cello, and flute. A second is
+- Sixteen players: thirteen instruments, with a second viola, cello, and flute. A second is
   a full character with their own part, not a copy.
 - Two singers, a soprano and a baritone, sing pure notes with no words. They sing only in the
   slow, lyrical pieces (Air, Moonlight, Gymnopédie, Seventh) and only at featured moments:
   long harmony notes in quiet passages, the melody at the peaks. Judicious, never mechanical,
   so their parts are written by hand. They are silent below intensity -2.
-- Visitors control the pace, mostly to slow it down. Für Elise is unhurried by default.
+- The celesta leads the Sugar Plum Fairy and visits Für Elise, Moonlight, and Gymnopédie for a few notes, like
+  the singers. Elsewhere it rests.
+- Visitors choose the conductor: Traditional (the default), Minimal, Romantic, or Lively. They differ in tempo,
+  volume, note lengths, preferred players, requests, gestures, and looks. All are kind, calm, and specific, and
+  any may change the pitch or timing of written notes. So far none
+  changes a pitch or when a note starts; Minimal leaves notes out: few players, sparse harmony.
+- Visitors control the pace, mostly to slow it down. Für Elise, Eine kleine Nachtmusik, and
+  the Sugar Plum Fairy are unhurried by default.
 - Pieces never end early unless the listener chooses to.
 - Each player's looks and dance represent their instrument. Everyone has a chair, and a
   music stand they could really read.
@@ -59,6 +66,7 @@ in the user's chat with a friend.
 - Symphony No. 5: a softer, darker violin, with the flute and clarinet covering some of its line.
 - Toccata: straight time, with swing saved for a few key moments. Less is more.
 - Gymnopédie: opens the page; woodwinds play slightly ahead of the beat.
+- Sugar Plum Fairy: celesta alone on the tune, over plucked strings; woodwinds take the middle.
 - Bumblebee: mellow; starts with one or two players and builds in number and speed, led
   by woodwinds and low strings, with little violin.
 
@@ -66,7 +74,7 @@ in the user's chat with a friend.
 
 - Rehearsals, arguments, and wrong notes. Players don't listen to each other or change
   between performances.
-- A human conductor.
+- A human conductor. Conductors with favourite players or changing moods.
 - A 3D pit, or players as projections at their seats. Other ideas: TV screens (Nam June
   Paik), a mannequin with a projected face (Laurie Anderson), or small multiples like a
   huge video call (Tufte).
