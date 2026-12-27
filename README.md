@@ -1,6 +1,6 @@
 # Orrrchestra
 
-An art piece: twelve AI players and one conductor perform excerpts from ten classical pieces in your browser.
+An art piece: twelve AI players and one conductor perform ten classical pieces in your browser.
 
 **See and hear it:** [joshrabinowitz.github.io/Orchestron](https://joshrabinowitz.github.io/Orchestron/)
 
@@ -12,10 +12,10 @@ Each player changes their own part by their own rule. The violin can't leave a l
 
 - **Players:** tap one to hear them alone.
 - **Conductor:** tap to change the tempo.
-- **Shape:** draw how intense the music gets. Higher is louder, faster, and fuller.
+- **Shape:** every piece starts with its own, an arch for each phrase, tallest where the music peaks. Draw your own to change how intense the music gets: higher is louder, faster, and fuller.
 - **Style:** mix in jazz, swing, avant-garde, or musical traits from twelve world regions.
-- **Zoom:** see the whole pit, one player, the bars going by, or a single note.
-- **Programme:** switch between ten pieces, from Grieg to Beethoven.
+- **Zoom:** see the whole pit or one player.
+- **Pieces:** choose from ten at the top of the page, from Grieg to Beethoven.
 
 ## How it works
 

@@ -1,6 +1,6 @@
 # Songs
 
-Each file holds one part per player, as excerpts converted from free scores. The players' embellishments are added in the browser.
+Each file holds one part per player, converted from free scores. Every piece runs to the end of its score or movement; `bumblebee.js` is our own shorter form. The players' embellishments are added in the browser.
 
 | File | Source | License | What we changed |
 |---|---|---|---|

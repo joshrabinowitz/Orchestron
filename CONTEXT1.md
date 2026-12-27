@@ -27,11 +27,18 @@ conductor.
 - Platform: a website, expected to get about half its traffic from phones.
 - Look: the user's website mockup, with the artwork later redrawn in more detail.
 - Improvisation: musical rules plus personality, not a generative AI model.
+- After listening to all twelve recorded players (2026-12-26): every piece starts with
+  its own shape, an arch for each phrase and the tallest where the music peaks; the song list goes at the top, names only; no
+  bar or note views, because nobody will look at MIDI sequences. The Grieg sounds good.
+- Then: a slower Toccata with a natural swing, and intensity cut to half, so the styles
+  and world sliders do more of the work.
+- Pieces never end early unless the listener chooses to, so they are complete scores or
+  movements, not excerpts. Exception: the Bumblebee, whose form is ours.
 
 ## What exists and what does not
 
 - Built: the pit, twelve players with their own parts and habits, tempo and
-  intensity controls, style sliders, four zooms, and ten pieces.
+  intensity controls, style sliders, two zooms, and ten pieces.
 - Recorded instruments: all twelve players, after the user called the violin, cello,
   and horn trial a win. The synth remains as a fallback and a comparison.
 - Only illustrated, not real: the rehearsals, the arguments, and the wrong notes.

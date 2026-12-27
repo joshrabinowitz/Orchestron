@@ -1,7 +1,7 @@
 # AGENTS.md: Orrrchestra
 
 Orrrchestra is a website: twelve AI players and one conductor perform classical
-excerpts. It is an art piece. Background: `CONTEXT1.md`
+pieces. It is an art piece. Background: `CONTEXT1.md`
 
 Current phase: build. The site is live at https://joshrabinowitz.github.io/Orchestron/
 (update this line when the phase changes)
