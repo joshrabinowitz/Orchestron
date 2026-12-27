@@ -51,7 +51,7 @@ nav a{color:inherit;text-decoration:none;padding:3px 0}nav a:hover{text-decorati
 #pit text{font:400 18px "Alegreya Sans",sans-serif;text-anchor:middle;fill:var(--ink)}
 #pit .nm{font-weight:700;font-size:20px}
 #pit.tall text{font-size:19px}#pit.tall .nm{font-size:21px}
-@keyframes flow{to{stroke-dashoffset:-17}}#bub{pointer-events:none}#bub rect,#bub path{fill:#fff;stroke:var(--ink);stroke-width:3}#bub .to{font-weight:700;fill:var(--red)}.pl.cue .nm{paint-order:stroke;stroke:var(--sun);stroke-width:12px;stroke-linejoin:round}
+@keyframes flow{to{stroke-dashoffset:-17}}#bub{pointer-events:none}#bub rect,#bub path{fill:#fff;stroke:var(--ink);stroke-width:3}#bub .to{font-weight:700;fill:var(--red)}.lb{pointer-events:none}.lb text{paint-order:stroke;stroke:#f3dcb0;stroke-width:4px;stroke-linejoin:round}#pit.tall .st{font-size:17px}#pit .lb.cue .nm{paint-order:stroke;stroke:var(--sun);stroke-width:12px;stroke-linejoin:round}
 .pl{cursor:pointer}.pl:focus{outline:none}.pl:focus .spot{stroke:var(--ink);stroke-width:4}
 .spot{fill:#fff;opacity:.6;transition:fill .15s,opacity .15s}.beam{opacity:0;transition:opacity .25s;pointer-events:none}.pl.on .beam{opacity:.8}.pl.lead .spot{stroke:#e39a00;stroke-width:5}.pl.cue .spot{fill:var(--sun);opacity:1}#cues path{stroke:var(--sun);stroke-width:7;stroke-linecap:round;stroke-dasharray:2 15;fill:none;opacity:0;animation:flow .7s linear infinite;transition:opacity .25s;pointer-events:none}#cues path.show{opacity:1}.pl.on .spot{fill:#ffe9a8;opacity:1}
 .eyes{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
@@ -92,9 +92,9 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">Orrrchestra <small id="version">v0.2.0</small></div><nav><a href="#stage">Tonight</a><a href="#arc">Intensity</a><a href="#style">Style</a></nav></header>
+<header><div class="logo">Orrrchestra <small id="version">v0.2.1</small></div><nav><a href="#stage">Tonight</a><a href="#arc">Intensity</a><a href="#style">Style</a></nav></header>
 <div class="pieces" id="pieces" role="group" aria-label="Choose a piece"></div>
-<div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Twelve players and one conductor. Tap a player to urge them into a new style. The conductor decides who plays; tap them to argue about the tempo.</p></div>
+<div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Fifteen players and one conductor, who decides who plays. Tap a player to ask the conductor to notice them. Tap the conductor to argue about the tempo.</p></div>
 </div>
 <div id="stage"><svg id="pit" role="group" aria-label="The orchestra pit"></svg></div>
 <div id="bar"><div class="wrap">
@@ -105,48 +105,52 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 <main class="wrap">
 <section id="arc"><div class="sh"><h2>Shape the intensity</h2><p>Draw on the bars, or pick a shape made for this piece. Up is louder and faster, with more players; down is softer, slower, and thinner.</p></div>
 <div class="scale"><span>5</span><span>0</span><span>−5</span></div><div id="wave" role="slider" tabindex="0" aria-label="Intensity where the music is now" aria-valuemin="-5" aria-valuemax="5" aria-valuenow="0"></div><div class="acts" id="shapes"></div></section>
-<section id="style"><div class="sh"><h2>Change the style</h2><p>Slide while it plays, and mix as many as you like. Tap a player in the pit to change just one. “Set all to zero” brings everyone back to the written notes.</p></div>
+<section id="style"><div class="sh"><h2>Change the style</h2><p>Slide while it plays, and mix as many as you like. “Set all to zero” brings everyone back to the written notes.</p></div>
 <div class="acts"><button id="dice">Surprise me</button><button id="zero">Set all to zero</button><button id="real" aria-pressed="true">Sound: recorded</button><small id="realnote"></small></div>
 <div class="sls" id="sty"></div><h3 class="rh">Around the world</h3><div class="sls" id="reg"></div></section>
-<footer>The players start from the written notes. Urge one, or move a slider, and they rearrange their part by rule, not from a script. The music is <span class="cmp"></span>’s own notes, orchestrated for these twelve where needed, from free editions by the <a href="https://www.mutopiaproject.org/">Mutopia Project</a> (<a href="https://github.com/joshrabinowitz/Orchestron/blob/main/songs/README.md">sources and licenses</a>). Each world slider borrows a few traits from a large and varied region; it is a sketch, not the real tradition.</footer>
+<footer>The players start from the written notes. Move a slider and they rearrange their part by rule, not from a script. The music is <span class="cmp"></span>’s own notes, orchestrated for these fifteen where needed, from free editions by the <a href="https://www.mutopiaproject.org/">Mutopia Project</a> (<a href="https://github.com/joshrabinowitz/Orchestron/blob/main/songs/README.md">sources and licenses</a>). Each world slider borrows a few traits from a large and varied region; it is a sketch, not the real tradition.</footer>
 </main>
 <!-- raise v whenever the song files change, so browsers do not mix old songs with a new page -->
-<script src="songs/grieg.js?v=3"></script>
-<script src="songs/toccata.js?v=4"></script>
-<script src="songs/elise.js?v=3"></script>
-<script src="songs/fifth.js?v=3"></script>
-<script src="songs/moonlight.js?v=3"></script>
-<script src="songs/gymnopedie.js?v=4"></script>
-<script src="songs/nachtmusik.js?v=3"></script>
-<script src="songs/air.js?v=3"></script>
-<script src="songs/bumblebee.js?v=4"></script>
-<script src="songs/seventh.js?v=3"></script>
+<script src="songs/grieg.js?v=4"></script>
+<script src="songs/toccata.js?v=5"></script>
+<script src="songs/elise.js?v=4"></script>
+<script src="songs/fifth.js?v=4"></script>
+<script src="songs/moonlight.js?v=4"></script>
+<script src="songs/gymnopedie.js?v=5"></script>
+<script src="songs/nachtmusik.js?v=4"></script>
+<script src="songs/air.js?v=4"></script>
+<script src="songs/bumblebee.js?v=5"></script>
+<script src="songs/seventh.js?v=4"></script>
 <script>
 const $=s=>document.querySelector(s),R='#d4351c',B='#1e5c9b',O='#c98200',G='#2e7d57',K='#1a1a1a',Y='#f4b223',W='#fff';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* songs/*.js: times in quarter notes, stored as 48ths [gap, pitch, length]; one real part per player, split into segments */
 const unpack=a=>{const o=[];let t=0;for(let i=0;i<a.length;i+=3){t+=a[i];o.push({t:t/48,n:a[i+1],d:a[i+2]/48})}return o};
 const P=SONGS.map(s=>{const parts=s.parts.map(([tier,a])=>{const seg=Array.from({length:s.segs},()=>[]);unpack(a).forEach(x=>{const k=Math.min(s.segs-1,Math.floor(x.t/s.len+1e-6));seg[k].push({...x,t:x.t-k*s.len})});return{tier,seg}});
- return{...s,parts,cmp:s.by.split(',')[0].split(' ').pop()}});
+ return{...s,parts,cmp:s.by.split(',')[0].split(' ').pop()}}).sort((a,b)=>a.by.match(/\d{4}/)-b.by.match(/\d{4}/)); /* oldest first */
 
-/* id, colour, register, entry pass, verb, motto, wide x,y, tall x,y */
+/* id, colour, register, wide x,y, tall x,y */
 const PL=[
-['Violin',R,76,3,'trilling','Cannot leave a long note alone.',385,612,95,790],
-['Viola',R,64,1,'filling gaps','Fills gaps nobody else noticed.',535,478,225,690],
-['Cello',R,52,0,'a little late','Always arrives a little late.',905,478,375,690],
-['Bass',R,40,0,'half the notes','Plays half and means it twice as much.',1042,622,505,790],
-['Flute',B,84,4,'up an octave','Leaps where it should step.',110,558,85,530],
-['Oboe',B,74,2,'as written','Plays what is written. Checks it, too.',270,349,228,440],
-['Clarinet',B,67,1,'running','Runs whenever there is room to run.',440,252,372,440],
-['Bassoon',B,48,0,'answering back','Tells the joke, then tells it again.',626,207,515,530],
-['Horn',O,58,4,'holding on','Holds one note until it glows.',815,207,85,265],
-['Trumpet',O,70,6,'about to shout','Waits. Waits. Announces.',1000,252,228,200],
-['Trombone',O,50,5,'sliding','Lives between the notes.',1170,349,372,200],
-['Timpani',G,43,5,'rolling','Two notes, many opinions.',1332,558,515,265]
-].map((a,i)=>({i,id:a[0],c:a[1],reg:a[2],ent:a[3],verb:a[4],motto:a[5],w:[a[6],a[7]],t:[a[8],a[9]],hit:0}));
+['Violin',R,76,300,640,60,815],
+['Viola',R,64,425,505,128,692],
+['Cello',R,52,905,432,365,645],
+['Bass',R,40,1145,640,540,815],
+['Flute',B,84,95,575,62,545],
+['Oboe',B,74,345,300,300,405],
+['Clarinet',B,67,500,232,428,440],
+['Bassoon',B,48,660,200,538,545],
+['Horn',O,58,820,204,85,265],
+['Trumpet',O,70,990,240,228,200],
+['Trombone',O,50,1165,330,372,200],
+['Timpani',G,43,1335,550,515,265],
+/* seconds: they share an instrument's sound, but have their own part, looks, and character */
+['Viola 2',R,60,572,432,235,645],
+['Cello 2',R,48,1040,505,472,692],
+['Flute 2',B,75,205,415,172,440]
+].map((a,i)=>({i,id:a[0],kin:a[0].replace(' 2',''),name:(a[0].endsWith('2')?'second ':'')+a[0].replace(' 2','').toLowerCase(),c:a[1],reg:a[2],w:[a[3],a[4]],t:[a[5],a[6]],hit:0}));
 let PASS=8,arrs=[];
 
-/* each player's habits, used when a player is urged to play their own way */
+/* each player's habits, used when the conductor asks a player to do it their way */
 function arrange(id,pc,N){
  const out=[];if(!N.length)return out;
  const pcs=new Set(N.map(x=>x.n%12)),last=N.length-1;let L=0;N.forEach((x,i)=>{if(x.d>=N[L].d-.01)L=i});
@@ -159,6 +163,9 @@ function arrange(id,pc,N){
  case'Violin':if(i==L&&long){drop(x);shake(x,j=>n+(j%2?(pcs.has((n+1)%12)?1:2):0))}else keep(x);break;
  case'Viola':keep(x);if(i%7==4&&d*pc.u>.15)add(third(n),t+d/2,d/2);break;
  case'Cello':if((i==L&&long)||i%8==5){drop(x);add(n,t+d*.25,d*.75)}else keep(x);break;
+ case'Viola 2':if(i%6==3&&d*pc.u>.3){drop(x);add(n,t,d/2);add(n,t+d/2,d/2)}else keep(x);break;
+ case'Cello 2':if(i%8==5&&t>=.25){drop(x);add(n,t-.25,d+.25)}else keep(x);break;
+ case'Flute 2':if(i%9==4&&n>71){drop(x);add(n-12,t,d)}else keep(x);break;
  case'Bass':same&&i%2?drop(x):keep(x);break;
  case'Flute':if(i%9==4&&n<86){drop(x);add(n+12,t,d)}else keep(x);break;
  case'Clarinet':if(i==L&&long){drop(x);[0,1,2,3,4,3,2,1].forEach((s,j)=>add(down(n,s),t+j*d/8,d/8))}else keep(x);break;
@@ -189,7 +196,7 @@ const REG=[ /* key, label, traits, scale in cents above the tonic */
    plays them on that region's pattern. Fast passages keep only the notes on the pattern; long notes are struck again on
    it, moving by fig (semitones, then fitted to the region's scale). hits may differ by player j */
 const GROOVE={waf:{hits:'x.x.xx.x.x.x',fig:[0,0,7,0]},saf:{hits:j=>j%2?'..x..x..x..x':'x..x..x..x..',fig:[0,12,7]},mena:{hits:'xx.xx.x.',fig:[0,1,0,-2]},sas:{hits:'x..xx..x...xx..x',fig:[0,1,0,-1,4]},
-cas:{hits:'x.xxx.xxx.xxx.xx',fig:[0,7,12,7]},eas:{at:[0,.36,.6,.76,.87,.94],fig:[0]},sea:{hits:j=>[3,2,7,10,11,8].includes(j)?'x.......x.......':[1,6,9].includes(j)?'x...x...x...x...':'xxxxxxxxxxxxxxxx',fig:[0,2,0,4]},eeu:{hits:'x.xxx.',four:'x.x.x.xx',fig:[0,2,0,-1]},
+cas:{hits:'x.xxx.xxx.xxx.xx',fig:[0,7,12,7]},eas:{at:[0,.36,.6,.76,.87,.94],fig:[0]},sea:{hits:j=>[3,2,7,10,11,8,13].includes(j)?'x.......x.......':[1,6,9,12,14].includes(j)?'x...x...x...x...':'xxxxxxxxxxxxxxxx',fig:[0,2,0,4]},eeu:{hits:'x.xxx.',four:'x.x.x.xx',fig:[0,2,0,-1]},
 weu:{hits:'x.xx.xx.xx.x',fig:[0,0,2,0]},lat:{hits:'x..x..x...x.x...',fig:[0,12,7,12]},nam:{hits:'x..x..x.x..x..x.',fig:[0,0,-2,3]},pac:{hits:'x.xxx.x.xxx.xxx.',fig:[0]}};
 function groove(part,j,W,k,cyc,len,odd){
  const on=REG.filter(r=>W[r[0]]>0);if(!on.length)return part;const tot=on.reduce((a,r)=>a+W[r[0]],0),out=[];
@@ -204,13 +211,6 @@ function groove(part,j,W,k,cyc,len,odd){
    if(!now)return;const end=now[0].t+Math.max(...now.map(x=>x.d));if(since&&h>end+slot*.5)return;
    const f=j==11?0:G.fig[since%G.fig.length];now.forEach(x=>out.push({...x,t:h,d:Math.max(.08,Math.min(since||now[0].d>next-h?next-h:x.d,next-h)*.92),n:x.n+f}))})}
  return out.sort((a,b)=>a.t-b.t)}
-/* tapping a player in the pit urges them into one of these, for them alone: [label, strengths added to the sliders] */
-const URGE=[['jazzy',{jazz:1,swing:.8}],['their own way',{habit:1}],['swinging',{swing:1}],['avant-garde',{avant:.8}],['West African',{waf:1}],['Middle Eastern',{mena:1}],['South Asian',{sas:1}],['East Asian',{eas:1}],['Southeast Asian',{sea:1}],['Eastern European',{eeu:1}],['Western European',{weu:1}],['Latin',{lat:1}],['North American',{nam:1}],['Pacific',{pac:1}]];
-const urge=p=>{
- const tune=()=>ev.filter(e=>e.p==p.i&&!e.x).map(e=>[e.t.toFixed(2),e.n.toFixed(1),e.gl||0].join()),was=tune(),old=new Set(was),f=frac(now());
- /* skip a style that would leave this player sounding the same in this piece */
- for(const u of URGE.filter(u=>u!=p.own).sort(()=>Math.random()-.5)){p.own=u;build();const t=tune();if(!was.length||t.filter(x=>!old.has(x)).length>=.15*t.length)break}
- pos=unfrac(f);if(playing)anchor(pos);p.hit=1;restyle();if(!playing)play()};
 const Z={};[...STY,...REG].forEach(r=>Z[r[0]]=0);
 const hash=(...a)=>{const x=Math.sin(a.reduce((s,v,i)=>s+v*(12.9898+i*65.11),3.7))*43758.5453;return x-Math.floor(x)};
 let curI=0;
@@ -231,9 +231,12 @@ seventh:[['The procession arrives'],['Passing by',[0,.05],[.5,.9],[1,.05]],['Slo
 const flat=()=>Array(RN).fill(BASE);let shape='Steady, 0',score=flat(); /* score: the piece's own arc, which the conductor follows */
 const through=pts=>flat().map((_,i)=>{const x=i/(RN-1),b=Math.max(1,pts.findIndex(p=>x<=p[0])),[p,q]=[pts[b-1],pts[b]];return p[1]+(q[1]-p[1])*(1-Math.cos(Math.PI*(x-p[0])/(q[0]-p[0])))/2});
 /* what the conductor asks for: [what it means, face, gesture]. Most requests change that player's notes or style for a few bars */
-const ASK={cue:['come in','keen','point'],front:['step forward','fond','open'],cut:['rest now','stern','fist'],watch:['stay with me','sly','point'],crisp:['shorter notes','stern','pinch'],long:['longer notes','fond','open'],own:['do it your way','sly','wave'],fewer:['fewer notes','stern','flat'],up:['up an octave','keen','up'],down:['down an octave','stern','flat'],swing:['swing it','sly','wave'],jazz:['jazz it up','sly','wave'],slide:['slide into the notes','fond','wave'],sing:['sing the line','fond','open'],swell:['grow through the phrase','keen','up'],fade:['taper the phrase','fond','flat'],accent:['mark the beat','stern','pinch'],under:['play under the tune','stern','flat'],urge:['I saw that','shock','hip'],tempo:['new tempo','keen','open'],wait:['','sly','hip'],end:['','fond','open']};
+const ASK={cue:['come in','keen','point'],front:['step forward','fond','open'],cut:['rest now','stern','fist'],watch:['stay with me','sly','point'],crisp:['shorter notes','stern','pinch'],long:['longer notes','fond','open'],own:['do it your way','sly','wave'],fewer:['fewer notes','stern','flat'],up:['up an octave','keen','up'],down:['down an octave','stern','flat'],swing:['swing it','sly','wave'],jazz:['jazz it up','sly','wave'],slide:['slide into the notes','fond','wave'],sing:['sing the line','fond','open'],swell:['grow through the phrase','keen','up'],fade:['taper the phrase','fond','flat'],accent:['mark the beat','stern','pinch'],under:['play under the tune','stern','flat'],notice:['you have my attention','fond','open'],tempo:['new tempo','keen','open'],wait:['','sly','hip'],end:['','fond','open']};
 const SAY={cue:['Now!','You. In.','With me. Go.','Your moment. Take it.','Eyes up. Now.','In you come.'],all:['Together. Now!','All of you. In!','As one, please. Now.'],front:['This one is yours.','Step out. I will hold them back.','Lead us.','Sing. They can wait.'],sing:['Sing it. Exactly as written.','Tell me the whole sentence.','A beautiful line. Let it speak.','This is the tune. Carry it.'],swell:['Grow. Slowly. Slowly.','Climb with it.','More, to the top of the phrase.','Build it. Do not rush it.'],fade:['Let it fall. Gently.','Taper it. Like a sigh.','Finish the phrase.','Down, and breathe.'],accent:['Lean on the first beat.','Mark it. Cleanly.','Together on the downbeat.','Exactly in time, please.'],under:['Under the tune, please.','Support. Do not compete.','Listen to the @.','Softer. The @ has it.'],cut:['And rest.','Thank you. Enough.','Sit. Breathe.','Enough. For now.']};
 const LINES={
+'Viola 2':[['own','Say it twice. I like it twice.'],['long','Longer. Outlast the other one.'],['swing','A little sway. There.'],['watch','Yes, you are my favorite. Today.']],
+'Cello 2':[['own','Be early. You have earned it.'],['slide','Tell it like an old story.'],['long','Hold it. Remember when?'],['watch','You played this in 1808, did you?']],
+'Flute 2':[['own','Lower. Like moonlight.'],['down','Down where it is dark.'],['long','Float there. Do not land.'],['watch','Blink if you can hear me.']],
 Violin:[['own','Go on, trill. You were going to.'],['fewer','Half the notes. Twice the truth.'],['slide','Slide into it. Shamelessly.'],['watch','I see you, Violin. Everyone does.']],
 Viola:[['own','Fill the gaps. Nobody else will.'],['up','Up an octave. Let them see you.'],['long','Longer. You have earned it.'],['watch','They never notice you. I do.']],
 Cello:[['own','Be late. Beautifully late.'],['slide','Make me cry.'],['long','Hold it until it hurts.'],['watch','Yes. That. Stay there.']],
@@ -246,7 +249,7 @@ Horn:[['own','Hold it until it glows.'],['long','Longer. Think of hills.'],['sli
 Trumpet:[['own','Wait for it. Wait.'],['fewer','Fewer notes. More glory.'],['crisp','Polish every one.'],['watch','It is not a fire alarm.']],
 Trombone:[['own','Slide. You know you want to.'],['slide','Miss it on the way up.'],['swing','Lazier.'],['watch','Hat off indoors. No? Fine.']],
 Timpani:[['own','Roll it.'],['fewer','One. Good. Thump.'],['watch','Gently. The floor is old.']]};
-let orders=[];const FAM=[['the strings',0,1,2,3],['the woodwinds',4,5,6,7],['the brass',8,9,10]];
+let orders=[];const FAM=[['the strings',0,1,2,3,12,13],['the woodwinds',4,5,6,7,14],['the violas',1,12],['the cellos',2,13],['the flutes',4,14],['the brass',8,9,10]];
 const WAYS=new Map(),way=(p,pc,k,N)=>{const id=pc.id+k+p.id;if(!WAYS.has(id))WAYS.set(id,arrange(p.id,pc,N));return WAYS.get(id)};
 const FORCE=.25; /* how far the shape pushes loudness and speed; 1 is full. Who joins in follows the piece, through the conductor. */
 let ramp=flat();
@@ -259,7 +262,7 @@ const level=(f,A=ramp)=>{const x=Math.max(0,Math.min(1,f))*(RN-1),a=Math.floor(x
 const frac=x=>{const w=where(x);return(w.k+Math.min(1,w.beat/cur.len))/PASS},unfrac=f=>{const y=Math.max(0,Math.min(.9999,f))*PASS,k=Math.floor(y);return spans[k][0]+(y-k)*cur.len*spans[k][1]};
 function build(){
  const pc=cur,i=curI,{ton,minor,pair}=pc;PASS=pc.segs;
- arrs=Array.from({length:PASS},(_,k)=>PL.map((p,j)=>{const N=pc.parts[j].seg[k];return p.own?.[1].habit?arrange(p.id,pc,N):N}));
+ arrs=Array.from({length:PASS},(_,k)=>PL.map((p,j)=>{const N=pc.parts[j].seg[k];return N}));
  /* each scale degree moves to one region's tuning, so all players agree on pitch */
  const tune=V=>{const sc=REG.filter(r=>r[3]&&V[r[0]]>0),tot=sc.reduce((q,r)=>q+V[r[0]],0);
  return n=>{const c=((n-ton)%12+12)%12;let u=hash(c,91)*Math.max(1,tot);for(const r of sc){u-=V[r[0]];if(u<0){const l=typeof r[3]=='function'?r[3](minor):r[3];let b=0,bd=99;[...l,1200].forEach(v=>{const d=Math.abs(v/100-c);if(d<bd){bd=d;b=v/100}});return n-c+b}}return n};},bend=tune(Z);
@@ -275,10 +278,10 @@ function build(){
  for(let k=0;k<PASS;k++){
   let I=0,J=0;for(let z=0;z<8;z++){I+=level((k+(z+.5)/8)/PASS)/8;J+=level((k+(z+.5)/8)/PASS,score)/8}K0=k*pc.len;const st=(I<.5?J*(.5+I):Math.max(J,2*I-1))*8,s=pc.u/pace(pc,K0+pc.len/2)/(pc.rush?pc.rush[0]+(pc.rush[1]-pc.rush[0])*k/(PASS-1):1)/(1+(Math.max(pc.acc,1.15)-1)*(2*I-1)*FORCE),loud=1,lay=1;spans.push([T,s]);
   /* loudness follows the shape one bar at a time; the style sliders' own sounds (o.x) do not */
-  const put=(f,t,d,n,p,v,o)=>{const a=f(t),at=T+a*s,e=!o.x&&p>3&&p<8?Math.min(at,pc.early||0):0;ev.push({t:at-e,d:Math.max(.03,(f(t+d)-a)*s),n,p,v:v*(o.x?.42:.44+.11*(2*level((k+(Math.floor(t/pc.bar+1e-6)+.5)*pc.bar/pc.len)/PASS)-1)),...o})};
+  const put=(f,t,d,n,p,v,o)=>{const a=f(t),at=T+a*s,e=!o.x&&PL[p].c==B?Math.min(at,pc.early||0):0;ev.push({t:at-e,d:Math.max(.03,(f(t+d)-a)*s),n,p,v:v*(o.x?.42:.44+.11*(2*level((k+(Math.floor(t/pc.bar+1e-6)+.5)*pc.bar/pc.len)/PASS)-1)),...o})};
   const walk=t=>hash(slot(t),k,5)<Z.jazz;
   /* the conductor picks who plays, and brings one of the busiest players forward for each phrase */
-  const here=PL.map((p,j)=>(p.own||st>=pc.parts[j].tier)&&arrs[k][j].length?arrs[k][j].length:0),ph=pc.arc.findIndex(a=>K0<a[0]),was=k&&ph==pc.arc.findIndex(a=>K0-pc.len<a[0])?lead[k-1]:-1,top=Math.max(...here.slice(0,11)),pick=here.map((n,j)=>n>=top*.7&&n&&j<11&&!pc.mellow?.[PL[j].id]?j:-1).filter(j=>j>=0);
+  const here=PL.map((p,j)=>st>=pc.parts[j].tier&&arrs[k][j].length?arrs[k][j].length:0),ph=pc.arc.findIndex(a=>K0<a[0]),was=k&&ph==pc.arc.findIndex(a=>K0-pc.len<a[0])?lead[k-1]:-1,top=Math.max(...here.map((n,j)=>j==11?0:n)),pick=here.map((n,j)=>n>=top*.7&&n&&j!=11&&!pc.mellow?.[PL[j].id]?j:-1).filter(j=>j>=0);
   cast.push(here.map(n=>n>0));lead.push(here[was]?was:pick.length?pick[(ph*5+1)%pick.length]:-1);
   /* requests: about one every five seconds, starting on a barline; entrances are cued just before they happen */
   /* with every style at zero the conductor is a traditionalist: phrasing, balance, and emphasis, never different notes */
@@ -293,9 +296,9 @@ function build(){
      const off=N.filter(x=>Math.abs(x.t-Math.round(x.t))>.05).length,mean=N.reduce((a,x)=>a+x.n,0)/N.length,len=N.reduce((a,x)=>a+x.d,0)/N.length*s;
      /* only ask for what would make a real difference here */
      const fits={watch:!change,crisp:len>.2,long:N.some((x,i)=>N[i+1]&&N[i+1].t-x.t-x.d>.1),own:JSON.stringify(way(p,pc,k,arrs[k][j]).filter(x=>x.t>=b&&x.t<e))!=JSON.stringify(arrs[k][j].filter(x=>x.t>=b&&x.t<e)),fewer:off>1&&off<N.length&&j!=lead[k],up:mean<p.reg+7,down:mean>p.reg-5,swing:!pc.swing&&N.some(x=>Math.abs(x.t/pair%1-.5)<.05),jazz:N.some(x=>x.d>=.5),slide:len>.3};
-     for(const[kind,say]of LINES[p.id])if(fits[kind]&&(kind=='watch'?!change:change&&!p.own))pool.push([{kind,who:[j]},say])}
+     for(const[kind,say]of LINES[p.id])if(fits[kind]&&(kind=='watch'?!change:change))pool.push([{kind,who:[j]},say])}
     if(trad){pool.length=0;const jokes=hash(seed,5,23)<.2;for(const j of on){const N=arrs[k][j].filter(x=>x.t>=b&&x.t<e&&x.k!='drop');if(!N.length||(last.includes(j)&&on.length>2))continue;
-     const mid=(b+e)/2,avg=a=>a.reduce((q,x)=>q+x.n,0)/a.length,A1=N.filter(x=>x.t<mid),B1=N.filter(x=>x.t>=mid),up=A1.length&&B1.length?avg(B1)-avg(A1):0,name=lead[k]>=0?PL[lead[k]].id.toLowerCase():'';
+     const mid=(b+e)/2,avg=a=>a.reduce((q,x)=>q+x.n,0)/a.length,A1=N.filter(x=>x.t<mid),B1=N.filter(x=>x.t>=mid),up=A1.length&&B1.length?avg(B1)-avg(A1):0,name=lead[k]>=0?PL[lead[k]].name:'';
      const kind=jokes?'watch':up>1.5?'swell':up<-1.5||K0+e>=pc.arc[ph][0]-.01?'fade':j==lead[k]?'sing':N.length>=4*(e-b)/pc.bar&&hash(seed,j,9)<.5?'accent':name?'under':'accent';
      (kind=='watch'?[LINES[PL[j].id].at(-1)[1]]:SAY[kind].filter(x=>name&&j!=lead[k]||!x.includes('@'))).forEach(x=>pool.push([{kind,who:[j]},x.replace('@',name)]))}}
     if(!pool.length)on.forEach(j=>pool.push([{kind:'watch',who:[j]},LINES[PL[j].id].at(-1)[1]]));
@@ -305,9 +308,9 @@ function build(){
   const stress=t=>{const q=((t+1e-6)%pc.bar)/pc.bar,beat=Math.abs(t-Math.round(t))<.02;return(q<.01?1.12:pc.bar%2==0&&Math.abs(q-.5)<.01?1.05:beat?1:.93)*(.88+.26*level((K0+t)/(pc.len*PASS),score))};
   const shade=(a,t)=>{if(!a||!SAY[a])return 1;const o=mine.find(o=>t>=o.b&&t<o.e),x=o?(t-o.b)/(o.e-o.b):0;return a=='swell'?.95+.27*x:a=='fade'?1.1-.25*x:a=='sing'?1.12:a=='under'?.82:a=='accent'?(t%pc.bar<.02?1.2:.97):1};
   PL.forEach((p,j)=>{if(!here[j])return;const asked=t=>mine.find(o=>o.who.includes(j)&&t>=o.b&&t<o.e)?.kind,mineOwn=t=>asked(t)=='own';let part=arrs[k][j];if(mine.some(o=>o.kind=='own'&&o.who[0]==j))part=[...part.filter(x=>!mineOwn(x.t)),...way(p,pc,k,part).filter(x=>mineOwn(x.t))].sort((a,b)=>a.t-b.t);
-   const own=p.own?.[1],W=own?{...Z,...own}:Z,bend_=own?tune(REG.some(r=>r[3]&&own[r[0]])?own:Z):bend,both_=t=>own?.swing||asked(t)=='swing'?lop(swing(t,Math.max(Z.swing,own?.swing||.6))):both(t);
+   const W=Z,both_=t=>asked(t)=='swing'?lop(swing(t,Math.max(Z.swing,.6))):both(t);
    part=groove(part,j,W,k,cyc,pc.len,g.length==3);
-   part.forEach((x,q)=>{const ask=asked(x.t);if(ask=='fewer'&&Math.abs(x.t-Math.round(x.t))>.05)return;if(ask=='crisp')x={...x,d:x.d*.45};if(ask=='long'&&part[q+1])x={...x,d:Math.max(x.d,Math.min(4,part[q+1].t-x.t))};if(ask=='up'||ask=='down')x={...x,n:x.n+(ask=='up'?12:-12)};if(x.k=='drop'||(j==3&&walk(x.t)))return;const r=z=>hash(j,q,k,z),o={pz:st<2&&i==0};let n=bend_(x.n),t=x.t+(W.nam?W.nam*.03/s:0),v=(j==lead[k]?1.2:.93)*(pc.mellow?.[p.id]||1)*stress(x.t)*shade(ask,x.t);if(ask=='slide')o.gl=-1.5;if((j==3||own?.lat)&&t>=.25&&r(20)<W.lat*.7)t-=.25;
+   part.forEach((x,q)=>{const ask=asked(x.t);if(ask=='fewer'&&Math.abs(x.t-Math.round(x.t))>.05)return;if(ask=='crisp')x={...x,d:x.d*.45};if(ask=='long'&&part[q+1])x={...x,d:Math.max(x.d,Math.min(4,part[q+1].t-x.t))};if(ask=='up'||ask=='down')x={...x,n:x.n+(ask=='up'?12:-12)};if(x.k=='drop'||(j==3&&walk(x.t)))return;const r=z=>hash(j,q,k,z),o={pz:st<2&&pc.id=='grieg'};let n=bend(x.n),t=x.t+(W.nam?W.nam*.03/s:0),v=(j==lead[k]?1.2:.93)*(pc.mellow?.[p.id]||1)*stress(x.t)*shade(ask,x.t);if(ask=='slide')o.gl=-1.5;if(j==3&&t>=.25&&r(20)<W.lat*.7)t-=.25;
     if(r(1)<W.avant*.22)return;
     if(r(2)<W.avant*.55)n+=[-12,12,-13,11,23,6][Math.floor(r(3)*6)];
     if(r(4)<W.avant*.3)o.gl=(r(5)-.5)*14;
@@ -315,7 +318,7 @@ function build(){
     if(r(8)<W.avant*.2){put(both_,t,x.d,n+1,j,v*.6,o);put(both_,t,x.d,n+6,j,v*.5,o)}
     if(o.gl==null){if(r(9)<W.sas*.7)o.gl=r(10)<.5?-1:1;else if(r(11)<W.eas*.6)o.gl=-.8;else if(r(12)<W.nam*.6)o.gl=-.6}
     if(ask=='jazz'&&x.d>=.5){const g=Math.min(.25,x.d/3);put(both_,t,g,n-1,j,v*.85,o);put(both_,t+g,x.d-g,n,j,v,o)}else if(r(13)<W.jazz*.35&&x.d>=1){put(both_,t,x.d*.25,n-1,j,v*.8,o);put(both_,t+x.d*.25,x.d*.75,n,j,v,o)}else put(both_,t,x.d,n,j,v,o);
-    if(W.pac&&(j==1||j==8||own?.pac))put(both_,t,x.d,n+(j==1?-5:7),j,v*W.pac*.8,{})})});
+    if(W.pac&&(j==1||j==8))put(both_,t,x.d,n+(j==1?-5:7),j,v*W.pac*.8,{})})});
   /* jazzy: the bass walks, one note a beat, toward the next chord */
   if(Z.jazz)for(let t=0;t<pc.len-.01;t+=pc.w)if(walk(t)){const nx=root(t+pc.w),n=root(t),c=Math.max(1,Math.round(pc.w*(pc.u>.7?2:1)));for(let z=0;z<c;z++)put(both,t+z*pc.w/c,pc.w/c*.9,n+(z&&z==c-1?nx-n+(nx>n?-1:1):[0,q3,7,12][z%4]),3,.9,{pz:1})}
   const each=(a,f)=>{if(a>0)for(let c=0;c<pc.len-.01;c+=cyc)f(c)};
@@ -339,14 +342,14 @@ async function gotSound(id){
   return{m,a,s:Math.max(0,s/a.sampleRate-.002+Math.max(0,on-.015))}}));
  BANK[id]=out;delete SND[id]}catch(e){console.warn('Using the synth for '+id,e)}sayReal()}
 function sayReal(){const n=Object.keys(BANK);$('#real').textContent=real?'Sound: recorded':'Sound: synth';$('#real').setAttribute('aria-pressed',real);
- $('#realnote').textContent=!real?'All twelve players are synthesized.':n.length==12?'All twelve players are recorded.':n.length?`Recorded so far: ${n.map(x=>x.toLowerCase()).sort().join(', ')}. The rest are synthesized.`:'Recordings are loading. The synth plays until then.'}
+ $('#realnote').textContent=!real?'All fifteen players are synthesized.':n.length==12?'All fifteen players are recorded.':n.length?`Recorded so far: ${n.map(x=>x.toLowerCase()).sort().join(', ')}. The rest are synthesized.`:'Recordings are loading. The synth plays until then.'}
 /* a note more than 5 semitones past the recordings moves by octaves; the first three were approved without this */
 function reach(n,id,B){if(id=='Violin'||id=='Cello'||id=='Horn')return n;const m=Object.values(B).flat().map(z=>z.m),lo=Math.min(...m)-5,hi=Math.max(...m)+5;while(n<lo)n+=12;while(n>hi)n-=12;return n}
 function sample(e,at,p,d){
- const B=BANK[p.id],kind=B.hit?'hit':e.pz&&B.pz?'pz':d<.24?'sp':'sus',n=reach(e.n,p.id,B),z=B[kind].reduce((a,b)=>Math.abs(b.m-n)<Math.abs(a.m-n)?b:a),gl=kind=='hit'?0:e.gl;
+ const B=BANK[p.kin],kind=B.hit?'hit':e.pz&&B.pz?'pz':d<.24?'sp':'sus',n=reach(e.n,p.kin,B),near=[...B[kind]].sort((a,b)=>Math.abs(a.m-n)-Math.abs(b.m-n)),z=p.id!=p.kin&&near[1]&&Math.abs(near[1].m-n)<5?near[1]:near[0] /* seconds use the next recording, so a pair sounds like two people */,gl=kind=='hit'?0:e.gl;
  const g=AC.createGain(),l=AC.createBiquadFilter(),pan=AC.createStereoPanner(),q=2**((n-z.m)/12);
  l.type='lowpass';l.frequency.value=p.id=='Horn'?900+5200*e.v*e.v:(2500+9500*e.v)*(cur.mellow?.[p.id]?.42:p.id=='Clarinet'?.55:1); /* softer notes are darker */
- pan.pan.value=(p.w[0]-720)/900;const vol=LOUD[p.id]*e.v,ring=kind=='hit'?(d<.24?.5:2):kind=='pz'?.7:kind=='sp'?Math.max(d,.16):d,rel=kind=='sus'?.14:.1;
+ pan.pan.value=(p.w[0]-720)/900;const vol=LOUD[p.kin]*PAIR(p)*(p.room>performance.now()?1.25:1)*e.v,ring=kind=='hit'?(d<.24?.5:2):kind=='pz'?.7:kind=='sp'?Math.max(d,.16):d,rel=kind=='sus'?.14:.1;
  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+(kind=='sus'?.02:kind=='hit'?.003:.007));g.gain.setValueAtTime(vol,at+Math.max(.021,ring-.02));g.gain.linearRampToValueAtTime(0,at+Math.max(.021,ring-.02)+rel);
  l.connect(g);g.connect(pan);pan.connect(master);
  /* a held note longer than its recording crossfades back into the steady part, as often as needed */
@@ -356,6 +359,7 @@ function sample(e,at,p,d){
   if(t>at){x.gain.setValueAtTime(0,t);x.gain.linearRampToValueAtTime(1,t+X)}
   if(more){x.gain.setValueAtTime(1,out-X);x.gain.linearRampToValueAtTime(0,out)}
   o.connect(x);x.connect(l);o.start(t,from);o.stop(more?out:end);if(!more)break;t=out-X;from=z.s+.8}}
+const PAIR=p=>PL.some(q=>q!=p&&q.kin==p.kin)?.84:1; /* two of a kind share the space of one and a half */
 const LOUD={Violin:.2,Viola:.25,Cello:.25,Bass:.31,Flute:.28,Oboe:.23,Clarinet:.27,Bassoon:.28,Horn:.28,Trumpet:.24,Trombone:.26,Timpani:.53};
 /* drums, gongs, plucks and drones */
 function extra(e,at){
@@ -378,7 +382,7 @@ function sliders(){
  const all=[...document.querySelectorAll('.sl input')],show=x=>{Z[x.dataset.k]=x.value/100;x.previousElementSibling.lastChild.textContent=x.value;x.style.setProperty('--v',x.value+'%')};
  const later=()=>{clearTimeout(rsT);rsT=setTimeout(restyle,90)};
  all.forEach(x=>{show(x);x.oninput=()=>{show(x);later()}});
- $('#zero').onclick=()=>{PL.forEach(p=>p.own=null);all.forEach(x=>{x.value=0;show(x)});later()};
+ $('#zero').onclick=()=>{all.forEach(x=>{x.value=0;show(x)});later()};
  $('#dice').onclick=()=>{all.forEach(x=>{x.value=0});const pick=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);[...pick(all.slice(0,3),1),...pick(all.slice(3),2)].forEach(x=>x.value=40+Math.floor(Math.random()*61));all.forEach(show);later();if(!playing)play()}}
 
 /* ---------- state and score ---------- */
@@ -402,13 +406,13 @@ function audio(ctx){
  const v=AC.createConvolver(),g=AC.createGain();v.buffer=b;g.gain.value=.35;master.connect(v);v.connect(g);g.connect(c)}
 function sound(e,at){
  if(e.x)return extra(e,at);
- const p=PL[e.p],f=440*2**((e.n-69)/12),d=Math.max(.06,e.d/rate);if(real&&BANK[p.id])return sample(e,at,p,d);const o=AC.createOscillator(),g=AC.createGain(),l=AC.createBiquadFilter(),pan=AC.createStereoPanner();
+ const p=PL[e.p],f=440*2**((e.n-69)/12),d=Math.max(.06,e.d/rate);if(real&&BANK[p.kin])return sample(e,at,p,d);const o=AC.createOscillator(),g=AC.createGain(),l=AC.createBiquadFilter(),pan=AC.createStereoPanner();
  pan.pan.value=(p.w[0]-720)/900;l.type='lowpass';o.frequency.value=f;let vol=.13*e.v,end=at+d;
  if(p.id=='Timpani'){o.type='sine';o.frequency.setValueAtTime(f*1.5,at);o.frequency.exponentialRampToValueAtTime(f,at+.06);l.frequency.value=900;vol*=2.4;end=at+.4;g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.001,end)}
  else if(e.pz&&(p.c==R)){o.type='triangle';l.frequency.value=f*5;vol*=2;end=at+.35;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.006);g.gain.exponentialRampToValueAtTime(.001,end)}
- else{const brass=p.c==O,str=p.c==R;o.type=str||brass?'sawtooth':p.id=='Flute'?'sine':p.id=='Clarinet'?'square':p.id=='Oboe'||p.id=='Bassoon'?'sawtooth':'triangle';
+ else{const brass=p.c==O,str=p.c==R;o.type=str||brass?'sawtooth':p.kin=='Flute'?'sine':p.id=='Clarinet'?'square':p.id=='Oboe'||p.id=='Bassoon'?'sawtooth':'triangle';
   l.frequency.setValueAtTime(f*(brass?1.5:str?3:4),at);if(brass)l.frequency.linearRampToValueAtTime(f*(2+4*e.v),at+Math.min(.12,d/2));
-  vol*=p.id=='Flute'?1.1:p.id=='Clarinet'?.45:.65;const a=Math.min(.03,d/3);
+  vol*=p.kin=='Flute'?1.1:p.id=='Clarinet'?.45:.65;const a=Math.min(.03,d/3);
   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+a);g.gain.setValueAtTime(vol,Math.max(at+a,end-.02));g.gain.linearRampToValueAtTime(0,end+.05);end+=.06}
  if(e.gl&&p.id!='Timpani'){o.frequency.setValueAtTime(f*2**(e.gl/12),at);o.frequency.exponentialRampToValueAtTime(f,at+Math.min(.18,d*.6))}
  o.connect(l);l.connect(g);g.connect(pan);pan.connect(master);o.start(at);o.stop(end+.02)}
@@ -434,6 +438,16 @@ const dots=(c,...a)=>`<g fill="${c}">${a.map(([x,y,r=2.2])=>`<circle cx="${x}" c
 const fiddle=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 -26C16 -28 17 -8 9 0C24 10 20 36 0 36S-24 10 -9 0C-17 -8 -16 -28 0 -26z" fill="url(#gV)" stroke="${K}" stroke-width="2"/><path d="M-9 8q3 6 0 12M9 8q-3 6 0 12" stroke="${K}" stroke-width="1.6" fill="none"/><path d="M0 -72V34" stroke="${K}" stroke-width="5"/><circle cy="-74" r="4.5"/><path class="move" d="M-40 14L42 4" stroke="${K}" stroke-width="3"/></g>`;
 /* coat: two colours, legs: colour, size: width and height, stands: no stool; body, head, tool (the instrument); @ is the coat, ~ its dark side */
 const LOOK={
+'Viola 2':{coat:['#9a86d8','#3d2d72'],legs:'#2a2150',size:[.95,1.05],
+ body:`<path d="M-17 -127Q0 -132 17 -127L25 -58H-25z" fill="@"/><path d="M-17 -127L0 -88L17 -127L9 -129L0 -110L-9 -129z" fill="#f2c44b"/><path d="M-21 -84H21M-23 -70H23" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`,
+ head:`<g fill="#c4551f" stroke="#8a3510" stroke-width="1.500"><circle cx="-23" cy="-152" r="12"/><circle cx="23" cy="-152" r="12"/><circle cx="-22" cy="-171" r="13"/><circle cx="22" cy="-171" r="13"/><circle cx="-9" cy="-184" r="13"/><circle cx="10" cy="-184" r="13"/></g>`+face(20,23,'url(#gW)','#8a3510')+`<path d="M-20 -166Q0 -178 20 -166L20 -160Q0 -171 -20 -160z" fill="#f2c44b"/>`+cheeks()+eye(-153)+dots('#c4551f',[-12,-146,1.3],[-8,-144,1.3],[9,-144,1.3],[13,-146,1.3])+mouth('M-7 -140q6 5 13 -2'),tool:fiddle(42,-122,.72,78)},
+'Cello 2':{coat:['#d8ab55','#6b4410'],legs:'#3a2a14',size:[1.06,1],
+ body:`<path d="M-21 -127Q0 -132 21 -127Q32 -92 28 -57H-28Q-32 -92 -21 -127z" fill="@"/><path d="M-21 -126L-8 -58M21 -126L8 -58" stroke="#fffaf0" stroke-opacity=".5" stroke-width="3"/>`,
+ head:face(22,24,'url(#gW)','#8d887d')+`<path d="M-23 -152Q-31 -160 -25 -170Q-19 -166 -20 -156zM23 -152Q31 -160 25 -170Q19 -166 20 -156z" fill="#ece8df" stroke="#b5afa2"/><path d="M-22 -148Q-25 -112 0 -101Q25 -112 22 -148Q12 -139 0 -142Q-12 -139 -22 -148z" fill="#f4f1ea" stroke="#b5afa2" stroke-width="1.500"/><path d="M-10 -134Q-9 -118 -3 -110M8 -134Q8 -120 4 -111" stroke="#cfc9bb" stroke-width="2" fill="none"/><path d="M-17 -165q6 -5 12 -1M5 -166q6 -4 12 1" stroke="#cfc9bb" stroke-width="5" stroke-linecap="round" fill="none"/>`+shut(-155)+mouth('M-5 -137q5 4 10 0')+cheeks(5,15,-149,.45),tool:fiddle(5,-52,1.06,7)},
+'Flute 2':{coat:['#6f7fce','#232c66'],legs:'#1c2350',size:[1,.97],
+ body:`<path d="M-19 -126Q0 -133 19 -126Q40 -98 32 -58Q22 -66 16 -57Q8 -66 0 -57Q-8 -66 -16 -57Q-22 -66 -32 -58Q-40 -98 -19 -126z" fill="@"/><path d="M-13 -118Q0 -124 13 -118Q18 -92 0 -72Q-18 -92 -13 -118z" fill="#e8dcc0"/><path d="M-8 -110q4 4 8 0q4 4 8 0M-9 -100q4.500 4 9 0q4.500 4 9 0M-6 -90q3 4 6 0q3 4 6 0" stroke="#a08c60" stroke-width="1.800" fill="none"/>`,
+ head:`<path d="M-24 -164L-30 -193Q-15 -188 -7 -177zM24 -164L30 -193Q15 -188 7 -177z" fill="#3c4a96"/><ellipse cy="-155" rx="27" ry="25" fill="#5463b4" stroke="#232c66" stroke-width="3"/><circle cx="-10" cy="-157" r="12.500" fill="#f7efdc"/><circle cx="10" cy="-157" r="12.500" fill="#f7efdc"/><g class="eyes"><circle cx="-10" cy="-157" r="8" fill="#f4b223"/><circle cx="10" cy="-157" r="8" fill="#f4b223"/><circle cx="-10" cy="-157" r="4.500" fill="#1a1a1a"/><circle cx="10" cy="-157" r="4.500" fill="#1a1a1a"/></g><path d="M-4 -149L0 -140L4 -149z" fill="#c98200"/><path d="M-3 -181a9 9 0 1 0 10 9a7 7 0 1 1 -10 -9z" fill="#ffe28a"/>`,
+ tool:`<path d="M-20 -135L70 -150" stroke="#8a6d1c" stroke-width="10"/><path d="M-20 -137L70 -152" stroke="#ffe9a8" stroke-width="3"/>${dots(K,[24,-143,2.2],[36,-145,2.2],[48,-147,2.2])}`},
 Violin:{coat:['#f0523a','#9b1410'],legs:'#241014',size:[.96,1.04],
  body:`<path d="M-19 -126Q0 -132 19 -126L22 -78L36 -34L11 -60H-11L-36 -34L-22 -78z" fill="@"/>${shirt}<path d="M0 -124q-9 5 -3 9q-8 4 -1 9q-4 4 4 7q8 -3 4 -7q7 -5 -1 -9q6 -4 -3 -9z" fill="#fff" stroke="#d9cfc0"/>`,
  head:face(21,26,'url(#gW)','~')+cheeks()+`<path d="M-15 -165l10 4M15 -165l-10 4" stroke="${K}" stroke-width="2.6"/>`+shut(-155)+mouth('M-4 -140q5 -3 9 1')+`<path d="M-23 -152Q-34 -186 -8 -188Q12 -200 40 -184Q27 -185 25 -179Q40 -180 45 -166Q32 -174 24 -170Q32 -164 30 -154Q18 -172 2 -172Q-14 -172 -23 -152z" fill="#43160c"/>`,tool:fiddle(40,-128,.62,78)},
@@ -480,12 +494,12 @@ Timpani:{coat:['#46a377','#1c5a3d'],legs:'#123324',size:[1.14,1.02],
  tool:`<path d="M-62 -56H-2A30 34 0 0 1 -62 -56M2 -56H62A30 34 0 0 1 2 -56" fill="url(#gC)"/><path d="M-54 -50Q-50 -38 -42 -32M10 -50Q14 -38 22 -32" stroke="#ffe0c0" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/><path d="M-66 -57H66" stroke="#f3ead6" stroke-width="7"/><path d="M-66 -53H66M-32 -53v27M32 -53v27" stroke="#5e2008" stroke-width="2"/>`}};
 /* a music stand in front of its player, on the conductor's side. It faces the player, so we see its back and the tops of the pages */
 const stand=(x,h=0)=>{const d=x<0?1:-1;return`<g transform="translate(${x} 12)"><ellipse cy="-1" rx="17" ry="4" fill="url(#gS)"/><path d="M0 ${-44-h}V-12M0 -14L-13 0M0 -14L13 0M0 -14V2" stroke="${K}" stroke-width="3" stroke-linecap="round" fill="none"/><g transform="translate(0 ${-h}) skewY(${8*d})"><path d="M-19 -74L-1 -72V-50H-19zM19 -74L1 -72V-50H19z" fill="#fffdf5" stroke="#b9b2a2"/><path d="M-22 -67H22L20 -41H-20z" fill="#2f2f35" stroke="#111" stroke-width="1.500"/><path d="M-15 -61H15M-14 -47H14" stroke="#5b5b65" stroke-width="2"/><path d="M-22 -41H22" stroke="#111" stroke-width="4" stroke-linecap="round"/></g></g>`};
-const STANDS={Violin:44,Viola:44,Cello:-58,Bass:-60,Flute:44,Oboe:42,Clarinet:42,Bassoon:46,Horn:46,Trumpet:-42,Trombone:-42,Timpani:-90};
+const STANDS={'Viola 2':44,'Cello 2':-58,'Flute 2':42,Violin:44,Viola:44,Cello:-58,Bass:-60,Flute:44,Oboe:42,Clarinet:42,Bassoon:46,Horn:46,Trumpet:-42,Trombone:-42,Timpani:-90};
 const lg=(id,a,b,x=0,y=1)=>`<linearGradient id="${id}" x2="${x}" y2="${y}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`,rg=(id,a,b,o='')=>`<radialGradient id="${id}" cx=".38" cy=".3" r=".8"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"${o}/></radialGradient>`;
-const DEFS='<defs>'+Object.entries(LOOK).map(([k,v])=>lg('c'+k,...v.coat,.5)).join('')+lg('gO','#ffd467','#b97a08',.5)+rg('gW','#ffffff','#e4dccb')+rg('gY','#ffd467','#dd9510')+rg('gK','#4a4a4f','#0d0d0f')+lg('gV','#c0702f','#5f2a10',1)+lg('gC','#f39a5c','#8f3512',1)+lg('gF','#f6deb2','#d9ab6b')+lg('gM','#e2b878','#b98243')+rg('gP','#fff0cf','#e0b878')
+const DEFS='<defs>'+Object.entries(LOOK).map(([k,v])=>lg('c'+k.replace(' ',''),...v.coat,.5)).join('')+lg('gO','#ffd467','#b97a08',.5)+rg('gW','#ffffff','#e4dccb')+rg('gY','#ffd467','#dd9510')+rg('gK','#4a4a4f','#0d0d0f')+lg('gV','#c0702f','#5f2a10',1)+lg('gC','#f39a5c','#8f3512',1)+lg('gF','#f6deb2','#d9ab6b')+lg('gM','#e2b878','#b98243')+rg('gP','#fff0cf','#e0b878')
 +`<radialGradient id="gS"><stop stop-color="#3b1d05" stop-opacity=".5"/><stop offset="1" stop-color="#3b1d05" stop-opacity="0"/></radialGradient><linearGradient id="gL" x2="0" y2="1"><stop stop-color="#ffd76a" stop-opacity="0"/><stop offset="1" stop-color="#ffdf8a" stop-opacity=".75"/></linearGradient></defs>`;
 /* arms: shoulder, elbow, hand. The last one follows the moving part of the instrument; both do for timpani */
-const ARMS={Violin:[[18,-112,48,-92,69,-132],[-20,-110,-8,-80,43,-102]],Viola:[[20,-112,52,-88,77,-129],[-22,-106,0,-74,45,-92]],Cello:[[22,-108,40,-88,11,-104],[-22,-108,-50,-84,-39,-42]],Bass:[[18,-112,34,-100,41,-126],[-20,-112,-48,-80,-25,-44]],Flute:[[14,-112,46,-104,50,-144],[-13,-112,6,-88,28,-139]],Oboe:[[17,-112,30,-92,-2,-109],[-17,-112,-34,-86,-8,-89]],Clarinet:[[17,-114,36,-92,13,-90],[-17,-114,-24,-86,7,-109]],Bassoon:[[18,-110,32,-92,12,-122],[-20,-110,-32,-80,-1,-84]],Horn:[[26,-110,30,-84,2,-88],[-28,-108,-54,-98,-44,-72]],Trumpet:[[29,-114,50,-88,22,-74],[-29,-114,-52,-116,-37,-138]],Trombone:[[20,-114,34,-112,15,-129],[-20,-114,-42,-86,-56,-106]],Timpani:[[26,-114,52,-104,42,-80],[-26,-114,-52,-104,-42,-80]]};
+const ARMS={'Viola 2':[[18,-112,52,-88,77,-129],[-20,-108,0,-74,45,-92]],'Cello 2':[[22,-108,40,-88,11,-104],[-22,-108,-50,-84,-39,-42]],'Flute 2':[[18,-112,46,-104,50,-144],[-18,-112,4,-88,28,-139]],Violin:[[18,-112,48,-92,69,-132],[-20,-110,-8,-80,43,-102]],Viola:[[20,-112,52,-88,77,-129],[-22,-106,0,-74,45,-92]],Cello:[[22,-108,40,-88,11,-104],[-22,-108,-50,-84,-39,-42]],Bass:[[18,-112,34,-100,41,-126],[-20,-112,-48,-80,-25,-44]],Flute:[[14,-112,46,-104,50,-144],[-13,-112,6,-88,28,-139]],Oboe:[[17,-112,30,-92,-2,-109],[-17,-112,-34,-86,-8,-89]],Clarinet:[[17,-114,36,-92,13,-90],[-17,-114,-24,-86,7,-109]],Bassoon:[[18,-110,32,-92,12,-122],[-20,-110,-32,-80,-1,-84]],Horn:[[26,-110,30,-84,2,-88],[-28,-108,-54,-98,-44,-72]],Trumpet:[[29,-114,50,-88,22,-74],[-29,-114,-52,-116,-37,-138]],Trombone:[[20,-114,34,-112,15,-129],[-20,-114,-42,-86,-56,-106]],Timpani:[[26,-114,52,-104,42,-80],[-26,-114,-52,-104,-42,-80]]};
 const SKIN={Viola:'gY',Clarinet:'gY',Bass:'gK',Trumpet:'gK'};
 const legs=c=>`<path d="M-10 -62Q-20 -61 -19 -48L-17 -18M10 -62Q20 -61 19 -48L17 -18" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -10h-18q0 -9 12 -9q6 0 6 9zM10 -10h18q0 -9 -12 -9q-6 0 -6 9z" fill="#111"/>`;
 /* a chair with a seat and back in the player's colours; the back's shape varies */
@@ -493,13 +507,16 @@ const BACK={round:'M-37 -58V-92Q-37 -124 0 -124T37 -92V-58z',square:'M-37 -58V-1
 const chair=id=>{const[a,b]=LOOK[id].coat,k=BACK[{Violin:'crest',Horn:'round',Viola:'round',Cello:'round',Flute:'crest',Bassoon:'crest',Trumpet:'crest',Clarinet:'round'}[id]||'square'];return`<path d="M-31 -54L-29 -14M31 -54L29 -14" stroke="#4a2a12" stroke-width="5" stroke-linecap="round"/><path d="${k}" fill="${b}" stroke="#7a4a22" stroke-width="6" stroke-linejoin="round"/><path d="M-37 -64H37L41 -50H-41z" fill="${a}" stroke="#7a4a22" stroke-width="3" stroke-linejoin="round"/><path d="M-41 -50H41V-44H-41z" fill="#7a4a22"/><path d="M-37 -45L-38 -2M37 -45L38 -2" stroke="#6b3d1a" stroke-width="6" stroke-linecap="round"/>`};
 const bend3=([a,b,c,d,x,y],dx=0,dy=0)=>`M${a} ${b}Q${(c+dx*.5).toFixed(1)} ${(d+dy*.5).toFixed(1)} ${(x+dx).toFixed(1)} ${(y+dy).toFixed(1)}`;
 function dress(p){const L=LOOK[p.id],dark=L.coat[1],arm=a=>`<g class="hand"><path d="${bend3(a)}" fill="none" stroke="${dark}" stroke-width="9" stroke-linecap="round"/><g>${p.id=='Timpani'?`<path d="M${a[4]} ${a[5]}l${a[4]>0?-13:13} 17" stroke="#d9b36a" stroke-width="3.500"/><circle cx="${a[4]+(a[4]>0?-13:13)}" cy="${a[5]+18}" r="6" fill="#fffaf0" stroke="${K}" stroke-width="1.5"/>`:''}<circle cx="${a[4]}" cy="${a[5]}" r="5.5" fill="url(#${SKIN[p.id]||'gW'})" stroke="${K}" stroke-width="1.5"/></g></g>`;
- return(L.body+`<g class="head">${L.head}</g>`+L.tool+ARMS[p.id].map(arm).join('')).replaceAll('"@"',`"url(#c${p.id})"`).replaceAll('"~"',`"${dark}"`)}
+ return(L.body+`<g class="head">${L.head}</g>`+L.tool+ARMS[p.id].map(arm).join('')).replaceAll('"@"',`"url(#c${p.id.replace(' ','')})"`).replaceAll('"~"',`"${dark}"`)}
 /* dances. q: beats so far; p.hit: 1 on a note, then fades; p.hold: 1 while a note lasts; p.high: pitch, in octaves from home; p.bow: -1 to 1, turning on each note.
    all moves everything, top the body above the seat, head the head, by how far the moving part of the instrument travels */
 /* go: how much of the dance shows, 0 while resting */
 let go=1;
 const PI=Math.PI,sin=Math.sin,snap=x=>Math.tanh(5*x),turn=(a,y=-60)=>`rotate(${(a*go).toFixed(2)} 0 ${y})`,move=(x,y)=>`translate(${(x*go).toFixed(2)} ${(y*go).toFixed(2)})`,size=(x,y,o=0)=>`translate(0 ${o}) scale(${(1+(x-1)*go).toFixed(3)} ${(1+(y-1)*go).toFixed(3)}) translate(0 ${-o})`;
 const DANCE={
+'Viola 2':(p,q)=>({top:turn(5*sin(PI*q)-3*p.hit),head:turn(-9*sin(PI*q/2),-134),by:p.bow*15}), /* sways against the other viola */
+'Cello 2':(p,q)=>({all:turn(3*sin(PI*q),0),head:turn(4+5*Math.max(0,sin(PI*q)),-134),by:p.bow*15}), /* rocks, as on a porch */
+'Flute 2':(p,q)=>({top:move(0,-3*p.swell)+turn(2*sin(PI*q/2)),head:turn(15*sin(PI*q/2),-134)}), /* still, but for the owl's head */
 Violin:(p,q,t)=>({top:turn(6*sin(PI*q)+p.hold*1.3*sin(t*38)),head:turn(-7-5*sin(PI*q),-134),by:p.bow*17}),
 Viola:(p,q)=>({all:move(4*sin(PI*q),-2*Math.abs(sin(PI*q))),top:turn(-3*sin(PI*q)),head:turn(7*sin(PI*q),-134),by:p.bow*15}),
 Cello:(p,q)=>({top:turn(8*sin(PI*q/2)),head:turn(9*sin(PI*q/2-.7),-134),by:p.bow*16}),
@@ -514,6 +531,9 @@ Trombone:(p,q)=>({all:move(5*sin(PI*q/2),0),top:turn(-5*sin(PI*q/2+.9)),by:-9+13
 Timpani:(p,q)=>({all:size(1+.06*p.hit,1-.07*p.hit),top:turn(4*snap(sin(PI*q/2))),head:turn(4*p.bow,-134),by:p.hit})};
 /* who they are: what they want in life, then what they feel now, with how lively it makes them, 0 to 1. All made up */
 const SOUL={
+'Viola 2':{want:'to be the favorite viola',rest:[['watching the viola',.7],['practicing a smile',.4],['sure it was a joke',.9]],play:[['agreeing loudly',1],['saying it better',.8]],front:'the favorite!',told:'was that for me?',end:'bowing again'},
+'Cello 2':{want:'to tell you a story',rest:[['back in my day',.6],['remembering 1808',.3],['resting both eyes',.1]],play:[['telling it slowly',.6],['at the good bit',.9]],front:'gather round',told:'heard it before',end:'and that was that'},
+'Flute 2':{want:'to be the moon',rest:[['only up at night',.3],['watching everyone',.7],['blinking slowly',.2]],play:[['casting moonlight',.8],['very low, very soft',.5]],front:'full moon',told:'who?',end:'off to hunt'},
 Violin:{want:'to be adored',rest:[['wants the tune back',1],['bored already',.3],['envies the flute',.6]],play:[['showing off',1],['wants more light',.7]],front:'adored at last',told:'mildly offended',end:'expecting roses'},
 Viola:{want:'to be noticed',rest:[['hopes to be asked',.4],['humming along',.8],['fine, really',.1]],play:[['filling gaps',.6],['quietly proud',.9]],front:'noticed!',told:'so grateful',end:'waving to Mum'},
 Cello:{want:'to be understood',rest:[['missing someone',.2],['daydreaming',.5],['needs a window',.3]],play:[['deep in feeling',1],['nearly weeping',.6]],front:'telling the truth',told:'feels seen',end:'still in the music'},
@@ -529,34 +549,40 @@ Timpani:{want:'one good thunderstorm',rest:[['itching to hit',1],['guarding the 
 /* a feeling lasts 7 to 13 seconds, and everyone changes at a different time */
 function feel(p,t){const S=SOUL[p.id],busy=playing&&p.inn,pool=busy?S.play:S.rest,m=pool[Math.floor((t+p.i*5.3)/(7+p.i*5%7))%pool.length];
  p.zest=(p.zest??.5)+((p.front||p.hey>.1?1:m[1])-(p.zest??.5))*.03;
- const say=ended?S.end:p.told?S.told:p.own?p.own[1].habit?p.verb:p.own[0]:p.front?S.front:m[0];if(say!=p.saying){p.saying=say;p.el.querySelector('.st').textContent=say}}
+ const say=ended?S.end:p.told?S.told:p.front?S.front:m[0];if(say!=p.saying){p.saying=say;p.st.textContent=say}}
 /* each keeps their own time: [speed against the beat, head start in beats] */
-const TIMING={Violin:[1,.3],Viola:[.5,.35],Cello:[.75,1.1],Bass:[1,.5],Flute:[.66,.2],Oboe:[1,0],Clarinet:[.75,.15],Bassoon:[1,0],Horn:[.5,.6],Trumpet:[.5,.25],Trombone:[.5,1.4],Timpani:[.25,.7]};
-/* a brief gesture: 0, then up to 1 and back over len seconds, once every per seconds */
-const NT=(t,per,len,off=0)=>{const x=((t+off)%per+per)%per;return x<len?sin(PI*x/len)**2:0};
-/* at rest, nobody sits the same way. z: how lively they feel */
+const TIMING={'Viola 2':[1,.8],'Cello 2':[.5,.9],'Flute 2':[.5,.1],Violin:[1,.3],Viola:[.5,.35],Cello:[.75,1.1],Bass:[1,.5],Flute:[.66,.2],Oboe:[1,0],Clarinet:[.75,.15],Bassoon:[1,0],Horn:[.5,.6],Trumpet:[.5,.25],Trombone:[.5,1.4],Timpani:[.25,.7]};
+/* at rest they just sit there. Every 10 to 20 seconds or so, at their own times, one makes a small gesture of their own:
+   [seconds, what moves], where e rises to 1, holds, and falls back, and x is the seconds since it began */
+const look=(a,d=2.2)=>[d,e=>({head:turn(a*e,-134)})],shift=(a,d=1.6)=>[d,e=>({top:turn(a*e)})],nod=(a,d=1.1)=>[d,(e,x)=>({head:turn(a*e*sin(x*9)**2,-134)})];
 const REST={
-Violin:(t,z)=>({top:turn(-3+2*sin(t*1.3)),head:turn(-10*NT(t,5.2,.7)+5*z*NT(t,1.1,.3),-134)}), /* tosses the hair, taps */
-Viola:(t,z)=>({all:move(5*NT(t,8.3,3)-4*NT(t,11,2.4,4),0),top:turn(2*z*sin(t*2.1)),head:turn(8*NT(t,8.3,3)-3,-134)}), /* peeks at the neighbours */
-Cello:(t,z)=>({top:turn(4*sin(t*.55)),head:turn(9+6*sin(t*.55-1),-134)}), /* droops, dreaming */
-Bass:(t,z)=>({head:turn(8*z*Math.max(0,sin(t*3.4))-2,-134),top:turn(-2)}), /* still, but for the nod */
-Flute:(t,z)=>({all:move(0,-5-6*z*sin(t*1.7)),head:turn(12*snap(sin(t*.9))*NT(t,3.4,2.6),-134)}), /* hovers, glances like a bird */
-Oboe:(t,z)=>({head:turn(4*snap(sin(t*(.8+z)))+6*NT(t,9,.5),-134)}), /* checks one side, then the other */
-Clarinet:(t,z)=>({top:`translate(0 -58) skewX(${(go*7*sin(t*.8)).toFixed(2)}) translate(0 58)`,head:turn(-9*NT(t,6.7,2),-134)}), /* leans in to whisper */
-Bassoon:(t,z)=>({all:move(0,-4*z*NT(t,.36,.36)*(NT(t,7,1.8)>.05)),top:turn(3*z*sin(t*21)*NT(t,7,1.8)),head:turn(5*sin(t*.7),-134)}), /* fits of giggles */
-Horn:(t,z)=>({top:size(1+.03*sin(t*1.1),1+.03*sin(t*1.1),-60),head:turn((1-z)*15*((t%6.5)/6.5)**2,-134)}), /* nods off, jerks awake */
-Trumpet:(t,z)=>({all:move(0,-5*z*NT(t,2.3,.35)),top:turn(-3*NT(t,8,2)),head:turn(10*snap(sin(t*.45)),-134)}), /* stands guard, bounces */
-Trombone:(t,z)=>({top:turn(-6+2*sin(t*.6)),head:turn(6*NT(t,7.7,1.4),-134)}), /* leans back, tips the hat */
-Timpani:(t,z)=>({top:turn(4*NT(t,6,2.5)+.9*z*sin(t*31)*NT(t,4.1,1.6)),head:turn(-5+5*sin(t*.9),-134)})}; /* trembles to begin */
+Violin:[[.8,e=>({head:turn(-11*e,-134)})],look(9),[1.4,(e,x)=>({top:turn(1.4*e*sin(x*13))})]], /* tosses the hair, eyes the others, fidgets */
+Viola:[look(10,3),look(-8,2.6),[1.8,e=>({all:move(3*e,0),head:turn(5*e,-134)})]], /* peeks at the neighbors, edges closer */
+Cello:[look(12,4),[2.6,e=>({top:move(0,1.5*e)+turn(1.5*e)})],look(-7,3.4)], /* gazes away, sighs */
+Bass:[nod(6,1.4),shift(-2,3)], /* one nod */
+Flute:[look(13,.9),look(-13,.9),[1.2,(e,x)=>({top:turn(1.2*e*sin(x*17))})]], /* quick glances, ruffles the feathers */
+Oboe:[look(6,1.8),nod(5,.9),[2.4,e=>({top:turn(3*e),head:turn(5*e,-134)})]], /* checks the page, then the reed */
+Clarinet:[[2.4,e=>({top:turn(-4*e),head:turn(-8*e,-134)})],look(9,1.4)], /* leans over to whisper */
+Bassoon:[[1.3,(e,x)=>({top:turn(1.6*e*sin(x*22))})],look(10,1.2),look(-10,1.2)], /* swallows a giggle, looks round to see who heard */
+Horn:[[5,(e,x)=>({head:turn(x<4.4?13*(x/4.4)**2:13*(5-x)/.6,-134)})],[3,e=>({top:size(1+.03*e,1+.03*e,-60)})]], /* nods off and wakes; a deep breath */
+Trumpet:[[1.2,e=>({all:move(0,-2.5*e),top:turn(1.5*e)})],look(-9,1.5),look(9,1.5)], /* sits up straighter, looks for the parade */
+Trombone:[shift(-4,4),[1.6,e=>({head:turn(7*e,-134)})]], /* leans back, tips the hat */
+Timpani:[[2.6,e=>({top:turn(4*e),head:turn(6*e,-134)})],look(-8,1.8)], /* bends an ear to the drum */
+'Viola 2':[look(-11,1.6),look(-11,.8),shift(3)], /* checks on the other viola, twice */
+'Cello 2':[[3.4,e=>({head:turn(8*e,-134)})],nod(4,2.4)], /* chin to chest, nods at a memory */
+'Flute 2':[look(22,3.2),look(-22,3.2)]}; /* turns only the head, like an owl */
+function rest(p,t){const S=10+p.i*3.7%8,u=t+p.i*5.3,n=Math.floor(u/S),A=REST[p.id];if(hash(n,p.i,3)<.2)return{};
+ const[d,f]=A[Math.floor(hash(n,p.i,1)*A.length)],x=u-n*S-hash(n,p.i,2)*(S-d);if(x<0||x>d)return{};
+ const r=Math.min(.45,d/3),q=Math.min(1,x/r,(d-x)/r);return f(q*q*(3-2*q),x)}
 /* and nobody bows the same way: [depth, speed] */
-const BOW={Violin:[24,1.1],Viola:[9,2.3],Cello:[18,.5],Bass:[5,.7],Flute:[13,1.9],Oboe:[16,1.4],Clarinet:[-12,.9],Bassoon:[27,2.6],Horn:[11,.8],Trumpet:[19,1.6],Trombone:[-9,.45],Timpani:[14,2.1]};
+const BOW={'Viola 2':[20,1.8],'Cello 2':[8,.4],'Flute 2':[-7,.6],Violin:[24,1.1],Viola:[9,2.3],Cello:[18,.5],Bass:[5,.7],Flute:[13,1.9],Oboe:[16,1.4],Clarinet:[-12,.9],Bassoon:[27,2.6],Horn:[11,.8],Trumpet:[19,1.6],Trombone:[-9,.45],Timpani:[14,2.1]};
 /* which way the moving part travels: direction in degrees and scale */
-const TRAVEL={Violin:[78,.62],Viola:[78,.72],Cello:[7,1.06],Bass:[4,1.5],Trombone:[163,1]};
+const TRAVEL={'Viola 2':[78,.72],'Cello 2':[7,1.06],Violin:[78,.62],Viola:[78,.72],Cello:[7,1.06],Bass:[4,1.5],Trombone:[163,1]};
 function dance(p,q,t,dt,on){
  const ease=(k,to,v)=>p[k]=(p[k]||0)+(to-(p[k]||0))*Math.min(1,dt*v);
- ease('go',on&&p.inn?1:0,4);p.hold=on&&AC.currentTime<(p.until||0)?1:0;ease('swell',p.hold,p.hold?2.2:5);ease('bow',p.side||1,9);ease('high',Math.max(-1,Math.min(1,((p.n??p.reg)-p.reg)/12)),7);
+ ease('go',on&&p.inn&&AC.currentTime<(p.until||0)+.9?1:0,4);p.hold=on&&AC.currentTime<(p.until||0)?1:0;ease('swell',p.hold,p.hold?2.2:5);ease('bow',p.side||1,9);ease('high',Math.max(-1,Math.min(1,((p.n??p.reg)-p.reg)/12)),7);
  p.hey=Math.max(0,(p.hey||0)-dt*.9);const[tm,ah]=TIMING[p.id];
- go=p.go*(.65+.5*(p.zest||.5));const d=DANCE[p.id](p,q*tm+ah,t);go=1-p.go;const c=REST[p.id](t+p.i*2.9,p.zest||.5);
+ go=p.go*(.65+.5*(p.zest||.5));const d=DANCE[p.id](p,q*tm+ah,t);go=1-p.go;const c=rest(p,t);
  p.all.setAttribute('transform',(d.all||'')+(c.all||''));p.head.setAttribute('transform',(d.head||'')+(c.head||'')+`rotate(${(9*sin(PI*3*p.hey)*p.hey).toFixed(2)} 0 -134)`);go=1;
  p.bob.setAttribute('transform',ended?turn(BOW[p.id][0]*sin(t*BOW[p.id][1]+p.i)**2):(d.top||'')+(c.top||''));
  if(p.id=='Timpani')p.hands.forEach((h,j)=>{const y=(j==(p.side>0?0:1)?-24*p.hit:0)-4;reach2(p,h,j,0,y)});
@@ -572,33 +598,33 @@ function scene(){
  const floor=DEFS+(tall?e(300,1010,420,900,F,'#a9743a')+planks(300,1010,417,897,26)+ring(300,1010,[[395,850],[370,800],[345,740]])+sh(300,1010,341,481)+e(300,1010,330,470,M,'#8a5420')+planks(300,1010,327,467,20)+sh(300,1100,141,141)+e(300,1100,130,130,PD,'#8a5420')
  :e(720,725,716,592,F,'#a9743a')+planks(720,725,713,589,44)+ring(720,725,[[662,540],[608,492],[554,440]])+sh(720,740,511,363)+e(720,740,500,352,M,'#8a5420')+planks(720,740,497,349,30)+ring(720,740,[[445,310],[392,268]])+sh(720,755,197,129)+e(720,755,186,118,PD,'#8a5420'));
  const order=[...PL].sort((a,b)=>(tall?a.t[1]-b.t[1]:a.w[1]-b.w[1]));
- const s=tall?.88:1.1,c=tall?[300,1035]:[720,692];CS=tall?1.08:1.3;C0=c;
+ const s=tall?.76:1,c=tall?[300,1035]:[720,692];CS=tall?1.08:1.3;C0=c;
  $('#pit').setAttribute('class',tall?'tall':'');$('#pit').setAttribute('viewBox',VB.join(' '));
- conduct.key=null;$('#pit').innerHTML=floor+`<g id="cues">${PL.map(()=>'<path d=""/>').join('')}</g>`+order.map(p=>{const[x,y]=tall?p.t:p.w;return`<g class="pl" data-i="${p.i}" tabindex="0" role="button" aria-label="${p.id}: urge a new style" transform="translate(${x} ${y})"><title>${p.id} wants ${SOUL[p.id].want}</title><path class="beam" d="M-12 ${tall?-250:-330}H12L${tall?60:78} 0Q0 ${tall?24:30} ${tall?-60:-78} 0z" fill="url(#gL)"/><ellipse class="spot" rx="${tall?62:80}" ry="${tall?16:21}"/><ellipse rx="${tall?38:48}" ry="${tall?9:12}" fill="url(#gS)"/><g transform="scale(${s})"><g transform="scale(${LOOK[p.id].size.join(' ')})">${chair(p.id)}<g class="all">${legs(LOOK[p.id].legs)}<g class="bob">${dress(p)}</g></g></g>${stand(STANDS[p.id],p.id=='Timpani'?14:0)}</g><text class="nm" y="${tall?34:40}">${p.id}</text><text class="st" y="${tall?54:60}"></text></g>`}).join('')
+ conduct.key=null;$('#pit').innerHTML=floor+`<g id="cues">${PL.map(()=>'<path d=""/>').join('')}</g>`+order.map(p=>{const[x,y]=tall?p.t:p.w;return`<g class="pl" data-i="${p.i}" tabindex="0" role="button" aria-label="${p.id}: ask the conductor to pay attention to them" transform="translate(${x} ${y})"><title>${p.id} wants ${SOUL[p.id].want}</title><path class="beam" d="M-12 ${tall?-250:-330}H12L${tall?60:78} 0Q0 ${tall?24:30} ${tall?-60:-78} 0z" fill="url(#gL)"/><ellipse class="spot" rx="${tall?62:80}" ry="${tall?16:21}"/><ellipse rx="${tall?38:48}" ry="${tall?9:12}" fill="url(#gS)"/><g transform="scale(${s})"><g transform="scale(${LOOK[p.id].size.join(' ')})">${chair(p.id)}<g class="all">${legs(LOOK[p.id].legs)}<g class="bob">${dress(p)}</g></g></g>${stand(STANDS[p.id],p.id=='Timpani'?14:0)}</g></g>`}).join('')
  +`<g class="pl" data-i="c" tabindex="0" role="button" aria-label="Conductor: change the tempo" transform="translate(${c})"><ellipse rx="${46*CS}" ry="${10*CS}" fill="url(#gS)"/><g transform="scale(${CS})"><g id="turn"><path d="M-12 -52L-17 -6M12 -52L17 -6" stroke="#1d1d21" stroke-width="11" stroke-linecap="round"/><path d="M-13 -4h-19q1 -9 13 -9zM13 -4h19q-1 -9 -13 -9z" fill="#0b0b0c"/><g id="lean">
 <path d="M-20 -119Q0 -126 20 -119Q27 -92 25 -70Q33 -44 45 -18Q27 -22 12 -46L0 -62L-12 -46Q-27 -22 -45 -18Q-33 -44 -25 -70Q-27 -92 -20 -119z" fill="url(#gK)" stroke="#0b0b0c"/><path d="M-10 -121L-12 -66L0 -58L12 -66L10 -121z" fill="#fffaf0"/><path d="M-13 -80h26l-1 15l-12 8l-12 -8z" fill="#c1272d"/><path d="M-20 -119L-8 -84L-15 -92L-24 -97zM20 -119L8 -84L15 -92L24 -97z" fill="#3a3a41"/><path d="M0 -116l-11 -6v12zM0 -116l11 -6v12z" fill="#c1272d"/><circle cx="17" cy="-101" r="4.500" fill="#e4573d"/><circle cx="17" cy="-101" r="1.800" fill="#ffd96b"/>${dots('#f4b223',[0,-104,1.8],[0,-94,1.8])}
 <g id="chead"><g id="mane"><path d="M-22 -138Q-42 -142 -41 -160Q-46 -178 -28 -182Q-20 -200 -2 -190Q12 -204 24 -188Q42 -188 38 -168Q48 -152 23 -138Q30 -160 14 -168Q-6 -176 -18 -164Q-26 -154 -22 -138z" fill="#ece8df" stroke="#8d887d" stroke-width="1.500"/><path d="M-32 -152Q-36 -168 -22 -176M30 -150Q38 -166 24 -178M-6 -182Q4 -190 14 -182" stroke="#b5afa2" stroke-width="2" fill="none"/></g><ellipse cy="-146" rx="23" ry="25" fill="url(#gW)" stroke="#8d887d" stroke-width="2"/>${cheeks(4.5,15,-138)}<path d="M-22 -160Q-12 -178 4 -172Q18 -174 22 -158Q8 -168 -4 -165Q-14 -166 -22 -160z" fill="#ece8df"/>
 <g id="face"><g fill="#fff" stroke="#1a1a1a" stroke-width="1.300"><ellipse class="ce" cx="-9" cy="-149" rx="6" ry="5"/><ellipse class="ce" cx="9" cy="-149" rx="6" ry="5"/></g><g id="pup"><circle cx="-9" cy="-149" r="2.600"/><circle cx="9" cy="-149" r="2.600"/></g><path id="brow" stroke="#5a554c" stroke-width="4" stroke-linecap="round" fill="none"/><path id="cm" stroke="#1a1a1a" stroke-width="2.500" stroke-linecap="round" fill="#7a1512"/></g></g>
 <g id="la"><path d="" fill="none" stroke="#2b2b30" stroke-width="11" stroke-linecap="round"/><g id="hand"><path d="M-6 9h12v6h-12z" fill="#fffaf0"/><g class="h point"><path d="M2 0V-19" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round"/><path d="M2 0V-19" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></g><g class="h open"><path d="M-6 -2L-11 -15M-2 -4L-4 -19M2 -4L4 -19M6 -2L11 -14M-6 4L-15 -2" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><path d="M-6 -2L-11 -15M-2 -4L-4 -19M2 -4L4 -19M6 -2L11 -14M-6 4L-15 -2" stroke="#fff" stroke-width="3.800" stroke-linecap="round"/></g><circle r="8.500" fill="url(#gW)" stroke="#1a1a1a" stroke-width="1.500"/><path class="h fist" d="M-5 -4v5M-1.500 -5v5M2 -5v5M5.500 -4v5" stroke="#1a1a1a" stroke-width="1.300"/></g></g>
-<g id="ra"><path d="" fill="none" stroke="#2b2b30" stroke-width="11" stroke-linecap="round"/><path d="" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle r="7.500" fill="url(#gW)" stroke="#1a1a1a" stroke-width="1.500"/><circle r="8" fill="#ffe28a" opacity=".6"/></g></g></g></g><path id="trail" fill="none" stroke="${R}" stroke-width="2.5"/><text class="nm" y="${tall?24:30}">Conductor</text><text class="st" y="${tall?44:50}"></text></g><g id="bub"><rect rx="12"/><path/><text class="to"></text><text class="q"></text><text class="q"></text></g>`;
- PL.forEach(p=>{p.el=$(`.pl[data-i="${p.i}"]`);['all','bob','head'].forEach(k=>p[k]=p.el.querySelector('.'+k));p.tool=p.el.querySelector('.move');p.hands=[...p.el.querySelectorAll('.hand')];p.saying=''});if(cur)labels()}
-const names=a=>a.length>3?a.length+' players':a.map((j,i)=>(i?i==a.length-1?' and ':', ':'')+'the '+PL[j].id.toLowerCase()).join('');
+<g id="ra"><path d="" fill="none" stroke="#2b2b30" stroke-width="11" stroke-linecap="round"/><path d="" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle r="7.500" fill="url(#gW)" stroke="#1a1a1a" stroke-width="1.500"/><circle r="8" fill="#ffe28a" opacity=".6"/></g></g></g></g><path id="trail" fill="none" stroke="${R}" stroke-width="2.5"/><text class="nm" y="${tall?24:30}">Conductor</text><text class="st" y="${tall?44:50}"></text></g>${PL.map(p=>{const[x,y]=tall?p.t:p.w;return`<g class="lb" transform="translate(${x} ${y})"><text class="nm" y="${tall?34:40}">${p.id}</text><text class="st" y="${tall?53:59}"></text></g>`}).join('')}<g id="bub"><rect rx="12"/><path/><text class="to"></text><text class="q"></text><text class="q"></text></g>`;
+ PL.forEach(p=>{p.el=$(`.pl[data-i="${p.i}"]`);['all','bob','head'].forEach(k=>p[k]=p.el.querySelector('.'+k));p.tool=p.el.querySelector('.move');p.hands=[...p.el.querySelectorAll('.hand')];p.saying='';p.lb=document.querySelectorAll('.lb')[p.i];p.st=p.lb.querySelector('.st')});if(cur)labels()}
+const names=a=>a.length>3?a.length+' players':a.map((j,i)=>(i?i==a.length-1?' and ':', ':'')+'the '+PL[j].name).join('');
 function labels(){if(!cast.length||!PL[0].el)return;const k=where(now()).k;
  PL.forEach((p,j)=>{p.inn=cast[k][j];p.front=p.inn&&lead[k]==j&&playing;p.el.classList.toggle('lead',p.front)})}
 /* the conductor: turns to whoever they are talking to, points them out, and says what they want */
 const BEATS={1:[[4,30]],2:[[10,30],[0,-20]],3:[[0,30],[32,8],[4,-22]],4:[[0,30],[-24,12],[34,6],[6,-24]]};
 /* eyebrows, mouth, how open the eyes are */
-const FACE={keen:['M-17 -161q7 -6 13 -1M4 -162q6 -5 13 1','M-6 -134q6 10 12 0z',5.5],stern:['M-18 -163l14 7M18 -163l-14 7','M-7 -130q7 -5 14 0',4],fond:['M-17 -159q7 -7 13 0M4 -159q6 -7 13 0','M-9 -135q9 10 18 0z',2],sly:['M-17 -157l13 1M4 -164q7 -5 13 0','M-6 -132q8 4 13 -4',4.5],shock:['M-17 -166q7 -5 13 0M4 -166q6 -5 13 0','M-4 -131a4 5 0 1 0 8 0a4 5 0 1 0 -8 0',7]};
-const whom=a=>a.length>=12?'everyone':FAM.find(f=>f.length-1==a.length&&a.every(j=>f.slice(1).includes(j)))?.[0]||names(a);
+const FACE={keen:['M-17 -161q7 -6 13 -1M4 -162q6 -5 13 1','M-6 -134q6 10 12 0z',5.5],stern:['M-18 -163l14 7M18 -163l-14 7','M-7 -130q7 -5 14 0',4],fond:['M-17 -159q7 -7 13 0M4 -159q6 -7 13 0','M-9 -135q9 10 18 0z',2],sly:['M-17 -157l13 1M4 -164q7 -5 13 0','M-6 -132q8 4 13 -4',4.5]};
+const whom=a=>a.length>=PL.length?'everyone':FAM.find(f=>f.length-1==a.length&&a.every(j=>f.slice(1).includes(j)))?.[0]||names(a);
 let react=null;const WAIT=['Well? I am ready.','Any day now.','I can hear you not playing.','Shoulders down. Breathe.'];
-const interrupt=(kind,who,say)=>react={kind,who,say,until:performance.now()+3800};
+const interrupt=(kind,who,say,ms=3800)=>react={kind,who,say,until:performance.now()+ms};
 function conduct(w,n,ms){
  if(react&&ms>react.until)react=null;
  const d=ended?{kind:'end',who:[],say:'Not bad. Not bad at all.'}:react||(playing?orders.findLast(o=>o.at<=n)||orders[0]:{kind:'wait',who:[],say:WAIT[Math.floor(ms/9000)%WAIT.length]}),[means,face,pose]=ASK[d.kind],who=d.who,key=d.kind+who+d.say,fresh=key!=conduct.key,P2=who.map(j=>tall?PL[j].t:PL[j].w);
  const mx=P2.length?P2.reduce((a,q)=>a+q[0],0)/P2.length-C0[0]:0,my=P2.length?P2.reduce((a,q)=>a+q[1],0)/P2.length-C0[1]-30:-200;
  if(fresh){conduct.key=key;if(Math.abs(mx)>40)conduct.side=mx<0?1:-1;
   const to=who.length?'to '+whom(who):'';$('#says').textContent='Conductor'+(to?' '+to:'')+': '+(means||d.say);$('.pl[data-i="c"] .st').textContent=to?'talking '+to:ended?'finally smiling':'waiting';
-  [...$('#cues').children].forEach((e,j)=>e.classList.toggle('show',who.includes(j)));PL.forEach((p,j)=>{p.told=who.includes(j)&&d.kind!='cut';p.el.classList.toggle('cue',who.includes(j));if(p.told)p.hey=1;if(still)feel(p,ms/1000)});
+  [...$('#cues').children].forEach((e,j)=>e.classList.toggle('show',who.includes(j)));PL.forEach((p,j)=>{p.told=who.includes(j)&&d.kind!='cut';p.el.classList.toggle('cue',who.includes(j));p.lb.classList.toggle('cue',who.includes(j));if(p.told)p.hey=1;if(still)feel(p,ms/1000)});
   $('#brow').setAttribute('d',FACE[face][0]);$('#cm').setAttribute('d',FACE[face][1]);document.querySelectorAll('.ce').forEach(e=>e.setAttribute('ry',FACE[face][2]));$('#pup').style.display=FACE[face][2]<3?'none':'';
   const shape={point:'point',fist:'fist',pinch:'fist',hip:'fist'}[pose]||'open';document.querySelectorAll('.h').forEach(e=>e.style.display=e.classList.contains(shape)?'':'none');
   /* speech bubble over the conductor's head */
@@ -610,11 +636,11 @@ function conduct(w,n,ms){
  const side=conduct.side||1,ez=still?1:.14;conduct.f=(conduct.f??side)+(side-(conduct.f??side))*(still?1:.2);const f=Math.abs(conduct.f)<.12?.12*side:conduct.f;$('#turn').setAttribute('transform',`scale(${f.toFixed(3)} 1)`);
  const len=Math.hypot(mx,my)||1,ux=-Math.abs(mx/len),uy=my/len,on=cast[w.k].filter(Boolean).length,hop=playing?Math.abs(sin(PI*w.beat)):0;
  const lift=pose=='up'?-6:pose=='flat'?6:0;conduct.l=(conduct.l||0)+(lift-(conduct.l||0))*ez;conduct.r=(conduct.r||0)+((who.length?9*ux:pose=='hip'?3:0)-(conduct.r||0))*ez;
- $('#lean').setAttribute('transform',`translate(0 ${(conduct.l-2*hop).toFixed(2)}) rotate(${(conduct.r+(playing?1.5*sin(PI*w.beat/2):1.2*sin(ms/900))).toFixed(2)} 0 -55)`);$('#chead').setAttribute('transform',`rotate(${(conduct.r*.9+(d.kind=='cut'?0:3*sin(ms/1100))).toFixed(2)} 0 -124)`);
- $('#mane').setAttribute('transform',`rotate(${(playing?4*sin(PI*w.beat-.8):sin(ms/800)).toFixed(2)} 0 -140) scale(1 ${(1+.05*hop).toFixed(3)})`);
+ $('#lean').setAttribute('transform',`translate(0 ${(conduct.l-2*hop).toFixed(2)}) rotate(${(conduct.r+(playing?1.5*sin(PI*w.beat/2):(playing?1:.25)*sin(ms/900))).toFixed(2)} 0 -55)`);$('#chead').setAttribute('transform',`rotate(${(conduct.r*.9+(d.kind=='cut'?0:(playing?2:.6)*sin(ms/1100))).toFixed(2)} 0 -124)`);
+ $('#mane').setAttribute('transform',`rotate(${(playing?4*sin(PI*w.beat-.8):.3*sin(ms/800)).toFixed(2)} 0 -140) scale(1 ${(1+.05*hop).toFixed(3)})`);
  $('#face').setAttribute('transform',`translate(${(6*ux).toFixed(2)} ${who.length?-3:0})`);$('#pup').setAttribute('transform',`translate(${(3*ux).toFixed(2)} ${(who.length?2.5*uy:0).toFixed(2)})`);
  /* baton hand: the bar's real beat pattern, wider when more players are in */
- const fast=cur.u<.5?2:cur.bar==1.5?.5:1,B=BEATS[Math.round(cur.bar/fast)]||BEATS[1],b=playing?w.beat/fast:ms/2500,i=Math.floor(b+1e-6),g=b-i,p=B[i%B.length],q=B[(i+1)%B.length],e=g*g*(3-2*g),big=playing?.55+.06*on:.2;
+ const fast=cur.u<.5?2:cur.bar==1.5?.5:1,B=BEATS[Math.round(cur.bar/fast)]||BEATS[1],b=playing?w.beat/fast:ms/2500,i=Math.floor(b+1e-6),g=b-i,p=B[i%B.length],q=B[(i+1)%B.length],e=g*g*(3-2*g),big=playing?.55+.048*on:.2;
  const X=58+(p[0]+(q[0]-p[0])*e)*big,Y=-124+(p[1]+(q[1]-p[1])*e-20*sin(PI*g))*big,tx=X+28,ty=Y-40,[r0,r1,r2,r3]=$('#ra').children;
  r0.setAttribute('d',`M19 -110Q${40+(X-58)*.3} ${-92+(Y+124)*.3} ${X} ${Y}`);r1.setAttribute('d',`M${X-4} ${Y+6}L${tx} ${ty}`);r2.setAttribute('cx',X);r2.setAttribute('cy',Y);r3.setAttribute('cx',tx);r3.setAttribute('cy',ty);
  /* free hand: a different gesture for each request */
@@ -624,7 +650,10 @@ function conduct(w,n,ms){
  /* a line from that hand to each player addressed */
  const ox=C0[0]+f*hx*CS,oy=C0[1]+hy*CS;who.forEach((j,z)=>{const[x,y]=P2[z],ex=x-Math.sign(x-ox)*26,ey=y-70;$('#cues').children[j].setAttribute('d',`M${ox.toFixed(1)} ${oy.toFixed(1)}Q${((ox+ex)/2).toFixed(1)} ${(Math.min(oy,ey)-30).toFixed(1)} ${ex.toFixed(1)} ${ey}`)});
  if(Math.abs(f-side)>.3)trail=[];trail.push([tx*CS*f,ty*CS]);if(trail.length>30)trail.shift();$('#trail').setAttribute('d',playing&&trail.length>1?'M'+trail.map(v=>v.map(x=>x.toFixed(1)).join(' ')).join('L'):'')}
-$('#pit').onclick=e=>{const g=e.target.closest('.pl');if(!g)return;const i=g.dataset.i;if(i=='c'){const x=now();rate=rate==1?1.3:rate>1?.75:1;if(playing)anchor(x);labels();interrupt('tempo',PL.map(p=>p.i).filter(j=>PL[j].inn),rate>1?'Faster. Keep up!':rate<1?'Slower. Taste it.':'Back to where we were.')}else{const p=PL[i];urge(p);if(p.own)interrupt('urge',[p.i],[`${p.own[1].habit?'Your own way':p.own[0][0].toUpperCase()+p.own[0].slice(1)}? Who said so?`,'I saw that.','Fine. But make it good.','That is not on the page.'][Math.floor(Math.random()*4)])}};
+/* tapping a player gets them the conductor's attention: a look, a word, and for a few seconds a little more room in the sound. Their notes stay the same */
+function notice(p){const busy=playing&&p.inn,L=LINES[p.id],say=!playing?['Yes? You have my attention.','I see you.','You wanted something?']:busy?[L.at(-1)[1],'There you are. Let them hear you.','Yes, you. Go on.']:['Not yet. I have not forgotten you.','Count your rests. Soon.','Patience. Your moment is coming.'];
+ p.asked=(p.asked??-1)+1;interrupt('notice',[p.i],say[p.asked%say.length],6000);if(busy)p.room=performance.now()+6000}
+$('#pit').onclick=e=>{const g=e.target.closest('.pl');if(!g)return;if(g.dataset.i!='c')return notice(PL[g.dataset.i]);const x=now();rate=rate==1?1.3:rate>1?.75:1;if(playing)anchor(x);labels();interrupt('tempo',PL.map(p=>p.i).filter(j=>PL[j].inn),rate>1?'Faster. Keep up!':rate<1?'Slower. Taste it.':'Back to where we were.')};
 $('#pit').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
 
 /* ---------- page parts ---------- */
@@ -668,7 +697,7 @@ function frame(ms){
  const tm=clock(n/rate)+' / '+clock(total/rate);if($('#time').textContent!=tm)$('#time').textContent=tm;
  requestAnimationFrame(frame)}
 addEventListener('resize',()=>{if((innerWidth<700)!=tall)scene()});
-$('#real').onclick=()=>{real=!real;sayReal()};sayReal();PL.forEach(p=>{const n=p.id.toLowerCase(),s=document.createElement('script');s.async=true;s.src='sounds/'+n+'.js';document.head.append(s)});
+$('#real').onclick=()=>{real=!real;sayReal()};sayReal();[...new Set(PL.map(p=>p.kin))].forEach(k=>{const n=k.toLowerCase(),s=document.createElement('script');s.async=true;s.src='sounds/'+n+'.js';document.head.append(s)});
 sliders();scene();load(P.findIndex(p=>p.id=='gymnopedie'));requestAnimationFrame(frame);
 </script>
 </body>

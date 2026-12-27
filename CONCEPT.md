@@ -19,17 +19,21 @@ in the user's chat with a friend.
 
 - A website, with about half its visitors expected on phones.
 - Musical rules plus personality, not a generative AI model.
-- Players play the written notes until a visitor urges them or a style slider moves.
+- Players play the written notes until a style slider moves. Tapping a player asks
+  the conductor to pay attention to them; it doesn't change their style.
 - The conductor has attitude, and it is always clear who they are talking to. By
   default they are very traditional: the written notes, well emphasized and impeccably
   timed. With a style on, their requests change notes and style more than volume.
 - Each player has a personality, a motivation, and a current mood, even at rest. They
-  never all sway together.
+  never all sway together. When not playing they mostly just sit, with a small personal
+  gesture now and then.
 - Styles and world sliders matter more than intensity, which runs from -5
   to 5 and starts at 0.
 - World styles change rhythm, timing, and which notes are played, more than they add
   instruments.
 - Each piece has its own arc, which decides who plays when, and its own intensity presets.
+- Fifteen players: twelve instruments, with a second viola, cello, and flute. A second is
+  a full character with their own part, not a copy.
 - Pieces never end early unless the listener chooses to.
 - Each player's looks and dance represent their instrument. Everyone has a chair, and a
   music stand they could really read.

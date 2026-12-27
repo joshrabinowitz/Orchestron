@@ -1,6 +1,6 @@
 # AGENTS.md: Orrrchestra
 
-Orrrchestra is a website: twelve AI players and one conductor perform classical
+Orrrchestra is a website: fifteen AI players and one conductor perform classical
 pieces. It is an art piece. Concept and decisions: `CONCEPT.md`
 
 Current phase: build. The site is live at https://joshrabinowitz.github.io/Orchestron/
@@ -69,9 +69,11 @@ user rather than quietly diverging from it.
 
 - Use [semantic versioning](https://semver.org/): MAJOR.MINOR.PATCH. The only copy is
   `<small id="version">` in `index.html`, shown beside the name.
-- Raise it once per publish: PATCH for fixes and small adjustments, MINOR for new
-  features, pieces, or a new look or sound, MAJOR when the piece becomes something else.
-  1.0.0 is for when the user calls it finished.
+- Raise it once per publish. Most changes raise the third number (0.2.0 to 0.2.1),
+  including ordinary new features, fixes, and changes to the look or sound.
+- Raise the middle number only for a major change, and reset the third to 0. If unsure,
+  it isn't major.
+- The first number stays 0 until the user calls the piece finished.
 - Commit and PR titles: put the version before the slug, like `Add chairs v0.1.0 (slug)`.
 
 ## Content rules
