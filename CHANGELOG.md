@@ -3,6 +3,12 @@
 What changed in each version of [Orrrchestra](https://joshrabinowitz.github.io/Orchestron/), newest first.
 Versions before 0.2.7 were filled in later, from the commit history.
 
+## 0.2.14 (2026-12-27)
+
+- A second baritone: a frog in raspberry velvet with a very small crown. He joins the lion on long notes where the two voices blend,
+  and takes over if the lion sits out.
+- New seats again: the singers sit either side of the conductor, the violas together, and the clarinet with the other woodwinds at the back.
+
 ## 0.2.13 (2026-12-27)
 
 - Links to the page mention the new piece, and show a new picture.

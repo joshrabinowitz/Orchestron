@@ -22,3 +22,4 @@ Prem Seetharaman, Alison Wahl, and Bryan Pardo (2018), licensed
 It is one singer (`male8`) on five notes, singing "oo" without vibrato. We cut out the
 steady part of each note, evened its loudness, extended it to 7 seconds by overlapping pieces of itself, and
 compressed it. "Baritone" is our label, from the notes he sings.
+Both baritones on the page use it; the second plays the next recording over, so they sound like two people.

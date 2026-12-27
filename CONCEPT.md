@@ -25,24 +25,28 @@ This file holds the idea and the user's current decisions. Past versions: `CHANG
 - Sixteen players: thirteen instruments, with a second viola, cello, and flute. A second is a full character with their own part, not a copy.
 - Each has a personality, a motivation, and a current mood, even at rest. Their looks and dance represent their instrument.
 - They never all sway together. When not playing they mostly just sit, with a small personal gesture now and then.
-- Faces change expression, the conductor's too, but never look sad, grumpy, or angry. Captions are cheerful, never glum.
+- Faces change expression, the conductor's too. They don't have to be happy: calm, absorbed, or curious is fine. They just never look
+  sad, grumpy, or angry. Captions are never glum.
 - Each instrument is realistic, with its strings, buttons, keys, valves, or slide. Fingers, bows, and sticks move to the right
   places for the notes being played, from physical models of how each instrument plays its part. Bows never touch the other hand.
 - About 10% are left-handed: the trombone and the second viola.
 - Everyone has a chair, and a music stand they could really read.
-- Seating, wide: strings and the singer in front, woodwinds behind them, brass along the back, timpani and bass on the right,
-  celesta on the left. Phones keep similar groups in more rows. Captions stay clear of other players' faces.
+- Seating, wide: the two singers in front, either side of the conductor, with the violin and cello outside them. Behind them the
+  violas, flute, and second cello. Around the back, from the left: celesta, woodwinds, brass, timpani, and bass. Phones keep similar
+  groups in more rows. Captions stay clear of other players' faces.
 - The bassoon player is a sleepy bear in pajamas and a nightcap, who wants five more minutes.
 - The celesta leads the Sugar Plum Fairy and visits Für Elise, Moonlight, and Gymnopédie for a few notes. Elsewhere it rests.
 
-## The singer
+## The singers
 
 - Use human voices only at notes where they are especially ear-pleasing with the music. The Vocal
   conductor is the one exception.
-- One baritone, singing pure notes with no words. Only long, held, single notes, whatever the conductor, style, or piece.
-- He sings in the slow, lyrical pieces (Air, Moonlight, Gymnopédie, Seventh, Evening Waltz), only at featured moments. Judicious, never
+- Two baritones, a lion and a frog, singing pure notes with no words. Only long, held, single notes, whatever the conductor, style, or piece.
+- The lion is the first singer. He sings in the slow, lyrical pieces (Air, Moonlight, Gymnopédie, Seventh, Evening Waltz), only at featured moments. Judicious, never
   mechanical, so that part is written by hand. He is silent there below intensity -2.
-- With the Vocal conductor he sings in every piece, every other phrase and at the peaks. The user chose to keep this as it is.
+- With the Vocal conductor the lion sings in every piece, every other phrase and at the peaks. The user chose to keep this as it is.
+- The frog sings a second line under the lion's, only on long notes where both fit the chord and nobody plays a half step away.
+  Otherwise he rests, and with Minimal he does not join in. If the lion sits out, the frog takes his line.
 - The user removed the soprano because she didn't sound good.
 
 ## The conductors
@@ -53,7 +57,7 @@ This file holds the idea and the user's current decisions. Past versions: `CHANG
   style more than volume.
 - Visitors choose: Traditional, Minimal, Romantic, Lively, or Vocal. They differ in tempo, volume, note lengths, preferred
   players, requests, gestures, and looks.
-- Minimal leaves notes out: few players, sparse harmony. Vocal favors the human voice, with the singer's long notes around the tune.
+- Minimal leaves notes out: few players, sparse harmony. Vocal favors the human voice, with the singers' long notes around the tune.
 - Any conductor may change the pitch or timing of written notes. So far they only move borrowed lines by octaves, for a lead or
   a stand-in.
 - They beat real patterns with the baton in the right hand; the left hand cues entrances on time and shapes phrases.

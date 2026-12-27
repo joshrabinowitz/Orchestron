@@ -1,6 +1,6 @@
 # AGENTS.md: Orrrchestra
 
-Orrrchestra is a website: sixteen AI players, a singer, and a conductor perform classical
+Orrrchestra is a website: sixteen AI players, two singers, and a conductor perform classical
 pieces. It is an art piece. Concept and decisions: `CONCEPT.md`
 
 The site is live at https://joshrabinowitz.github.io/Orchestron/, and still being built.
