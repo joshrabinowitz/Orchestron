@@ -11,7 +11,7 @@ An art piece: fifteen AI players and one conductor perform ten classical pieces 
 The players start by playing what is written. Move a style slider and they change their parts: into jazz, a West African rhythm, or their own habits. The violin can't leave a long note alone, and the cello arrives a little late.
 
 - **Players:** each looks and dances like their instrument, and has a motivation and changing moods, shown under their name. Tap one to ask the conductor to pay attention to them.
-- **Conductor:** turns to a player, points, and says what they want. By default they are traditional: phrasing, balance, and emphasis, with every note as written. Move a style slider and they ask for more, like fewer notes or swing. Tap to change the tempo.
+- **Conductor:** turns to a player, points, and says exactly what they want, always calmly and kindly: "Grow louder over 2 bars, toward the high G." By default they are traditional: phrasing, balance, and emphasis, with every note as written. Move a style slider and they ask for more, like fewer notes or swing. Tap to change the tempo.
 - **Intensity:** runs from -5 to 5 and starts at 0. Draw on the bars, or pick a shape made for the piece: higher is louder, faster, and fuller.
 - **Style:** mix in jazz, swing, avant-garde, or rhythms and scales from twelve world regions.
 - **Zoom:** see the whole pit or one player.

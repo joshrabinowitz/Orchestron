@@ -92,9 +92,9 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">Orrrchestra <small id="version">v0.2.1</small></div><nav><a href="#stage">Tonight</a><a href="#arc">Intensity</a><a href="#style">Style</a></nav></header>
+<header><div class="logo">Orrrchestra <small id="version">v0.2.2</small></div><nav><a href="#stage">Tonight</a><a href="#arc">Intensity</a><a href="#style">Style</a></nav></header>
 <div class="pieces" id="pieces" role="group" aria-label="Choose a piece"></div>
-<div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Fifteen players and one conductor, who decides who plays. Tap a player to ask the conductor to notice them. Tap the conductor to argue about the tempo.</p></div>
+<div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Fifteen players and one conductor, who decides who plays. Tap a player to ask the conductor to notice them. Tap the conductor to change the tempo.</p></div>
 </div>
 <div id="stage"><svg id="pit" role="group" aria-label="The orchestra pit"></svg></div>
 <div id="bar"><div class="wrap">
@@ -231,24 +231,17 @@ seventh:[['The procession arrives'],['Passing by',[0,.05],[.5,.9],[1,.05]],['Slo
 const flat=()=>Array(RN).fill(BASE);let shape='Steady, 0',score=flat(); /* score: the piece's own arc, which the conductor follows */
 const through=pts=>flat().map((_,i)=>{const x=i/(RN-1),b=Math.max(1,pts.findIndex(p=>x<=p[0])),[p,q]=[pts[b-1],pts[b]];return p[1]+(q[1]-p[1])*(1-Math.cos(Math.PI*(x-p[0])/(q[0]-p[0])))/2});
 /* what the conductor asks for: [what it means, face, gesture]. Most requests change that player's notes or style for a few bars */
-const ASK={cue:['come in','keen','point'],front:['step forward','fond','open'],cut:['rest now','stern','fist'],watch:['stay with me','sly','point'],crisp:['shorter notes','stern','pinch'],long:['longer notes','fond','open'],own:['do it your way','sly','wave'],fewer:['fewer notes','stern','flat'],up:['up an octave','keen','up'],down:['down an octave','stern','flat'],swing:['swing it','sly','wave'],jazz:['jazz it up','sly','wave'],slide:['slide into the notes','fond','wave'],sing:['sing the line','fond','open'],swell:['grow through the phrase','keen','up'],fade:['taper the phrase','fond','flat'],accent:['mark the beat','stern','pinch'],under:['play under the tune','stern','flat'],notice:['you have my attention','fond','open'],tempo:['new tempo','keen','open'],wait:['','sly','hip'],end:['','fond','open']};
-const SAY={cue:['Now!','You. In.','With me. Go.','Your moment. Take it.','Eyes up. Now.','In you come.'],all:['Together. Now!','All of you. In!','As one, please. Now.'],front:['This one is yours.','Step out. I will hold them back.','Lead us.','Sing. They can wait.'],sing:['Sing it. Exactly as written.','Tell me the whole sentence.','A beautiful line. Let it speak.','This is the tune. Carry it.'],swell:['Grow. Slowly. Slowly.','Climb with it.','More, to the top of the phrase.','Build it. Do not rush it.'],fade:['Let it fall. Gently.','Taper it. Like a sigh.','Finish the phrase.','Down, and breathe.'],accent:['Lean on the first beat.','Mark it. Cleanly.','Together on the downbeat.','Exactly in time, please.'],under:['Under the tune, please.','Support. Do not compete.','Listen to the @.','Softer. The @ has it.'],cut:['And rest.','Thank you. Enough.','Sit. Breathe.','Enough. For now.']};
-const LINES={
-'Viola 2':[['own','Say it twice. I like it twice.'],['long','Longer. Outlast the other one.'],['swing','A little sway. There.'],['watch','Yes, you are my favorite. Today.']],
-'Cello 2':[['own','Be early. You have earned it.'],['slide','Tell it like an old story.'],['long','Hold it. Remember when?'],['watch','You played this in 1808, did you?']],
-'Flute 2':[['own','Lower. Like moonlight.'],['down','Down where it is dark.'],['long','Float there. Do not land.'],['watch','Blink if you can hear me.']],
-Violin:[['own','Go on, trill. You were going to.'],['fewer','Half the notes. Twice the truth.'],['slide','Slide into it. Shamelessly.'],['watch','I see you, Violin. Everyone does.']],
-Viola:[['own','Fill the gaps. Nobody else will.'],['up','Up an octave. Let them see you.'],['long','Longer. You have earned it.'],['watch','They never notice you. I do.']],
-Cello:[['own','Be late. Beautifully late.'],['slide','Make me cry.'],['long','Hold it until it hurts.'],['watch','Yes. That. Stay there.']],
-Bass:[['own','Half the notes. Mean them.'],['swing','Give me a little hip.'],['jazz','Go for a walk. Come back.'],['watch','Never change.']],
-Flute:[['own','Leap. I dare you.'],['up','Higher. Mind the lights.'],['crisp','Peck. Do not pour.'],['watch','Feet on the floor, please.']],
-Oboe:[['crisp','Crisp. Like your collar.'],['jazz','Be wrong on purpose. Once.'],['slide','Less correct. More alive.'],['watch','Yes, yes. The A is perfect.']],
-Clarinet:[['own','Fine. Run.'],['jazz','Like gossip, please.'],['swing','Slink.'],['watch','What are you up to?']],
-Bassoon:[['own','Tell the joke again.'],['crisp','Short. Dry. Funny.'],['down','Lower. Funnier.'],['watch','I heard that. Very good.']],
-Horn:[['own','Hold it until it glows.'],['long','Longer. Think of hills.'],['slide','Lean into it. Warmly.'],['watch','Are you awake back there?']],
-Trumpet:[['own','Wait for it. Wait.'],['fewer','Fewer notes. More glory.'],['crisp','Polish every one.'],['watch','It is not a fire alarm.']],
-Trombone:[['own','Slide. You know you want to.'],['slide','Miss it on the way up.'],['swing','Lazier.'],['watch','Hat off indoors. No? Fine.']],
-Timpani:[['own','Roll it.'],['fewer','One. Good. Thump.'],['watch','Gently. The floor is old.']]};
+const ASK={cue:['come in','clear','point'],front:['lead this phrase','clear','open'],cut:['rest','calm','fist'],watch:['keep this level','calm','point'],crisp:['shorter notes','calm','pinch'],long:['longer notes','calm','open'],own:['add an ornament','clear','wave'],fewer:['fewer notes','calm','flat'],up:['up an octave','clear','up'],down:['down an octave','calm','flat'],swing:['swing the offbeats','clear','wave'],jazz:['approach from below','clear','wave'],slide:['slide into the notes','clear','wave'],sing:['bring out this line','clear','open'],swell:['grow louder','clear','up'],fade:['grow softer','calm','flat'],accent:['stress beat 1','calm','pinch'],under:['play softer','calm','flat'],notice:['you have my attention','clear','open'],tempo:['new tempo','clear','open'],wait:['','calm','rest'],end:['','calm','open']};
+/* the conductor is kind, calm, and exact: what to do, for how long, and to which note. No jokes, praise, or scolding.
+   c: bars (like "2 bars"), top and last (notes in this stretch), lead (who has the line) */
+const TELL={front:c=>'You lead this phrase. Please play a little louder.',watch:c=>`Please keep this level and tempo for ${c.bars}.`,
+sing:c=>`Please bring out this line for ${c.bars}.`,swell:c=>`Grow louder over ${c.bars}, toward the ${c.top}.`,fade:c=>`Grow softer over ${c.bars}, to the ${c.last}.`,accent:c=>c.bars=='1 bar'?'Please stress beat 1 of this bar.':`Please stress beat 1 of each bar for ${c.bars}.`,under:c=>`Softer for ${c.bars}, please, so we hear the ${c.lead}.`,
+crisp:c=>`Half-length notes for ${c.bars}, please.`,long:c=>`Hold each note until the next for ${c.bars}.`,fewer:c=>`Play only the notes on the beat for ${c.bars}.`,up:c=>`Up one octave for ${c.bars}, please.`,down:c=>`Down one octave for ${c.bars}, please.`,
+swing:c=>`Swing the offbeats, long then short, for ${c.bars}.`,jazz:c=>`Start longer notes a half step below for ${c.bars}.`,slide:c=>`Slide up into each note for ${c.bars}.`,own:c=>`${ORNAMENT[c.id]}, for ${c.bars}.`};
+const ORNAMENT={Violin:'Trill the longest note',Viola:'Add a lower third to some notes',Cello:'Start some notes a little late',Bass:'Leave out some repeated notes',Flute:'Take a few notes up an octave',Oboe:'Play as written',Clarinet:'Fill the longest note with a run',Bassoon:'Echo three notes at the midpoint',Horn:'Join the repeated notes',Trumpet:'Leave out the opening notes',Trombone:'Slide between close notes',Timpani:'Roll the longest note','Viola 2':'Split some notes into two strokes','Cello 2':'Start some notes a little early','Flute 2':'Take a few notes down an octave'};
+const KEYS=['crisp','long','own','fewer','up','down','swing','jazz','slide'],nbars=n=>n==1?'1 bar':n+' bars';
+/* note names in the piece's key */
+const pitch=(n,pc)=>(pc.minor&&pc.ton==0?'C D♭ D E♭ E F F♯ G A♭ A B♭ B':pc.minor&&(pc.ton==2||pc.ton==9)?'C C♯ D E♭ E F F♯ G G♯ A B♭ B':'C C♯ D D♯ E F F♯ G G♯ A A♯ B').split(' ')[Math.round(n)%12];
 let orders=[];const FAM=[['the strings',0,1,2,3,12,13],['the woodwinds',4,5,6,7,14],['the violas',1,12],['the cellos',2,13],['the flutes',4,14],['the brass',8,9,10]];
 const WAYS=new Map(),way=(p,pc,k,N)=>{const id=pc.id+k+p.id;if(!WAYS.has(id))WAYS.set(id,arrange(p.id,pc,N));return WAYS.get(id)};
 const FORCE=.25; /* how far the shape pushes loudness and speed; 1 is full. Who joins in follows the piece, through the conductor. */
@@ -260,6 +253,8 @@ function own({arc:A,len,segs}){
 const pace=(pc,b)=>(pc.arc.find(a=>b<a[0])||[0,0,0,1])[3];
 const level=(f,A=ramp)=>{const x=Math.max(0,Math.min(1,f))*(RN-1),a=Math.floor(x);return A[a]+((A[a+1]??A[a])-A[a])*(x-a)};
 const frac=x=>{const w=where(x);return(w.k+Math.min(1,w.beat/cur.len))/PASS},unfrac=f=>{const y=Math.max(0,Math.min(.9999,f))*PASS,k=Math.floor(y);return spans[k][0]+(y-k)*cur.len*spans[k][1]};
+/* bars until player j is needed again, from section k; 0 if never */
+const rests=(j,k)=>{const n=cast.findIndex((c,i)=>i>=k&&c[j]);return n<0?0:Math.round((n-k)*cur.len/cur.bar)};
 function build(){
  const pc=cur,i=curI,{ton,minor,pair}=pc;PASS=pc.segs;
  arrs=Array.from({length:PASS},(_,k)=>PL.map((p,j)=>{const N=pc.parts[j].seg[k];return N}));
@@ -274,7 +269,7 @@ function build(){
  const bars=pc.len/pc.bar,cyc=pc.bar*(pc.bar*pc.u<1.3&&bars%2==0?2:1),base=36+ton-(ton>7?12:0);
  let K0=0,q3=3;const slot=t=>Math.max(0,Math.min(pc.roots.length/2-1,Math.floor((K0+t)/pc.w+1e-6)));
  const root=t=>{const s=slot(t);q3=pc.roots[s*2+1];return 36+pc.roots[s*2]},third=()=>q3;
- ev=[];spans=[];cast=[];lead=[];orders=[];const said={},least=(pool,seed)=>{const m=Math.min(...pool.map(x=>said[x[1]]||0)),a=pool.filter(x=>(said[x[1]]||0)==m),x=a[Math.floor(hash(seed,7,31)*a.length)];said[x[1]]=(said[x[1]]||0)+1;return x};let T=0;
+ ev=[];spans=[];cast=[];lead=[];orders=[];const said={},least=(pool,seed)=>{const id=x=>x.kind+x.who,m=Math.min(...pool.map(x=>said[id(x)]||0)),a=pool.filter(x=>(said[id(x)]||0)==m),x=a[Math.floor(hash(seed,7,31)*a.length)];said[id(x)]=(said[id(x)]||0)+1;return x}; /* whoever has been asked for this least */let T=0;
  for(let k=0;k<PASS;k++){
   let I=0,J=0;for(let z=0;z<8;z++){I+=level((k+(z+.5)/8)/PASS)/8;J+=level((k+(z+.5)/8)/PASS,score)/8}K0=k*pc.len;const st=(I<.5?J*(.5+I):Math.max(J,2*I-1))*8,s=pc.u/pace(pc,K0+pc.len/2)/(pc.rush?pc.rush[0]+(pc.rush[1]-pc.rush[0])*k/(PASS-1):1)/(1+(Math.max(pc.acc,1.15)-1)*(2*I-1)*FORCE),loud=1,lay=1;spans.push([T,s]);
   /* loudness follows the shape one bar at a time; the style sliders' own sounds (o.x) do not */
@@ -286,27 +281,31 @@ function build(){
   /* requests: about one every five seconds, starting on a barline; entrances are cued just before they happen */
   /* with every style at zero the conductor is a traditionalist: phrasing, balance, and emphasis, never different notes */
   const trad=!Object.values(Z).some(v=>v>0),bn=Math.max(1,Math.round(5/(pc.bar*s)))*pc.bar,mine=[];
+  /* where an entrance falls: bars from now, beat, and note */
+  const entry=who=>{const E=who.map(j=>({j,x:arrs[k][j].filter(x=>x.k!='drop').reduce((a,x)=>x.t<a.t?x:a)})).sort((a,b)=>a.x.t-b.x.t),F=E.map(e=>e.x),t=F[0].t,first=E.filter(e=>e.x.t-t<=.02).map(e=>e.j),u=pc.bar==1.5?.5:1,bar=Math.floor(t/pc.bar+1e-6),q=(t-bar*pc.bar)/u,beat=Math.floor(q+1e-6)+1,on=(bar?`after ${nbars(bar)}, `:'')+(q-beat+1>.02?'just past ':'on ')+'beat '+beat;
+   return!trad?'Please come in now.':first.length<who.length?`${first.length<3?whom(first).replace(/^t/,'T')+' first':'First entries'} ${on}. Others as marked, please.`:who.length>1?`Please come in together ${on}.`:`Please come in ${on}, with ${pitch(F[0].n,pc)}.`};
   for(let b=0;b<pc.len-.01;b+=bn){if(b&&pc.len-b<bn*.5){mine.at(-1).e=pc.len;break}
    const e=Math.min(pc.len,b+bn),on=PL.map((_,j)=>j).filter(j=>here[j]),inn=b?[]:on.filter(j=>!k||!cast[k-1][j]),out=b||!k?[]:PL.map((_,j)=>j).filter(j=>!here[j]&&cast[k-1][j]),seed=k*97+b,last=orders.slice(-2).flatMap(o=>o.who);let o;
-   if(inn.length)o={kind:'cue',who:inn,say:least(SAY[inn.length>2?'all':'cue'].map(x=>['',x]),seed)[1]};
-   else if(!b&&k&&lead[k]>=0&&lead[k]!=lead[k-1])o={kind:'front',who:[lead[k]],say:least(SAY.front.map(x=>['',x]),seed)[1]};
-   else if(out.length)o={kind:'cut',who:out,say:least(SAY.cut.map(x=>['',x]),seed)[1]};
+   if(inn.length)o={kind:'cue',who:inn,say:entry(inn)};
+   else if(!b&&k&&lead[k]>=0&&lead[k]!=lead[k-1])o={kind:'front',who:[lead[k]]};
+   else if(out.length)o={kind:'cut',who:out,k};
    else if(on.length){const change=hash(seed,3,17)<.7,pool=[];
     for(const j of on){if(last.includes(j)&&on.length>2)continue;const p=PL[j],N=arrs[k][j].filter(x=>x.t>=b&&x.t<e&&x.k!='drop');if(!N.length)continue;
      const off=N.filter(x=>Math.abs(x.t-Math.round(x.t))>.05).length,mean=N.reduce((a,x)=>a+x.n,0)/N.length,len=N.reduce((a,x)=>a+x.d,0)/N.length*s;
      /* only ask for what would make a real difference here */
-     const fits={watch:!change,crisp:len>.2,long:N.some((x,i)=>N[i+1]&&N[i+1].t-x.t-x.d>.1),own:JSON.stringify(way(p,pc,k,arrs[k][j]).filter(x=>x.t>=b&&x.t<e))!=JSON.stringify(arrs[k][j].filter(x=>x.t>=b&&x.t<e)),fewer:off>1&&off<N.length&&j!=lead[k],up:mean<p.reg+7,down:mean>p.reg-5,swing:!pc.swing&&N.some(x=>Math.abs(x.t/pair%1-.5)<.05),jazz:N.some(x=>x.d>=.5),slide:len>.3};
-     for(const[kind,say]of LINES[p.id])if(fits[kind]&&(kind=='watch'?!change:change))pool.push([{kind,who:[j]},say])}
-    if(trad){pool.length=0;const jokes=hash(seed,5,23)<.2;for(const j of on){const N=arrs[k][j].filter(x=>x.t>=b&&x.t<e&&x.k!='drop');if(!N.length||(last.includes(j)&&on.length>2))continue;
-     const mid=(b+e)/2,avg=a=>a.reduce((q,x)=>q+x.n,0)/a.length,A1=N.filter(x=>x.t<mid),B1=N.filter(x=>x.t>=mid),up=A1.length&&B1.length?avg(B1)-avg(A1):0,name=lead[k]>=0?PL[lead[k]].name:'';
-     const kind=jokes?'watch':up>1.5?'swell':up<-1.5||K0+e>=pc.arc[ph][0]-.01?'fade':j==lead[k]?'sing':N.length>=4*(e-b)/pc.bar&&hash(seed,j,9)<.5?'accent':name?'under':'accent';
-     (kind=='watch'?[LINES[PL[j].id].at(-1)[1]]:SAY[kind].filter(x=>name&&j!=lead[k]||!x.includes('@'))).forEach(x=>pool.push([{kind,who:[j]},x.replace('@',name)]))}}
-    if(!pool.length)on.forEach(j=>pool.push([{kind:'watch',who:[j]},LINES[PL[j].id].at(-1)[1]]));
-    const[x,say]=least(pool,seed);o={...x,say}}
+     const fits={crisp:len>.2,long:N.some((x,i)=>N[i+1]&&N[i+1].t-x.t-x.d>.1),own:JSON.stringify(way(p,pc,k,arrs[k][j]).filter(x=>x.t>=b&&x.t<e))!=JSON.stringify(arrs[k][j].filter(x=>x.t>=b&&x.t<e)),fewer:off>1&&off<N.length&&j!=lead[k],up:mean<p.reg+7,down:mean>p.reg-5,swing:!pc.swing&&N.some(x=>Math.abs(x.t/pair%1-.5)<.05),jazz:N.some(x=>x.d>=.5),slide:len>.3};
+     for(const kind of change?KEYS:['watch'])if(kind=='watch'||fits[kind])pool.push({kind,who:[j]})}
+    if(trad){pool.length=0;const steady=hash(seed,5,23)<.12;for(const j of on){const N=arrs[k][j].filter(x=>x.t>=b&&x.t<e&&x.k!='drop');if(!N.length||(last.includes(j)&&on.length>2))continue;
+     const mid=(b+e)/2,avg=a=>a.reduce((q,x)=>q+x.n,0)/a.length,A1=N.filter(x=>x.t<mid),B1=N.filter(x=>x.t>=mid),up=A1.length&&B1.length?avg(B1)-avg(A1):0,name=lead[k]>=0;
+     const kind=steady?'watch':up>1.5?'swell':up<-1.5||K0+e>=pc.arc[ph][0]-.01?'fade':j==lead[k]?'sing':N.length>=4*(e-b)/pc.bar&&hash(seed,j,9)<.5?'accent':name?'under':'accent';
+     pool.push({kind,who:[j]})}}
+    if(!pool.length)on.forEach(j=>pool.push({kind:'watch',who:[j]}));
+    o={...least(pool,seed)}}
+   if(o&&TELL[o.kind]){const N=arrs[k][o.who[0]].filter(x=>x.t>=b&&x.t<e&&x.k!='drop'),top=Math.max(...N.map(x=>x.n)),end=N.at(-1);o.say=TELL[o.kind]({bars:nbars(Math.max(1,Math.round((e-b)/pc.bar))),top:N.length?'high '+pitch(top,pc):'top',last:end?pitch(end.n,pc):'end',lead:lead[k]>=0?PL[lead[k]].name:'melody',id:PL[o.who[0]].id})}
    if(o){Object.assign(o,{b,e,at:Math.max(orders.length?orders.at(-1).at+.9:0,b?T+b*s:o.kind=='cue'&&k?T-Math.min(1.6,pc.len*s/4):T)});orders.push(o);mine.push(o)}}
   /* emphasis: the downbeat, then the middle of the bar, then the other beats; louder toward the top of each phrase */
   const stress=t=>{const q=((t+1e-6)%pc.bar)/pc.bar,beat=Math.abs(t-Math.round(t))<.02;return(q<.01?1.12:pc.bar%2==0&&Math.abs(q-.5)<.01?1.05:beat?1:.93)*(.88+.26*level((K0+t)/(pc.len*PASS),score))};
-  const shade=(a,t)=>{if(!a||!SAY[a])return 1;const o=mine.find(o=>t>=o.b&&t<o.e),x=o?(t-o.b)/(o.e-o.b):0;return a=='swell'?.95+.27*x:a=='fade'?1.1-.25*x:a=='sing'?1.12:a=='under'?.82:a=='accent'?(t%pc.bar<.02?1.2:.97):1};
+  const shade=(a,t)=>{if(!a)return 1;const o=mine.find(o=>t>=o.b&&t<o.e),x=o?(t-o.b)/(o.e-o.b):0;return a=='swell'?.95+.27*x:a=='fade'?1.1-.25*x:a=='sing'?1.12:a=='under'?.82:a=='accent'?(t%pc.bar<.02?1.2:.97):1};
   PL.forEach((p,j)=>{if(!here[j])return;const asked=t=>mine.find(o=>o.who.includes(j)&&t>=o.b&&t<o.e)?.kind,mineOwn=t=>asked(t)=='own';let part=arrs[k][j];if(mine.some(o=>o.kind=='own'&&o.who[0]==j))part=[...part.filter(x=>!mineOwn(x.t)),...way(p,pc,k,part).filter(x=>mineOwn(x.t))].sort((a,b)=>a.t-b.t);
    const W=Z,both_=t=>asked(t)=='swing'?lop(swing(t,Math.max(Z.swing,.6))):both(t);
    part=groove(part,j,W,k,cyc,pc.len,g.length==3);
@@ -331,6 +330,8 @@ function build(){
   pat(Z.cas*TR,'X.xxX.xxX.xxX.xx','drum',57,.12);pat(Z.sea*TR,'x.......','gong',base+12,1,lop);pat(Z.eeu*TR,g.length==3?'Xoxoxo':'Xoxoxoxo','drum',58,.14,lop);
   pat(Z.lat*TR,'x..x..x...x.x...','clave',93,.05);pat(Z.nam*TR,'....x.......x...','noise',70,.16);pat(Z.pac*TR,'x.xxx.x.X.XXX.X.','slit',67,.1);
   T+=pc.len*s}
+ /* tell resting players how long they have */
+ orders.filter(o=>o.kind=='cut').forEach(o=>{const R=o.who.map(j=>rests(j,o.k));o.say=R.some(x=>x!=R[0])?'Please rest. I will cue you back in.':R[0]?`Please rest for ${nbars(R[0])}.`:'Please rest until the end. Thank you.'});
  ev.sort((a,b)=>a.t-b.t);total=ev.reduce((m,e)=>Math.max(m,e.t+e.d),1)+2.5 /* let the last note ring */}
 /* recorded instruments: sounds/*.js, loaded after the page; the synth plays until they are ready */
 const BANK={};let real=true;
@@ -532,14 +533,14 @@ Timpani:(p,q)=>({all:size(1+.06*p.hit,1-.07*p.hit),top:turn(4*snap(sin(PI*q/2)))
 /* who they are: what they want in life, then what they feel now, with how lively it makes them, 0 to 1. All made up */
 const SOUL={
 'Viola 2':{want:'to be the favorite viola',rest:[['watching the viola',.7],['practicing a smile',.4],['sure it was a joke',.9]],play:[['agreeing loudly',1],['saying it better',.8]],front:'the favorite!',told:'was that for me?',end:'bowing again'},
-'Cello 2':{want:'to tell you a story',rest:[['back in my day',.6],['remembering 1808',.3],['resting both eyes',.1]],play:[['telling it slowly',.6],['at the good bit',.9]],front:'gather round',told:'heard it before',end:'and that was that'},
+'Cello 2':{want:'to tell you a story',rest:[['back in my day',.6],['remembering 1808',.3],['resting both eyes',.1]],play:[['telling it slowly',.6],['at the good bit',.9]],front:'gather round',told:'listening closely',end:'and that was that'},
 'Flute 2':{want:'to be the moon',rest:[['only up at night',.3],['watching everyone',.7],['blinking slowly',.2]],play:[['casting moonlight',.8],['very low, very soft',.5]],front:'full moon',told:'who?',end:'off to hunt'},
-Violin:{want:'to be adored',rest:[['wants the tune back',1],['bored already',.3],['envies the flute',.6]],play:[['showing off',1],['wants more light',.7]],front:'adored at last',told:'mildly offended',end:'expecting roses'},
+Violin:{want:'to be adored',rest:[['wants the tune back',1],['bored already',.3],['envies the flute',.6]],play:[['showing off',1],['wants more light',.7]],front:'adored at last',told:'sitting up straight',end:'expecting roses'},
 Viola:{want:'to be noticed',rest:[['hopes to be asked',.4],['humming along',.8],['fine, really',.1]],play:[['filling gaps',.6],['quietly proud',.9]],front:'noticed!',told:'so grateful',end:'waving to Mum'},
 Cello:{want:'to be understood',rest:[['missing someone',.2],['daydreaming',.5],['needs a window',.3]],play:[['deep in feeling',1],['nearly weeping',.6]],front:'telling the truth',told:'feels seen',end:'still in the music'},
 Bass:{want:'to be left in peace',rest:[['perfectly content',.3],['in no hurry',.1],['in a private groove',1]],play:[['holding it all up',.7],['cool about it',.4]],front:'if you insist',told:'one slow nod',end:'nods, once'},
 Flute:{want:'to leave the ground',rest:[['eyeing the window',.7],['preening',.4],['light-headed',1]],play:[['almost airborne',1],['chasing a breeze',.8]],front:'flying',told:'startled',end:'landing'},
-Oboe:{want:'to be correct',rest:[['checking the score',.4],['fretting over reeds',1],['counting properly',.6]],play:[['being correct',.6],['noting errors',.4]],front:'correct, out loud',told:'knew that already',end:'found two mistakes'},
+Oboe:{want:'to be correct',rest:[['checking the score',.4],['fretting over reeds',1],['counting properly',.6]],play:[['being correct',.6],['noting errors',.4]],front:'correct, out loud',told:'making a note',end:'found two mistakes'},
 Clarinet:{want:'to get away with it',rest:[['plotting',.6],['knows a secret',.3],['wants gossip',1]],play:[['being charming',.8],['up to something',1]],front:'irresistible',told:'who, me?',end:'winking'},
 Bassoon:{want:'to make you laugh',rest:[['holding in a giggle',1],['saving a joke',.5],['secretly serious',.1]],play:[['doing the voice',1],['landing the joke',.7]],front:'best joke yet',told:'trying to behave',end:'one last gag'},
 Horn:{want:'to go home to the hills',rest:[['dreaming of hills',.5],['thinking of lunch',.9],['nodding off',.2]],play:[['glowing',.8],['breathing deep',.6]],front:'calling the hills',told:'awake! awake!',end:'lunch at last'},
@@ -614,28 +615,28 @@ function labels(){if(!cast.length||!PL[0].el)return;const k=where(now()).k;
 /* the conductor: turns to whoever they are talking to, points them out, and says what they want */
 const BEATS={1:[[4,30]],2:[[10,30],[0,-20]],3:[[0,30],[32,8],[4,-22]],4:[[0,30],[-24,12],[34,6],[6,-24]]};
 /* eyebrows, mouth, how open the eyes are */
-const FACE={keen:['M-17 -161q7 -6 13 -1M4 -162q6 -5 13 1','M-6 -134q6 10 12 0z',5.5],stern:['M-18 -163l14 7M18 -163l-14 7','M-7 -130q7 -5 14 0',4],fond:['M-17 -159q7 -7 13 0M4 -159q6 -7 13 0','M-9 -135q9 10 18 0z',2],sly:['M-17 -157l13 1M4 -164q7 -5 13 0','M-6 -132q8 4 13 -4',4.5]};
+const FACE={calm:['M-17 -159q7 -3 13 0M4 -159q6 -3 13 0','M-7 -132q7 2.500 14 0',4.6],clear:['M-17 -161q7 -4 13 0M4 -161q6 -4 13 0','M-6 -133q6 5 12 0z',5]};
 const whom=a=>a.length>=PL.length?'everyone':FAM.find(f=>f.length-1==a.length&&a.every(j=>f.slice(1).includes(j)))?.[0]||names(a);
-let react=null;const WAIT=['Well? I am ready.','Any day now.','I can hear you not playing.','Shoulders down. Breathe.'];
+let react=null;const ready=()=>pos?'We continue from here. Please stay ready.':`Please be ready. First to play: ${names(cast[0].map((v,j)=>v?j:-1).filter(j=>j>=0))}.`;
 const interrupt=(kind,who,say,ms=3800)=>react={kind,who,say,until:performance.now()+ms};
 function conduct(w,n,ms){
  if(react&&ms>react.until)react=null;
- const d=ended?{kind:'end',who:[],say:'Not bad. Not bad at all.'}:react||(playing?orders.findLast(o=>o.at<=n)||orders[0]:{kind:'wait',who:[],say:WAIT[Math.floor(ms/9000)%WAIT.length]}),[means,face,pose]=ASK[d.kind],who=d.who,key=d.kind+who+d.say,fresh=key!=conduct.key,P2=who.map(j=>tall?PL[j].t:PL[j].w);
+ const d=ended?{kind:'end',who:[],say:'That is the end of the piece. Thank you, everyone.'}:react||(playing?orders.findLast(o=>o.at<=n)||orders[0]:{kind:'wait',who:[],say:ready()}),[means,face,pose]=ASK[d.kind],who=d.who,key=d.kind+who+d.say,fresh=key!=conduct.key,P2=who.map(j=>tall?PL[j].t:PL[j].w);
  const mx=P2.length?P2.reduce((a,q)=>a+q[0],0)/P2.length-C0[0]:0,my=P2.length?P2.reduce((a,q)=>a+q[1],0)/P2.length-C0[1]-30:-200;
  if(fresh){conduct.key=key;if(Math.abs(mx)>40)conduct.side=mx<0?1:-1;
-  const to=who.length?'to '+whom(who):'';$('#says').textContent='Conductor'+(to?' '+to:'')+': '+(means||d.say);$('.pl[data-i="c"] .st').textContent=to?'talking '+to:ended?'finally smiling':'waiting';
+  const to=who.length?'to '+whom(who):'';$('#says').textContent='Conductor'+(to?' '+to:'')+': '+(means||d.say);$('.pl[data-i="c"] .st').textContent=to?'talking '+to:ended?'finished':'waiting';
   [...$('#cues').children].forEach((e,j)=>e.classList.toggle('show',who.includes(j)));PL.forEach((p,j)=>{p.told=who.includes(j)&&d.kind!='cut';p.el.classList.toggle('cue',who.includes(j));p.lb.classList.toggle('cue',who.includes(j));if(p.told)p.hey=1;if(still)feel(p,ms/1000)});
   $('#brow').setAttribute('d',FACE[face][0]);$('#cm').setAttribute('d',FACE[face][1]);document.querySelectorAll('.ce').forEach(e=>e.setAttribute('ry',FACE[face][2]));$('#pup').style.display=FACE[face][2]<3?'none':'';
-  const shape={point:'point',fist:'fist',pinch:'fist',hip:'fist'}[pose]||'open';document.querySelectorAll('.h').forEach(e=>e.style.display=e.classList.contains(shape)?'':'none');
+  const shape={point:'point',fist:'fist',pinch:'fist',rest:'fist'}[pose]||'open';document.querySelectorAll('.h').forEach(e=>e.style.display=e.classList.contains(shape)?'':'none');
   /* speech bubble over the conductor's head */
-  const T3=[...$('#bub').querySelectorAll('text')],cutAt=d.say.length<25?-1:[...d.say].reduce((a,x,i)=>x==' '&&Math.abs(i-d.say.length/2)<Math.abs(a-d.say.length/2)?i:a,-1),l=cutAt<0?[d.say,'']:[d.say.slice(0,cutAt),d.say.slice(cutAt+1)];
+  const T3=[...$('#bub').querySelectorAll('text')],cutAt=d.say.length<27?-1:[...d.say].reduce((a,x,i)=>x==' '&&Math.abs(i-d.say.length/2)<Math.abs(a-d.say.length/2)?i:a,-1),l=cutAt<0?[d.say,'']:[d.say.slice(0,cutAt),d.say.slice(cutAt+1)];
   const lh=tall?25:21,rows=[to?to[0].toUpperCase()+to.slice(1)+':':'',...l],full=rows.filter(Boolean).length,H=full*lh+16,by=C0[1]-(tall?203:199)*CS-H;let y=by+lh+2;
   T3.forEach((t,i)=>{t.textContent=rows[i];t.setAttribute('x',C0[0]);t.setAttribute('y',y);if(rows[i])y+=lh});const W=Math.max(...T3.map(t=>t.textContent?t.getComputedTextLength():0))+30,q=$('#bub rect');
   Object.entries({x:C0[0]-W/2,y:by,width:W,height:H}).forEach(([a,v])=>q.setAttribute(a,v));$('#bub path').setAttribute('d',`M${C0[0]-9} ${by+H-1.5}l9 13l9 -13`)}
  if(still&&!fresh)return;
  const side=conduct.side||1,ez=still?1:.14;conduct.f=(conduct.f??side)+(side-(conduct.f??side))*(still?1:.2);const f=Math.abs(conduct.f)<.12?.12*side:conduct.f;$('#turn').setAttribute('transform',`scale(${f.toFixed(3)} 1)`);
  const len=Math.hypot(mx,my)||1,ux=-Math.abs(mx/len),uy=my/len,on=cast[w.k].filter(Boolean).length,hop=playing?Math.abs(sin(PI*w.beat)):0;
- const lift=pose=='up'?-6:pose=='flat'?6:0;conduct.l=(conduct.l||0)+(lift-(conduct.l||0))*ez;conduct.r=(conduct.r||0)+((who.length?9*ux:pose=='hip'?3:0)-(conduct.r||0))*ez;
+ const lift=pose=='up'?-6:pose=='flat'?6:0;conduct.l=(conduct.l||0)+(lift-(conduct.l||0))*ez;conduct.r=(conduct.r||0)+((who.length?9*ux:pose=='rest'?3:0)-(conduct.r||0))*ez;
  $('#lean').setAttribute('transform',`translate(0 ${(conduct.l-2*hop).toFixed(2)}) rotate(${(conduct.r+(playing?1.5*sin(PI*w.beat/2):(playing?1:.25)*sin(ms/900))).toFixed(2)} 0 -55)`);$('#chead').setAttribute('transform',`rotate(${(conduct.r*.9+(d.kind=='cut'?0:(playing?2:.6)*sin(ms/1100))).toFixed(2)} 0 -124)`);
  $('#mane').setAttribute('transform',`rotate(${(playing?4*sin(PI*w.beat-.8):.3*sin(ms/800)).toFixed(2)} 0 -140) scale(1 ${(1+.05*hop).toFixed(3)})`);
  $('#face').setAttribute('transform',`translate(${(6*ux).toFixed(2)} ${who.length?-3:0})`);$('#pup').setAttribute('transform',`translate(${(3*ux).toFixed(2)} ${(who.length?2.5*uy:0).toFixed(2)})`);
@@ -644,16 +645,16 @@ function conduct(w,n,ms){
  const X=58+(p[0]+(q[0]-p[0])*e)*big,Y=-124+(p[1]+(q[1]-p[1])*e-20*sin(PI*g))*big,tx=X+28,ty=Y-40,[r0,r1,r2,r3]=$('#ra').children;
  r0.setAttribute('d',`M19 -110Q${40+(X-58)*.3} ${-92+(Y+124)*.3} ${X} ${Y}`);r1.setAttribute('d',`M${X-4} ${Y+6}L${tx} ${ty}`);r2.setAttribute('cx',X);r2.setAttribute('cy',Y);r3.setAttribute('cx',tx);r3.setAttribute('cy',ty);
  /* free hand: a different gesture for each request */
- const cy=(ms/1100)%1,ph=playing?w.beat:ms/900,[gx,gy,ga]={point:[-19+60*ux,-110+60*uy,Math.atan2(ux,-uy)*180/PI],open:[-56+8*ux,-128+4*sin(ms/420),-28],up:[-52,-112-44*cy,-10],flat:[-56,-128+36*cy,-95],fist:[-46,-134+5*sin(ms/260),0],pinch:[-50,-126+12*Math.abs(sin(PI*ph)),-20],wave:[-54+12*sin(ms/330),-126+9*sin(ms/165),-20+24*sin(ms/330)],hip:[-31,-76,150]}[pose];
- conduct.x=(conduct.x??gx)+(gx-(conduct.x??gx))*ez*1.4;conduct.y=(conduct.y??gy)+(gy-(conduct.y??gy))*ez*1.4;conduct.a=(conduct.a??ga)+(ga-(conduct.a??ga))*ez;const hx=conduct.x,hy=conduct.y,hip=pose=='hip';
- $('#la path').setAttribute('d',`M-19 -110Q${hip?-62:(hx-19)/2-8} ${hip?-96:(hy-110)/2+14} ${hx.toFixed(1)} ${hy.toFixed(1)}`);$('#hand').setAttribute('transform',`translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${conduct.a.toFixed(1)})`);
+ const cy=(ms/1100)%1,ph=playing?w.beat:ms/900,[gx,gy,ga]={point:[-19+60*ux,-110+60*uy,Math.atan2(ux,-uy)*180/PI],open:[-56+8*ux,-128+4*sin(ms/420),-28],up:[-52,-112-44*cy,-10],flat:[-56,-128+36*cy,-95],fist:[-46,-134+5*sin(ms/260),0],pinch:[-50,-126+12*Math.abs(sin(PI*ph)),-20],wave:[-54+12*sin(ms/330),-126+9*sin(ms/165),-20+24*sin(ms/330)],rest:[-35,-68,180]}[pose];
+ conduct.x=(conduct.x??gx)+(gx-(conduct.x??gx))*ez*1.4;conduct.y=(conduct.y??gy)+(gy-(conduct.y??gy))*ez*1.4;conduct.a=(conduct.a??ga)+(ga-(conduct.a??ga))*ez;const hx=conduct.x,hy=conduct.y,hip=pose=='rest';
+ $('#la path').setAttribute('d',`M-19 -110Q${hip?-40:(hx-19)/2-8} ${hip?-90:(hy-110)/2+14} ${hx.toFixed(1)} ${hy.toFixed(1)}`);$('#hand').setAttribute('transform',`translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${conduct.a.toFixed(1)})`);
  /* a line from that hand to each player addressed */
  const ox=C0[0]+f*hx*CS,oy=C0[1]+hy*CS;who.forEach((j,z)=>{const[x,y]=P2[z],ex=x-Math.sign(x-ox)*26,ey=y-70;$('#cues').children[j].setAttribute('d',`M${ox.toFixed(1)} ${oy.toFixed(1)}Q${((ox+ex)/2).toFixed(1)} ${(Math.min(oy,ey)-30).toFixed(1)} ${ex.toFixed(1)} ${ey}`)});
  if(Math.abs(f-side)>.3)trail=[];trail.push([tx*CS*f,ty*CS]);if(trail.length>30)trail.shift();$('#trail').setAttribute('d',playing&&trail.length>1?'M'+trail.map(v=>v.map(x=>x.toFixed(1)).join(' ')).join('L'):'')}
 /* tapping a player gets them the conductor's attention: a look, a word, and for a few seconds a little more room in the sound. Their notes stay the same */
-function notice(p){const busy=playing&&p.inn,L=LINES[p.id],say=!playing?['Yes? You have my attention.','I see you.','You wanted something?']:busy?[L.at(-1)[1],'There you are. Let them hear you.','Yes, you. Go on.']:['Not yet. I have not forgotten you.','Count your rests. Soon.','Patience. Your moment is coming.'];
- p.asked=(p.asked??-1)+1;interrupt('notice',[p.i],say[p.asked%say.length],6000);if(busy)p.room=performance.now()+6000}
-$('#pit').onclick=e=>{const g=e.target.closest('.pl');if(!g)return;if(g.dataset.i!='c')return notice(PL[g.dataset.i]);const x=now();rate=rate==1?1.3:rate>1?.75:1;if(playing)anchor(x);labels();interrupt('tempo',PL.map(p=>p.i).filter(j=>PL[j].inn),rate>1?'Faster. Keep up!':rate<1?'Slower. Taste it.':'Back to where we were.')};
+function notice(p){const busy=playing&&p.inn,n=busy?0:rests(p.i,where(now()).k),bars=n?Math.ceil(n-where(now()).beat/cur.bar):0;
+ interrupt('notice',[p.i],ended?'The piece is finished. Thank you.':busy?'Please play a little louder for the next six seconds.':!playing?'Please be ready. We are about to play.':n?`Please keep resting. You come in after ${nbars(Math.max(1,bars))}.`:'You have no more entries. Please rest.',6000);if(busy)p.room=performance.now()+6000}
+$('#pit').onclick=e=>{const g=e.target.closest('.pl');if(!g)return;if(g.dataset.i!='c')return notice(PL[g.dataset.i]);const x=now();rate=rate==1?1.3:rate>1?.75:1;if(playing)anchor(x);labels();interrupt('tempo',PL.map(p=>p.i).filter(j=>PL[j].inn),rate>1?'A little faster now: 30 percent, please.':rate<1?'Slower now: 25 percent below the written tempo.':'Back to the written tempo, please.')};
 $('#pit').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
 
 /* ---------- page parts ---------- */

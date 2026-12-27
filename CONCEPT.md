@@ -21,7 +21,9 @@ in the user's chat with a friend.
 - Musical rules plus personality, not a generative AI model.
 - Players play the written notes until a style slider moves. Tapping a player asks
   the conductor to pay attention to them; it doesn't change their style.
-- The conductor has attitude, and it is always clear who they are talking to. By
+- The conductor is always respectful, kind, and even-keeled: all business, with no anger,
+  insults, or compliments. Directions are very specific (how many bars, which beat, which
+  note), and it is always clear who they are talking to. By
   default they are very traditional: the written notes, well emphasized and impeccably
   timed. With a style on, their requests change notes and style more than volume.
 - Each player has a personality, a motivation, and a current mood, even at rest. They
