@@ -3,6 +3,10 @@
 What changed in each version of [Orrrchestra](https://joshrabinowitz.github.io/Orchestron/), newest first.
 Versions before 0.2.7 were filled in later, from the commit history.
 
+## 0.2.13 (2026-12-27)
+
+- Links to the page mention the new piece, and show a new picture.
+
 ## 0.2.12 (2026-12-27)
 
 - A new piece, *Evening Waltz*, composed for this orchestra by an AI, `ant:opus-5.6:~low`.
