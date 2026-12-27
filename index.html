@@ -331,7 +331,7 @@ romantic:{name:'Romantic',about:'Slower and freer. Long, joined lines, big swell
  say:{swell:c=>`Let this grow ${c.over}, and reach the ${c.top}, please.`,fade:c=>`Let this fade ${c.over}, and stay with the last ${c.last}, please.`,sing:c=>`Sing ${c.tune?'the tune':'this line'} for ${c.bars}, please, in one long breath to the ${c.top}.`,under:c=>`Stay underneath the ${c.lead} for ${c.bars}, please, and hold them up.`}},
 lively:{name:'Lively',about:'Quick and dancing. Short, springy notes, a lift on every first beat, plenty of woodwinds, and strings that often pluck when they accompany.',tempo:1.06,shape:2,ease:1,len:.74,crowd:0,pluck:true,likes:{4:.08,5:.08,6:.08,7:.08,14:.08},turn:(k,h)=>k!='under'&&h<.55?'accent':k,size:1.12,bounce:1.5,hand:1.8,
  say:{accent:c=>`Lift off from beat 1, and keep the rest light for ${c.bars}, please.`,swell:c=>`Louder and lighter ${c.over}, please, up to the ${c.top}.`,fade:c=>`Softer ${c.over}, please, and stay on your toes to the last ${c.last}.`,sing:c=>`Let ${c.tune?'the tune':'this line'} dance for ${c.bars}, please.`,watch:c=>`Keep the beat bouncing for ${c.bars}, please.`}}};
-CONDUCTORS.vocal={name:'Vocal',about:'The human voice first. In every piece the baritone sings long, held notes around the tune, over a smaller, softer orchestra.',tempo:.95,shape:1.5,ease:.95,len:1,join:true,crowd:-1.5,sings:true,likes:{2:.1,6:.06,8:.1,12:.08,13:.1},turn:(k,h)=>k=='accent'||(k=='watch'&&h<.6)?'under':k,size:1.05,bounce:.7,hand:.6,
+CONDUCTORS.vocal={name:'Vocal',about:'The human voice first. In every piece the baritone sings long, held notes around the tune, resting every other phrase except at the peaks, over a smaller, softer orchestra.',tempo:.95,shape:1.5,ease:.95,len:1,join:true,crowd:-1.5,sings:true,likes:{2:.1,6:.06,8:.1,12:.08,13:.1},turn:(k,h)=>k=='accent'||(k=='watch'&&h<.6)?'under':k,size:1.05,bounce:.7,hand:.6,
  say:{swell:c=>`Open up ${c.over}, please, as one breath, up to the ${c.top}.`,fade:c=>`Let the breath run out ${c.over}, please, down to the last ${c.last}.`,sing:c=>`${c.tune?'Carry the tune':'Shape this line'} for ${c.bars}, please, in one breath if you can.`,under:c=>`Stay beneath the ${c.lead} for ${c.bars}, please, and leave room for each breath.`}};
 let con=CONDUCTORS.trad;
 const FORCE=.25; /* how far the shape pushes loudness and speed; 1 is full. Who joins in follows the piece, through the conductor. */
@@ -349,9 +349,11 @@ const frac=x=>{const w=where(x);return(w.k+Math.min(1,w.beat/cur.len))/PASS},unf
 const rests=(j,k)=>{const n=cast.findIndex((c,i)=>i>=k&&c[j]);return n<0?0:Math.round((n-k)*cur.len/cur.bar)};
 /* intensity -5: the bare melody on one woodwind, and a cello playing about one note a bar from the written bass line.
    The melody moves between flute, clarinet, and bassoon only when it leaves their range */
+/* Vocal: the singer takes every other phrase, starting with the first, and rests in between */
+const sungPhrase=(pc,b)=>pc.arc.findIndex(a=>b<a[0])%2==0;
 let singer=4;
 function bareParts(pc,k,s){const M=pc.tune[k].map(x=>x.n).sort((a,b)=>a-b),m=M[M.length>>1],R={4:[62,99],6:[52,70],7:[34,57],16:[60,108]},ok=j=>!off.has(j),far=j=>{const[a,b]=R[j]||RANGE[PL[j].kin];return Math.max(0,a-m,m-b)};
- let pool=[4,6,7].filter(ok);if(pc.id=='sugarplum'&&ok(CEL))pool=[CEL];const first=[...bosses].find(j=>j!=11&&!PL[j].voice),lines=leadLines(pc,k,s,true);if(first!=null)pool=[first];const above=con.sings&&!sings()&&ok(15)?15:-1; /* Vocal: a voice with the melody */
+ let pool=[4,6,7].filter(ok);if(pc.id=='sugarplum'&&ok(CEL))pool=[CEL];const first=[...bosses].find(j=>j!=11&&!PL[j].voice),lines=leadLines(pc,k,s,true);if(first!=null)pool=[first];const above=con.sings&&!sings()&&ok(15)&&sungPhrase(pc,k*pc.len)?15:-1; /* Vocal: a voice with the melody */
 if(!pool.length)pool=[14,5,0,1,12,8,9,10,2,13,3,15,CEL].filter(ok);
  if(!k||!pool.includes(singer))singer=pool[0]??-1;if(m!=null&&singer>=0&&far(singer)>(k?3:0))singer=pool.sort((a,b)=>far(a)-far(b))[0];const low_=[2,13,3,7].find(j=>ok(j)&&j!=singer);
  let step=pc.bar;while(step*s<1.6&&step<pc.len)step*=2;while(step*s>3.4)step/=2;
@@ -395,7 +397,7 @@ function build(){WAYS.clear();
   if(!bare){const few=2+Math.min(1,2*I)*(3.5+2.5*J),max=Math.max(2,Math.min(15,Math.round((I<=.5?few:few+(15-few)*(2*I-1))+con.crowd*Math.min(1,2*I)),con.most||15)),on=PL.map((_,j)=>j).filter(j=>here[j]&&!guest(j,pc));if(on.length>max||on.length&&con.single){const keep=choose(pc,k,on,Math.min(max,on.length),k?cast[k-1]:[],2+2*Math.min(1,2*I)+Math.max(0,(max-4)*(2*I-1)*.75));if(J>.85&&!con.sparse&&here[11]&&!keep.includes(11))keep.push(11);on.forEach(j=>{if(!keep.includes(j))here[j]=0})}}
   /* the listener's lead, a conductor who favors the voice, and someone to take the tune if whoever had it is sitting out */
   const whole=new Set,give=j=>{const N=tuneFor(pc,k,j,s);if(N.length){arrs[k][j]=N;here[j]=N.length;if(j!=11&&!PL[j].voice)whole.add(j)}};let sub=-1,above=-1;
-  if(!bare){if(con.sings&&!off.has(15)&&!bosses.has(15)){here[15]=0;give(15);if(here[15])above=15}
+  if(!bare){if(con.sings&&!off.has(15)&&!bosses.has(15)){here[15]=0;if(sungPhrase(pc,K0)||J>.8)give(15);if(here[15])above=15}
    if(bosses.size)leadLines(pc,k,s).forEach((N,j)=>{arrs[k][j]=N;here[j]=N.length;if(N.tune&&j!=11&&!PL[j].voice&&pc.tune[k].length)whole.add(j)});
    if(off.size&&!whole.size){const T0=notesOf(pc,k,-1),got=new Set;PL.forEach((p,j)=>{if(here[j])notesOf(pc,k,j).forEach(x=>T0.has(x)&&got.add(x))});
     if([...T0].filter(x=>!got.has(x)&&[...off].some(j=>notesOf(pc,k,j).has(x))).length>T0.size*.1){const M=pc.tune[k],all=PL.map((_,j)=>j).filter(j=>!off.has(j)&&j!=11),a=all.some(j=>!PL[j].voice)?all.filter(j=>!PL[j].voice&&(!guest(j,pc)||all.every(i=>guest(i,pc)))):[],bad=j=>{const[lo,hi]=RANGE[PL[j].kin];return M.reduce((q,x)=>q+Math.max(0,lo-x.n,x.n-hi),0)/M.length+([2,3,7,13].includes(j)?12:0)-([4,5,6,14].includes(j)?3:0)-(j==took?4:0)};
