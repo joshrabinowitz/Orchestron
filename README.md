@@ -11,8 +11,9 @@ An art piece: twelve AI players and one conductor perform ten classical pieces i
 The players start by playing what is written. Urge one and they change their own part: into jazz, a West African scale, or their own habits. The violin can't leave a long note alone, and the cello arrives a little late.
 
 - **Players:** tap one in the pit to urge them into a new style.
-- **Conductor:** tap to change the tempo.
-- **Shape:** every piece starts with its own, an arch for each phrase, tallest where the music peaks. Draw your own to change how intense the music gets: higher is louder, faster, and fuller.
+- **Dances:** each player looks and moves like their instrument. The bassoon hops, the clarinet snakes, and the oboe ticks like a metronome.
+- **Conductor:** beats time, cues players in and out, and brings one forward in each phrase. Tap to change the tempo.
+- **Intensity:** starts at 1 out of 10. Draw on the bars, or pick a shape made for the piece: higher is louder, faster, and fuller.
 - **Style:** mix in jazz, swing, avant-garde, or musical traits from twelve world regions.
 - **Zoom:** see the whole pit or one player.
 - **Pieces:** choose from ten at the top of the page, from Grieg to Beethoven.

@@ -34,6 +34,15 @@ conductor.
   and world sliders do more of the work.
 - Players play the written notes by default, with no Traditional slider. The shape's force
   was halved again. The Players and Rehearsals sections were removed.
+- Each player's looks and dance represent their instrument.
+- Toccata: straight time, with swing saved for a few key moments (less is more).
+  Gymnopédie: the woodwinds play slightly ahead of the beat.
+- Later the same day: intensity starts at a steady 1 out of 10, with shapes made for each
+  piece as presets, separate from the play controls. Who plays still follows the piece's
+  own arc. The conductor visibly orchestrates. Gymnopédie opens the page, and the song
+  list shows composer and year.
+- Bumblebee: mellower. It starts with one or two players and builds in number and speed,
+  led by woodwinds and low strings, with little violin.
 - Clicking a player in the pit urges them to change their style.
 - Pieces never end early unless the listener chooses to, so they are complete scores or
   movements, not excerpts. Exception: the Bumblebee, whose form is ours.

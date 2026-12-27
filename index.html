@@ -52,7 +52,7 @@ nav a{color:inherit;text-decoration:none;padding:6px 0}nav a:hover{text-decorati
 #pit .nm{font-weight:700;font-size:18px}
 #pit.tall text{font-size:19px}#pit.tall .nm{font-size:21px}
 .pl{cursor:pointer}.pl:focus{outline:none}.pl:focus .spot{stroke:var(--ink);stroke-width:4}
-.spot{fill:#fff;opacity:.6;transition:fill .15s,opacity .15s}.beam{opacity:0;transition:opacity .25s;pointer-events:none}.pl.on .beam{opacity:.8}.pl.on .spot{fill:#ffe9a8;opacity:1}
+.spot{fill:#fff;opacity:.6;transition:fill .15s,opacity .15s}.beam{opacity:0;transition:opacity .25s;pointer-events:none}.pl.on .beam{opacity:.8}.pl.lead .spot{stroke:#e39a00;stroke-width:5}.pl.cue .spot{fill:var(--sun);opacity:1}#cues path{stroke:var(--sun);stroke-width:7;stroke-linecap:round;stroke-dasharray:2 15;fill:none;opacity:0;transition:opacity .25s;pointer-events:none}#cues path.show{opacity:1}.pl.on .spot{fill:#ffe9a8;opacity:1}
 .eyes{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
 #bar{background:var(--ink);color:#eee;position:sticky;bottom:0;z-index:5}
@@ -60,11 +60,12 @@ nav a{color:inherit;text-decoration:none;padding:6px 0}nav a:hover{text-decorati
 #play{flex:none;width:72px;height:72px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
 #play svg{width:30px;fill:var(--ink)}
 .seek{flex:1;min-width:0}
-#wave{display:flex;align-items:flex-end;gap:3px;height:64px;cursor:pointer;touch-action:none}
-#wave i{flex:1;background:#7d8583;min-width:1px}#wave i.p{background:var(--sun)}
-#shape{border:2px solid #888;border-radius:99px;padding:5px 16px;font-size:16px}#shape[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink);font-weight:700}
-.shp{display:none;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font-size:16px;color:#ccc;margin-top:6px}.shaping .shp{display:flex}.shaping .cap{display:none!important}#shapes{display:flex;gap:16px;flex-wrap:wrap}#shapes button{text-decoration:underline;text-underline-offset:4px;color:#fff}
-.shaping #wave{cursor:crosshair;height:96px!important;outline:1px dashed #777;outline-offset:3px}#wave i{border-radius:2px 2px 0 0}
+.now{display:flex;justify-content:space-between;gap:16px;font-size:18px;line-height:1.25;margin-bottom:4px}#time{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}#says{color:var(--sun);text-align:right}
+#line{height:26px;display:flex;align-items:center;cursor:pointer;touch-action:none;background:linear-gradient(#7d8583,#7d8583) center/100% 6px no-repeat}#line i{height:6px;width:0;background:var(--sun);position:relative}#line i:after{content:"";position:absolute;right:-8px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--sun)}
+#wave{display:flex;align-items:flex-end;gap:3px;height:150px;cursor:crosshair;touch-action:none;border-bottom:2px solid var(--ink);margin-bottom:22px}#wave i{flex:1;background:#b9bfbd;min-width:1px;border-radius:2px 2px 0 0}#wave i.p{background:var(--sun)}
+#shapes{margin:0}#shapes [aria-pressed=true]{background:var(--ink);color:#fff}
+.cap{display:none!important}#shapes{display:flex;gap:16px;flex-wrap:wrap}
+#pieces small{display:block;font-size:14px;font-weight:400;line-height:1.3;color:#5c5c5c}
 .cap{display:flex;justify-content:space-between;gap:16px;font-size:16px;color:#ccc;margin-top:6px}
 .zoom{display:flex;gap:6px}.zoom button{width:66px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;font-size:16px}
 .zoom i{border:2px solid;display:block}.zoom [aria-pressed=true]{color:var(--sun);font-weight:700}
@@ -81,7 +82,7 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:80px;padding-bottom:
 @media(max-width:1000px){.sls{grid-template-columns:1fr 1fr}.sh{display:block}.sh p{margin-top:14px}}
 @media(max-width:700px){body{font-size:18px}.wrap{padding:0 20px}header{padding-top:18px}nav{gap:20px;font-size:17px}
 .hero{display:block;padding-top:28px;min-height:0}.hero .intro{font-size:18px}section{padding-top:60px}
-#bar .wrap{gap:10px 14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}#play{width:52px;height:52px}#play svg{width:22px}#wave{height:38px;gap:1px}.cap{font-size:13px;margin-top:2px}
+#bar .wrap{gap:10px 14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}#play{width:52px;height:52px}#play svg{width:22px}#wave{height:110px;gap:1px}.now{font-size:15px;gap:10px}.cap{font-size:13px;margin-top:2px}
 .zoom{width:100%;justify-content:space-between}.zoom button{height:30px;width:auto;flex-direction:row;align-items:center}.zoom i{transform:scale(.8)}
 .pieces{gap:2px 18px;padding-top:12px;font-size:17px}.sls{grid-template-columns:1fr;gap:20px}nav{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.eyes{animation:none}}
@@ -89,18 +90,19 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:80px;padding-bottom:
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">Orrrchestra</div><nav><a href="#stage">Tonight</a><a href="#style">Style</a></nav></header>
+<header><div class="logo">Orrrchestra</div><nav><a href="#stage">Tonight</a><a href="#arc">Intensity</a><a href="#style">Style</a></nav></header>
 <div class="pieces" id="pieces" role="group" aria-label="Choose a piece"></div>
-<div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Twelve players and one conductor. Tap a player to urge them into a new style. Tap the conductor to argue about the tempo.</p></div>
+<div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Twelve players and one conductor. Tap a player to urge them into a new style. The conductor decides who plays; tap them to argue about the tempo.</p></div>
 </div>
 <div id="stage"><svg id="pit" role="group" aria-label="The orchestra pit"></svg></div>
 <div id="bar"><div class="wrap">
 <button id="play" aria-label="Play"></button>
-<div class="seek"><div id="wave" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div><div class="cap"><span id="c1"></span><span id="c2"></span></div><div class="shp"><span>Draw on the bars. Higher is louder, faster, fuller.</span><span id="shapes"></span></div></div>
-<button id="shape" aria-pressed="false" title="Draw how intense the music gets">Shape</button>
+<div class="seek"><div class="now"><span id="time">0:00 / 0:00</span><span id="says"></span></div><div id="line" role="slider" tabindex="0" aria-label="Position in the piece" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="cap"><span id="c1"></span><span id="c2"></span></div></div>
 <div class="zoom" id="zoom" role="group" aria-label="Zoom"></div>
 </div></div>
 <main class="wrap">
+<section id="arc"><div class="sh"><h2>Shape the intensity</h2><p>Draw on the bars, or pick a shape made for this piece. Higher is louder and faster, and brings players in sooner. It starts at 1 out of 10.</p></div>
+<div id="wave" role="slider" tabindex="0" aria-label="Intensity where the music is now" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1"></div><div class="acts" id="shapes"></div></section>
 <section id="style"><div class="sh"><h2>Change the style</h2><p>Slide while it plays, and mix as many as you like. Tap a player in the pit to change just one. “Set all to zero” brings everyone back to the written notes.</p></div>
 <div class="acts"><button id="dice">Surprise me</button><button id="zero">Set all to zero</button><button id="real" aria-pressed="true">Sound: recorded</button><small id="realnote"></small></div>
 <div class="sls" id="sty"></div><h3 class="rh">Around the world</h3><div class="sls" id="reg"></div></section>
@@ -108,14 +110,14 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:80px;padding-bottom:
 </main>
 <!-- raise v whenever the song files change, so browsers do not mix old songs with a new page -->
 <script src="songs/grieg.js?v=2"></script>
-<script src="songs/toccata.js?v=2"></script>
+<script src="songs/toccata.js?v=3"></script>
 <script src="songs/elise.js?v=2"></script>
 <script src="songs/fifth.js?v=2"></script>
 <script src="songs/moonlight.js?v=2"></script>
-<script src="songs/gymnopedie.js?v=2"></script>
+<script src="songs/gymnopedie.js?v=3"></script>
 <script src="songs/nachtmusik.js?v=2"></script>
 <script src="songs/air.js?v=2"></script>
-<script src="songs/bumblebee.js?v=2"></script>
+<script src="songs/bumblebee.js?v=3"></script>
 <script src="songs/seventh.js?v=2"></script>
 <script>
 const $=s=>document.querySelector(s),R='#d4351c',B='#1e5c9b',O='#c98200',G='#2e7d57',K='#1a1a1a',Y='#f4b223',W='#fff';
@@ -130,11 +132,11 @@ const PL=[
 ['Violin',R,76,3,'trilling','Cannot leave a long note alone.',345,599,95,790],
 ['Viola',R,64,1,'filling gaps','Fills gaps nobody else noticed.',535,478,225,690],
 ['Cello',R,52,0,'a little late','Always arrives a little late.',905,478,375,690],
-['Bass',R,40,0,'half the notes','Plays half and means it twice as much.',1095,599,505,790],
-['Flute',B,84,4,'up an octave','Leaps where it should step.',110,558,85,515],
+['Bass',R,40,0,'half the notes','Plays half and means it twice as much.',1095,620,505,790],
+['Flute',B,84,4,'up an octave','Leaps where it should step.',110,558,85,530],
 ['Oboe',B,74,2,'as written','Plays what is written. Checks it, too.',270,349,228,440],
 ['Clarinet',B,67,1,'running','Runs whenever there is room to run.',440,252,372,440],
-['Bassoon',B,48,0,'answering back','Tells the joke, then tells it again.',626,207,515,515],
+['Bassoon',B,48,0,'answering back','Tells the joke, then tells it again.',626,207,515,530],
 ['Horn',O,58,4,'holding on','Holds one note until it glows.',815,207,85,265],
 ['Trumpet',O,70,6,'about to shout','Waits. Waits. Announces.',1000,252,228,200],
 ['Trombone',O,50,5,'sliding','Lives between the notes.',1170,349,372,200],
@@ -190,18 +192,31 @@ const urge=p=>{
  pos=unfrac(f);if(playing)anchor(pos);p.hit=1;restyle();if(!playing)play()};
 const Z={};[...STY,...REG].forEach(r=>Z[r[0]]=0);
 const hash=(...a)=>{const x=Math.sin(a.reduce((s,v,i)=>s+v*(12.9898+i*65.11),3.7))*43758.5453;return x-Math.floor(x)};
-let curI=0,shaping=false;
+let curI=0;
 /* intensity across the performance, 78 steps of 0..1: louder, faster, more players */
-let drawn=false;
-const RN=78,SHAPES={Original:null,Arch:x=>.3+.6*Math.sin(Math.PI*x),Build:x=>x,Waves:x=>.5-.45*Math.cos(x*6*Math.PI),Fade:x=>1-x,'Full blast':()=>1};
-const FORCE=.25; /* how far the shape pushes loudness and speed; 1 is full. Who joins in still uses the whole shape. */
-let ramp=Array(RN).fill(0);
+const RN=78,BASE=.1; /* 78 bars, starting at 1 out of 10 */
+/* shapes made for each piece: name, then points of [how far in, how strong]. The first is the piece's own arc, one arch per phrase */
+const ARCS={
+grieg:[['Stampede'],['Creep and pounce',[0,.1],[.5,.15],[.56,.85],[.7,.25],[.88,.35],[1,1]],['Three raids',[0,.1],[.25,.6],[.35,.15],[.6,.8],[.7,.2],[1,1]]],
+toccata:[['Cathedral storm'],['Thunder, then prayer',[0,1],[.2,.9],[.3,.25],[.85,.2],[1,.5]],['The fugue climbs',[0,.6],[.2,.15],[.9,.95],[1,1]]],
+elise:[['Stormy middle'],['Music box',[0,.15],[.5,.3],[1,.05]],['Growing feelings',[0,.1],[.35,.3],[.75,.9],[1,.4]]],
+fifth:[['Fate at the door'],['Waiting for the knock',[0,.9],[.06,.15],[.45,.25],[.5,1],[.6,.3],[1,1]],['Relentless',[0,.7],[.5,.8],[1,1]]],
+moonlight:[['One deep swell'],['Moonrise',[0,.05],[.8,.6],[1,.7]],['Tide',[0,.1],[.2,.45],[.36,.12],[.56,.6],[.74,.15],[.88,.4],[1,.05]]],
+gymnopedie:[['Late bloom'],['Slow breaths',[0,.1],[.17,.4],[.33,.1],[.5,.45],[.67,.1],[.83,.4],[1,.05]],['Fading photograph',[0,.6],[1,.05]]],
+nachtmusik:[['Grand entrances'],['Garden party',[0,.5],[.15,.3],[.3,.55],[.5,.3],[.7,.6],[.85,.4],[1,.7]],['Last dance',[0,.2],[.6,.4],[1,1]]],
+air:[['One long breath'],['Sunrise',[0,.05],[.7,.75],[1,.85]],['Candlelight',[0,.45],[.6,.3],[1,.03]]],
+bumblebee:[['One bee, then the hive'],['Fly-by',[0,.05],[.5,1],[1,.05]],['Angrier and angrier',[0,.2],[.3,.5],[.33,.3],[.65,.75],[.68,.5],[1,1]]],
+seventh:[['The procession arrives'],['Passing by',[0,.05],[.5,.9],[1,.05]],['Slow march',[0,.1],[1,.9]]]};
+const flat=()=>Array(RN).fill(BASE);let shape='Steady, 1 of 10',score=flat(); /* score: the piece's own arc, which the conductor follows */
+const through=pts=>flat().map((_,i)=>{const x=i/(RN-1),b=Math.max(1,pts.findIndex(p=>x<=p[0])),[p,q]=[pts[b-1],pts[b]];return p[1]+(q[1]-p[1])*(1-Math.cos(Math.PI*(x-p[0])/(q[0]-p[0])))/2});
+const FORCE=.25; /* how far the shape pushes loudness and speed; 1 is full. Who joins in follows the piece, through the conductor. */
+let ramp=flat();
 /* a piece's own shape: one arch per phrase, [end beat, peak, where the peak falls, speed], tallest where the music peaks */
 function own({arc:A,len,segs}){
  const edge=i=>{const p=A[i-1],n=A[i];return n&&n[2]==0?n[1]:p&&p[2]==1?p[1]:p&&n?.65*Math.min(p[1],n[1]):.35*(p||n)[1]},ease=x=>(1-Math.cos(Math.PI*x))/2;
  return ramp.map((_,x)=>{const b=x/(RN-1)*len*segs,i=Math.max(0,A.findIndex(a=>b<=a[0])),s=i?A[i-1][0]:0,[e,p,w]=A[i],m=s+w*(e-s),l=edge(i),r=edge(i+1);return b<m?l+(p-l)*ease((b-s)/(m-s)):e>m?p+(r-p)*ease((b-m)/(e-m)):p})}
 const pace=(pc,b)=>(pc.arc.find(a=>b<a[0])||[0,0,0,1])[3];
-const level=f=>{const x=Math.max(0,Math.min(1,f))*(RN-1),a=Math.floor(x);return ramp[a]+((ramp[a+1]??ramp[a])-ramp[a])*(x-a)};
+const level=(f,A=ramp)=>{const x=Math.max(0,Math.min(1,f))*(RN-1),a=Math.floor(x);return A[a]+((A[a+1]??A[a])-A[a])*(x-a)};
 const frac=x=>{const w=where(x);return(w.k+Math.min(1,w.beat/cur.len))/PASS},unfrac=f=>{const y=Math.max(0,Math.min(.9999,f))*PASS,k=Math.floor(y);return spans[k][0]+(y-k)*cur.len*spans[k][1]};
 function build(){
  const pc=cur,i=curI,{ton,minor,pair}=pc;PASS=pc.segs;
@@ -209,22 +224,26 @@ function build(){
  /* each scale degree moves to one region's tuning, so all players agree on pitch */
  const tune=V=>{const sc=REG.filter(r=>r[3]&&V[r[0]]>0),tot=sc.reduce((q,r)=>q+V[r[0]],0);
  return n=>{const c=((n-ton)%12+12)%12;let u=hash(c,91)*Math.max(1,tot);for(const r of sc){u-=V[r[0]];if(u<0){const l=typeof r[3]=='function'?r[3](minor):r[3];let b=0,bd=99;[...l,1200].forEach(v=>{const d=Math.abs(v/100-c);if(d<bd){bd=d;b=v/100}});return n-c+b}}return n};},bend=tune(Z);
- const swing=(t,a=Z.swing)=>{const b=Math.floor(t/pair+1e-6),f=Math.max(0,t/pair-b),r=.5+.18*Math.max(a,pc.swing||0);return(b+(f<.5?f*2*r:r+(f-.5)*2*(1-r)))*pair};
+ const lilt=b=>(pc.swing||[]).find(x=>b>=x[0]&&b<x[1])?.[2]||0; /* a song's own swing, only in chosen passages */
+ const swing=(t,a=Z.swing)=>{const b=Math.floor(t/pair+1e-6),f=Math.max(0,t/pair-b),r=.5+.18*Math.max(a,lilt(K0+b*pair));return(b+(f<.5?f*2*r:r+(f-.5)*2*(1-r)))*pair};
  const g=pc.bar%1.5==0?[2,2,3]:pc.bar==2?[3,4]:[2,2,2,3],gs=g.reduce((a,b)=>a+b);
  const lop=t=>{const b=Math.floor(t/pc.bar+1e-6),f=Math.max(0,t/pc.bar-b)*g.length,q=Math.min(g.length-1,Math.floor(f+1e-6));let y=(f-q)*g[q];for(let z=0;z<q;z++)y+=g[z];return(b+f/g.length*(1-Z.eeu)+y/gs*Z.eeu)*pc.bar};
  const both=t=>lop(swing(t));
  const bars=pc.len/pc.bar,cyc=pc.bar*(pc.bar*pc.u<1.3&&bars%2==0?2:1),base=36+ton-(ton>7?12:0);
  let K0=0,q3=3;const slot=t=>Math.max(0,Math.min(pc.roots.length/2-1,Math.floor((K0+t)/pc.w+1e-6)));
  const root=t=>{const s=slot(t);q3=pc.roots[s*2+1];return 36+pc.roots[s*2]},third=()=>q3;
- ev=[];spans=[];let T=0;
+ ev=[];spans=[];cast=[];lead=[];let T=0;
  for(let k=0;k<PASS;k++){
-  let I=0;for(let z=0;z<8;z++)I+=level((k+(z+.5)/8)/PASS)/8;K0=k*pc.len;const st=I*8,s=pc.u/pace(pc,K0+pc.len/2)/(1+(Math.max(pc.acc,1.15)-1)*I*FORCE),loud=1,lay=1;spans.push([T,s]);
+  let I=0,J=0;for(let z=0;z<8;z++){I+=level((k+(z+.5)/8)/PASS)/8;J+=level((k+(z+.5)/8)/PASS,score)/8}K0=k*pc.len;const st=Math.max(I,J)*8,s=pc.u/pace(pc,K0+pc.len/2)/(pc.rush?pc.rush[0]+(pc.rush[1]-pc.rush[0])*k/(PASS-1):1)/(1+(Math.max(pc.acc,1.15)-1)*I*FORCE),loud=1,lay=1;spans.push([T,s]);
   /* loudness follows the shape one bar at a time; the style sliders' own sounds (o.x) keep their full strength */
-  const put=(f,t,d,n,p,v,o)=>{const a=f(t);ev.push({t:T+a*s,d:Math.max(.03,(f(t+d)-a)*s),n,p,v:v*(.34+(o.x?0:.08)+.66*(o.x?1:FORCE)*level((k+(Math.floor(t/pc.bar+1e-6)+.5)*pc.bar/pc.len)/PASS)),...o})};
+  const put=(f,t,d,n,p,v,o)=>{const a=f(t),at=T+a*s,e=!o.x&&p>3&&p<8?Math.min(at,pc.early||0):0;ev.push({t:at-e,d:Math.max(.03,(f(t+d)-a)*s),n,p,v:v*(.34+(o.x?0:.08)+.66*(o.x?1:FORCE)*level((k+(Math.floor(t/pc.bar+1e-6)+.5)*pc.bar/pc.len)/PASS)),...o})};
   const walk=t=>hash(slot(t),k,5)<Z.jazz;
-  PL.forEach((p,j)=>{if(!p.own&&st<pc.parts[j].tier)return;
+  /* the conductor picks who plays, and brings one of the busiest players forward for each phrase */
+  const here=PL.map((p,j)=>(p.own||st>=pc.parts[j].tier)&&arrs[k][j].length?arrs[k][j].length:0),ph=pc.arc.findIndex(a=>K0<a[0]),was=k&&ph==pc.arc.findIndex(a=>K0-pc.len<a[0])?lead[k-1]:-1,top=Math.max(...here.slice(0,11)),pick=here.map((n,j)=>n>=top*.7&&n&&j<11?j:-1).filter(j=>j>=0);
+  cast.push(here.map(n=>n>0));lead.push(here[was]?was:pick.length?pick[(ph*5+1)%pick.length]:-1);
+  PL.forEach((p,j)=>{if(!here[j])return;
    const own=p.own?.[1],W=own?{...Z,...own}:Z,bend_=own?tune(REG.some(r=>r[3]&&own[r[0]])?own:Z):bend,both_=own?.swing?t=>lop(swing(t,Math.max(Z.swing,own.swing))):both;
-   arrs[k][j].forEach((x,q)=>{if(x.k=='drop'||(j==3&&walk(x.t)))return;const r=z=>hash(j,q,k,z),o={pz:st<2&&i==0};let n=bend_(x.n),t=x.t,v=loud;if((j==3||own?.lat)&&t>=.25&&r(20)<W.lat*.7)t-=.25;
+   arrs[k][j].forEach((x,q)=>{if(x.k=='drop'||(j==3&&walk(x.t)))return;const r=z=>hash(j,q,k,z),o={pz:st<2&&i==0};let n=bend_(x.n),t=x.t,v=j==lead[k]?1.3:.94;if((j==3||own?.lat)&&t>=.25&&r(20)<W.lat*.7)t-=.25;
     if(r(1)<W.avant*.22)return;
     if(r(2)<W.avant*.55)n+=[-12,12,-13,11,23,6][Math.floor(r(3)*6)];
     if(r(4)<W.avant*.3)o.gl=(r(5)-.5)*14;
@@ -304,10 +323,10 @@ function sliders(){
  $('#dice').onclick=()=>{all.forEach(x=>{x.value=0});const pick=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);[...pick(all.slice(0,3),1),...pick(all.slice(3),2)].forEach(x=>x.value=40+Math.floor(Math.random()*61));all.forEach(show);later();if(!playing)play()}}
 
 /* ---------- state and score ---------- */
-let cur,ev=[],spans=[],total=1,pos=0,playing=false,view='Pit',rate=1,t0=0,p0=0,next=0,focus=3,ended=false,vq=[],AC,master,noiseBuf;
+let cur,cast=[],lead=[],ev=[],spans=[],total=1,pos=0,playing=false,view='Pit',rate=1,t0=0,p0=0,next=0,focus=3,ended=false,vq=[],AC,master,noiseBuf;
 function load(i){
  const was=playing;pause();cur=P[i];pos=0;ended=false;
- curI=i;PASS=cur.segs;if(!drawn)ramp=own(cur);build();next=0;
+ curI=i;PASS=cur.segs;ramp=flat();shape='Steady, 1 of 10';score=own(cur);presets();build();next=0;
  $('#title').textContent=cur.title;$('#by').textContent=cur.by;$('#c1').textContent=cur.c1;$('#c2').textContent=cur.c2;
  document.querySelectorAll('.cmp').forEach(e=>e.textContent=cur.cmp);
  [...$('#pieces').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));wave();labels();
@@ -344,45 +363,106 @@ function pause(){if(playing){pos=Math.min(now(),total);playing=false;master.gain
 function seek(x){pos=Math.max(0,Math.min(total-.1,x));ended=false;if(playing)anchor(pos);labels()}
 function icon(){$('#play').innerHTML=playing?'<svg viewBox="0 0 30 30"><path d="M5 3h7v24H5zM18 3h7v24h-7z"/></svg>':'<svg viewBox="0 0 30 30"><path d="M7 2l21 13L7 28z"/></svg>';$('#play').setAttribute('aria-label',playing?'Pause':'Play')}
 
-/* ---------- drawing the players: feet at 0,0 ---------- */
+/* ---------- drawing the players: feet at 0,0. Each one's looks and dance come from their instrument ---------- */
 const eye=(y=-157,c=K,d=9)=>`<g class="eyes" fill="${c}"><circle cx="${-d}" cy="${y}" r="3.4"/><circle cx="${d}" cy="${y}" r="3.4"/></g>`;
 const shut=(y=-157,c=K)=>`<g stroke="${c}" stroke-width="3" fill="none"><path d="M-14 ${y}q5 -5 10 0M4 ${y}q5 -5 10 0"/></g>`;
 const dash=(y=-157,c=K)=>`<g class="eyes" fill="${c}"><path d="M-14 ${y}h9v4h-9zM5 ${y}h9v4h-9z"/></g>`;
-const stool=`<path d="M-15 -62L-24 -4M15 -62L24 -4M-20 -30H20" stroke="${K}" stroke-width="3"/><circle cx="-24" cy="-4" r="4.5"/><circle cx="24" cy="-4" r="4.5"/>`;
-const round=(f,s=f)=>`<circle cy="-154" r="25" fill="${f}" stroke="${s}" stroke-width="5"/>`;
-const robe=c=>`<path d="M-28 -60Q-32 -128 0 -128T28 -60z" fill="${c}"/>`,trap=c=>`<path d="M-17 -126H17L29 -60H-29z" fill="${c}"/>`;
-const fiddle=(x,y,s,r)=>`<g class="bow" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 -26C16 -28 17 -8 9 0C24 10 20 36 0 36S-24 10 -9 0C-17 -8 -16 -28 0 -26z" fill="#8a4522" stroke="${K}" stroke-width="2"/><path d="M0 -72V34" stroke="${K}" stroke-width="5"/><path class="arm" d="M-40 14L42 4" stroke="${K}" stroke-width="3"/></g>`;
-const FIG={
-Violin:robe(R)+round(W,R)+dash()+`<path d="M-5 -142h10" stroke="${K}" stroke-width="3"/>`+fiddle(40,-128,.62,78),
-Viola:`<path d="M-30 -110L0 -128L28 -110L18 -60H-22z" fill="${R}"/><ellipse cy="-154" rx="24" ry="27" fill="${Y}"/>`+eye()+`<path d="M-7 -143q7 6 14 0" stroke="${K}" stroke-width="3" fill="none"/>`+fiddle(42,-122,.72,78),
-Cello:robe(R)+`<path d="M-22 -178H22L29 -134H-29z" fill="${W}" stroke="${K}" stroke-width="4"/>`+shut()+fiddle(2,-60,1.15,0),
-Bass:trap(R)+round(K)+dash(-157,W)+`<path d="M-5 -142h10" stroke="#fff" stroke-width="3"/>`+fiddle(36,-62,1.5,4),
-Flute:robe(B)+round(W,B)+dash()+`<path d="M-18 -136L62 -150" stroke="#8a9a9a" stroke-width="8"/><g fill="${K}"><circle cx="24" cy="-143" r="2"/><circle cx="36" cy="-145" r="2"/><circle cx="48" cy="-147" r="2"/></g>`,
-Oboe:trap(B)+`<rect x="-24" y="-180" width="48" height="50" rx="3" fill="${W}" stroke="${K}" stroke-width="4"/><g fill="none" stroke="${K}" stroke-width="3"><circle cx="-9" cy="-160" r="6"/><circle cx="9" cy="-160" r="6"/><path d="M-3 -160h6"/></g><path d="M0 -142L-9 -76" stroke="${K}" stroke-width="10"/><g fill="${Y}"><circle cx="-2" cy="-125" r="2.5"/><circle cx="-4" cy="-110" r="2.5"/><circle cx="-6" cy="-95" r="2.5"/></g>`,
-Clarinet:`<path d="M-27 -124H27Q14 -92 28 -60H-28Q-14 -92 -27 -124z" fill="${B}"/><ellipse cy="-154" rx="22" ry="28" fill="${Y}"/><path d="M-14 -163l10 4M14 -163l-10 4" stroke="${K}" stroke-width="3"/><path d="M1 -138L16 -76" stroke="${K}" stroke-width="9"/><path d="M8 -74l18 -5l4 14l-24 3z"/>`,
-Bassoon:`<path d="M-22 -60V-112Q0 -138 22 -112V-60z" fill="${B}"/><path d="M0 -184L27 -134H-27z" fill="${W}" stroke="${K}" stroke-width="4"/>`+eye(-150)+`<path d="M22 -194L-14 -58" stroke="#8c2f1e" stroke-width="11" stroke-linecap="round"/>`,
-Horn:robe(O)+round(W,O)+shut()+`<path d="M0 -142L-10 -112" stroke="${K}" stroke-width="4"/><circle cx="-14" cy="-98" r="17" fill="${O}" stroke="${K}" stroke-width="7"/><path d="M-26 -86L-50 -70L-26 -64z"/>`,
-Trumpet:`<path d="M-30 -122H30L18 -60H-18z" fill="${O}"/><path d="M0 -136v16" stroke="${K}" stroke-width="8"/><rect x="-27" y="-178" width="54" height="42" rx="3"/><g class="eyes" fill="${Y}"><circle cx="-11" cy="-162" r="6"/><circle cx="11" cy="-162" r="6"/></g><path d="M-24 -148L-56 -158M-34 -151v14M-42 -153v14" stroke="${K}" stroke-width="5"/><path d="M-52 -157L-74 -178V-142z" fill="${O}" stroke="${K}" stroke-width="2"/>`,
-Trombone:robe(O)+`<path d="M-23 -132V-158A23 23 0 0 1 23 -158V-132z" fill="${W}" stroke="${K}" stroke-width="4"/>`+dash()+`<g class="slide"><path d="M2 -138L-76 -114q-10 8 2 10L20 -132" fill="none" stroke="${K}" stroke-width="4"/></g><path d="M12 -134L36 -152L42 -120z" fill="${Y}" stroke="${K}" stroke-width="2"/>`,
-Timpani:`<rect x="-25" y="-128" width="50" height="66" fill="${G}"/><ellipse cy="-154" rx="30" ry="24" fill="${W}" stroke="${G}" stroke-width="5"/><g class="eyes"><circle cx="-11" cy="-156" r="6"/><circle cx="11" cy="-156" r="6"/></g><path d="M-6 -142h12" stroke="${K}" stroke-width="3"/><g class="arm"><path d="M-24 -116L-42 -68M24 -116L42 -76" stroke="${K}" stroke-width="3"/><circle cx="-42" cy="-66" r="6" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="42" cy="-76" r="6" fill="#fff" stroke="${K}" stroke-width="2"/></g><path d="M-62 -56H-2A30 34 0 0 1 -62 -56M2 -56H62A30 34 0 0 1 2 -56" fill="#cf5a2a"/><path d="M-66 -57H66" stroke="${K}" stroke-width="6"/>`};
+const mouth=(d,c=K)=>`<path d="${d}" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const cheeks=(r=4.5,x=16,y=-147,o=.32)=>`<g fill="#ee6a50" opacity="${o}"><circle cx="${-x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r}"/></g>`;
+const face=(rx,ry,f,s)=>`<ellipse cy="-154" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="4"/>`;
+const shirt=`<path d="M-10 -127L0 -98L10 -127z" fill="#fffaf0"/>`,tie=(c='#1a1a1a')=>`<path d="M0 -121l-10 -6v12zM0 -121l10 -6v12z" fill="${c}"/>`;
+const dots=(c,...a)=>`<g fill="${c}">${a.map(([x,y,r=2.2])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+const fiddle=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 -26C16 -28 17 -8 9 0C24 10 20 36 0 36S-24 10 -9 0C-17 -8 -16 -28 0 -26z" fill="url(#gV)" stroke="${K}" stroke-width="2"/><path d="M-9 8q3 6 0 12M9 8q-3 6 0 12" stroke="${K}" stroke-width="1.6" fill="none"/><path d="M0 -72V34" stroke="${K}" stroke-width="5"/><circle cy="-74" r="4.5"/><path class="move" d="M-40 14L42 4" stroke="${K}" stroke-width="3"/></g>`;
+/* coat: two colours, legs: colour, size: width and height, stands: no stool; body, head, tool (the instrument); @ is the coat, ~ its dark side */
+const LOOK={
+Violin:{coat:['#f0523a','#9b1410'],legs:'#241014',size:[.96,1.04],
+ body:`<path d="M-19 -126Q0 -132 19 -126L22 -78L36 -34L11 -60H-11L-36 -34L-22 -78z" fill="@"/>${shirt}<path d="M0 -124q-9 5 -3 9q-8 4 -1 9q-4 4 4 7q8 -3 4 -7q7 -5 -1 -9q6 -4 -3 -9z" fill="#fff" stroke="#d9cfc0"/>`,
+ head:face(21,26,'url(#gW)','~')+cheeks()+`<path d="M-15 -165l10 4M15 -165l-10 4" stroke="${K}" stroke-width="2.6"/>`+shut(-155)+mouth('M-4 -140q5 -3 9 1')+`<path d="M-23 -152Q-34 -186 -8 -188Q12 -200 40 -184Q27 -185 25 -179Q40 -180 45 -166Q32 -174 24 -170Q32 -164 30 -154Q18 -172 2 -172Q-14 -172 -23 -152z" fill="#43160c"/>`,tool:fiddle(40,-128,.62,78)},
+Viola:{coat:['#b85a8a','#5e1f45'],legs:'#3a2233',size:[1.06,.95],
+ body:`<path d="M-17 -126Q0 -131 17 -126Q23 -100 32 -78Q34 -58 18 -57H-18Q-34 -58 -32 -78Q-23 -100 -17 -126z" fill="@"/><path d="M0 -118V-58" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>${dots('#f6d77a',[5,-98],[5,-84],[5,-70])}<path d="M-20 -133Q0 -120 20 -133L18 -118Q0 -108 -18 -118z" fill="#f2c44b"/><path d="M-14 -118l-5 32l11 2l3 -31z" fill="#e0ad30"/>`,
+ head:`<circle cx="2" cy="-187" r="11" fill="#7a3d1c"/><path d="M-29 -150Q-32 -184 0 -184T29 -150Q30 -136 22 -134V-156H-22V-134Q-30 -136 -29 -150z" fill="#7a3d1c"/>`+face(22,23,'url(#gY)','#a0670f')+`<path d="M-22 -160Q-14 -178 0 -177Q16 -178 22 -160Q8 -170 -4 -168Q-16 -168 -22 -160z" fill="#7a3d1c"/>`+eye(-155)+`<g fill="none" stroke="${K}" stroke-width="2.2"><circle cx="-9" cy="-155" r="7.5"/><circle cx="9" cy="-155" r="7.5"/></g>`+mouth('M-7 -141q7 6 14 0'),tool:fiddle(42,-122,.72,78)},
+Cello:{coat:['#de7c40','#87310f'],legs:'#40200f',size:[1.02,1.02],
+ body:`<path d="M-16 -128Q0 -133 16 -128C33 -120 27 -101 19 -96C30 -86 38 -60 24 -56H-24C-38 -60 -30 -86 -19 -96C-27 -101 -33 -120 -16 -128z" fill="@" stroke="~" stroke-width="2"/>`,
+ head:`<path d="M-24 -166Q0 -198 24 -166Q34 -142 37 -112Q30 -96 22 -114L18 -146H-18L-22 -114Q-30 -96 -37 -112Q-34 -142 -24 -166z" fill="#5b2a12"/>`+face(20,24,'url(#gW)','#5b2a12')+`<path d="M-21 -156Q-20 -180 2 -180Q20 -179 21 -156Q14 -170 0 -171Q-13 -171 -21 -156z" fill="#5b2a12"/>`+cheeks()+shut(-154)+mouth('M-5 -141q5 4 10 0'),tool:fiddle(5,-52,1.06,7)},
+Bass:{coat:['#74313d','#2c0d14'],legs:'#17090c',size:[1.08,1.07],stands:1,
+ body:`<path d="M-20 -126H20L31 -58H-31z" fill="@"/><path d="M-12 -136H12L15 -120H-15z" fill="#1b1b1f"/><path d="M-15 -120Q0 -112 15 -120" stroke="#3b3b42" stroke-width="2" fill="none"/>`,
+ head:face(23,24,'url(#gK)','#0d0d0f')+`<path d="M-20 -163H20V-157Q18 -149 9 -150Q2 -151 0 -158Q-2 -151 -9 -150Q-18 -149 -20 -157z" fill="#f4b223"/>`+mouth('M-7 -142q7 3 12 -2','#fff')+`<path d="M-5 -134h10l-5 9z" fill="#8a8a92"/><path d="M-31 -170Q-30 -190 2 -189Q36 -188 30 -171Q2 -181 -31 -170z" fill="#b23345"/><path d="M4 -188l3 -7" stroke="#b23345" stroke-width="4"/>`,tool:fiddle(36,-62,1.5,4)},
+Flute:{coat:['#a5dcf5','#3a86b8'],legs:'#28617f',size:[.9,1.05],
+ body:`<path d="M-12 -122Q-40 -112 -47 -78Q-37 -86 -32 -84Q-35 -74 -31 -68Q-18 -84 -10 -104z" fill="#dff3fc" stroke="#7fbddb" stroke-width="1.5"/><path d="M-13 -126Q0 -131 13 -126Q15 -98 29 -58Q20 -64 14 -57Q7 -64 0 -57Q-7 -64 -14 -57Q-20 -64 -29 -58Q-15 -98 -13 -126z" fill="@"/><path d="M-6 -112q6 5 12 0M-9 -98q9 6 18 0M-13 -82q13 7 26 0" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>`,
+ head:`<path d="M-4 -174Q-26 -190 -34 -206Q-12 -202 2 -176z" fill="#dff3fc" stroke="#7fbddb"/><path d="M0 -174Q-10 -198 -8 -215Q10 -200 8 -174z" fill="#8fd0ee" stroke="#3a86b8"/><path d="M4 -174Q10 -194 24 -202Q24 -184 12 -172z" fill="#dff3fc" stroke="#7fbddb"/>`+face(22,23,'url(#gW)','#3a86b8')+cheeks()+`<g stroke="${K}" stroke-width="2.6" fill="none"><path d="M-15 -156q5 4 10 0M5 -156q5 4 10 0M-15 -154l-3 3M15 -154l3 3"/></g>`,
+ tool:`<path d="M-20 -135L66 -150" stroke="#6f8287" stroke-width="9"/><path d="M-20 -137L66 -152" stroke="#e8f1f3" stroke-width="3"/>${dots(K,[24,-143,2],[36,-145,2],[48,-147,2])}`},
+Oboe:{coat:['#3e63b5','#14285e'],legs:'#10193a',size:[.95,1.03],
+ body:`<path d="M-17 -128H17V-58H-17z" fill="@"/><path d="M-17 -128h34v9h-34z" fill="#fffaf0"/><path d="M0 -118V-58" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>${dots('#f4d58a',[-10,-104],[-10,-90],[-10,-76],[10,-104],[10,-90],[10,-76])}`+tie('#c1272d'),
+ head:`<path d="M-1 -178L-3 -207Q-10 -208 -8 -194L-5 -178zM1 -178L3 -207Q10 -208 8 -194L5 -178z" fill="#e3bd74" stroke="#8f6a25"/><path d="M-6 -186h12v7h-12z" fill="#c1272d"/><rect x="-24" y="-180" width="48" height="49" rx="3" fill="url(#gW)" stroke="${K}" stroke-width="4"/><path d="M-24 -170H24V-180H-24z" fill="#2b2b33"/><path d="M-15 -167h11M4 -167h11" stroke="${K}" stroke-width="2.4"/><g fill="none" stroke="${K}" stroke-width="3"><circle cx="-9" cy="-157" r="6.500"/><circle cx="9" cy="-157" r="6.500"/><path d="M-2.500 -157h5"/></g>${dots(K,[-9,-157,2],[9,-157,2])}`,
+ tool:`<path d="M0 -142L-10 -72" stroke="${K}" stroke-width="10"/><path d="M-13 -73l8 1l2 9h-14z"/>${dots('#dfe5ea',[-2,-125],[-4,-110],[-6,-95],[-8,-82])}`},
+Clarinet:{coat:['#35b0a8','#0b4d50'],legs:'#0b2f31',size:[.95,1.06],
+ body:`<path d="M-17 -127H17Q7 -106 19 -92Q33 -75 21 -57H-23Q-33 -74 -20 -90Q-8 -106 -17 -127z" fill="@"/>${shirt}<path d="M-10 -127L-3 -100L-16 -110zM10 -127L3 -100L16 -110z" fill="#0b3f42"/>`+tie(),
+ head:face(20,27,'url(#gY)','#a0670f')+`<path d="M-15 -163l10 3M15 -165l-10 5" stroke="${K}" stroke-width="3"/>${dots(K,[-9,-154,2.6],[9,-154,2.6])}<path d="M0 -143Q-6 -148 -14 -143Q-6 -142 0 -141Q6 -142 14 -143Q6 -148 0 -143z"/><path d="M-22 -160Q-24 -190 6 -191Q36 -192 31 -170Q26 -179 12 -177Q-14 -178 -22 -160z" fill="#15151a"/><path d="M-10 -184Q8 -189 24 -183" stroke="#55555f" stroke-width="2" fill="none"/>`,
+ tool:`<path d="M1 -138L16 -76" stroke="${K}" stroke-width="9"/><path d="M8 -74l18 -5l5 15l-26 4z"/>${dots('#e9eef0',[5,-122],[8,-109],[11,-96],[14,-84])}`},
+Bassoon:{coat:['#7a69d6','#332a7d'],legs:'#f2c44b',size:[.94,1.1],
+ body:`<path d="M-21 -126Q0 -132 21 -126L23 -58H-23z" fill="@"/><path d="M-11 -124L0 -108L-11 -92L-22 -108zM11 -92L22 -76L11 -60L0 -76z" fill="#f2c44b"/><path d="M11 -124L22 -108L11 -92L0 -108zM-11 -92L0 -76L-11 -60L-22 -76z" fill="#e4573d"/><path d="M-24 -130l8 13l8 -9l8 10l8 -10l8 9l8 -13z" fill="#fffaf0" stroke="#cbbfa8"/>`,
+ head:face(22,23,'url(#gW)','#332a7d')+`<path d="M-23 -158Q-26 -204 -50 -178Q-40 -178 -36 -152Q-28 -160 -23 -158z" fill="#e4573d"/><path d="M23 -158Q26 -204 50 -178Q40 -178 36 -152Q28 -160 23 -158z" fill="#7a69d6"/><path d="M-24 -157Q-20 -190 0 -207Q20 -190 24 -157Q0 -172 -24 -157z" fill="#f2c44b"/>${dots('#ffd96b',[-50,-175,5],[50,-175,5],[0,-207,5])}`+eye(-154)+`<circle cy="-148" r="5" fill="#e4573d"/>`+mouth('M-9 -141q9 8 17 0'),
+ tool:`<path d="M6 -139Q22 -142 27 -160" stroke="#d8dee2" stroke-width="3" fill="none"/><path d="M37 -204L-12 -50" stroke="#4e150c" stroke-width="13" stroke-linecap="round"/><path d="M35 -203L-13 -54" stroke="#a5402a" stroke-width="6" stroke-linecap="round"/><path d="M33 -204l9 3" stroke="#fffaf0" stroke-width="5"/>${dots('#e9eef0',[24,-160],[15,-132],[5,-100],[-4,-72])}`},
+Horn:{coat:['#5d8f3f','#2b4d1c'],legs:'#5a3a18',size:[1.14,.97],
+ body:`<ellipse cy="-92" rx="34" ry="37" fill="@"/><path d="M-14 -126L-10 -58M14 -126L10 -58" stroke="#7a4a1d" stroke-width="5"/><path d="M-13 -100H13" stroke="#7a4a1d" stroke-width="5"/>`,
+ head:face(25,23,'url(#gW)','#8a5a1a')+cheeks(8.5,17,-146,.55)+shut(-157)+`<circle cy="-142" r="3.500"/><path d="M-20 -174Q-18 -196 4 -198Q18 -196 21 -174z" fill="#3f6b2a"/><path d="M-20 -178H20V-172H-20z" fill="#c1272d"/><path d="M-34 -170Q0 -184 34 -170Q20 -164 0 -168Q-20 -164 -34 -170z" fill="#2f5220"/><path d="M14 -176Q30 -190 34 -212Q14 -204 8 -178z" fill="#e4573d" stroke="#9b1410"/>`,
+ tool:`<path d="M0 -140L-8 -114" stroke="#a66300" stroke-width="4"/><circle cx="-12" cy="-94" r="20" fill="none" stroke="#a66300" stroke-width="8"/><circle cx="-12" cy="-94" r="20" fill="none" stroke="#ffc94a" stroke-width="4"/><circle cx="-12" cy="-94" r="10" fill="none" stroke="#a66300" stroke-width="6"/><circle cx="-12" cy="-94" r="10" fill="none" stroke="#ffc94a" stroke-width="2.500"/><path d="M-24 -82Q-36 -78 -48 -88L-57 -58Q-38 -58 -20 -74z" fill="url(#gO)" stroke="#7a4700" stroke-width="2"/>`},
+Trumpet:{coat:['#e23a34','#8c0f16'],legs:'#f3ead6',size:[1.04,1.04],stands:1,
+ body:`<path d="M-30 -125H30L18 -57H-18z" fill="@"/><path d="M-24 -122L15 -62" stroke="#ffd23c" stroke-width="7"/>${dots('#ffd23c',[9,-112],[9,-99],[8,-86])}<path d="M-38 -128h19v7h-19zM19 -128h19v7h-19z" fill="#ffd23c"/><path d="M-36 -121v7M-31 -121v7M-26 -121v7M26 -121v7M31 -121v7M36 -121v7" stroke="#d99c00" stroke-width="2.500"/><path d="M0 -136v14" stroke="${K}" stroke-width="9"/>`,
+ head:`<path d="M-24 -178Q-30 -212 6 -212Q38 -210 42 -182Q32 -192 24 -178z" fill="#ffd23c"/><path d="M-12 -180Q-12 -204 8 -206M4 -180Q8 -198 24 -200" stroke="#d99c00" stroke-width="2.500" fill="none"/><rect x="-27" y="-179" width="54" height="43" rx="4" fill="url(#gK)"/><path d="M-27 -174H27" stroke="#ffd23c" stroke-width="4"/><g class="eyes" fill="url(#gY)"><circle cx="-11" cy="-160" r="6"/><circle cx="11" cy="-160" r="6"/></g>`,
+ tool:`<path d="M-18 -148L-58 -158M-33 -151v15M-41 -153v15" stroke="#a66300" stroke-width="6"/><path d="M-18 -149L-58 -159" stroke="#ffd96b" stroke-width="2.500"/><path d="M-52 -158L-80 -183V-140z" fill="url(#gO)" stroke="#7a4700" stroke-width="2"/>`},
+Trombone:{coat:['#5c6270','#23262e'],legs:'#1b1d24',size:[1,1.08],
+ body:`<path d="M-20 -127H20L25 -57H-25z" fill="@"/><path d="M-15 -124L-19 -58M-9 -110L-11 -58M15 -124L19 -58M9 -110L11 -58" stroke="#fff" stroke-opacity=".35" stroke-width="1.500"/>${shirt}<path d="M-3 -122h6l3 20l-6 8l-6 -8z" fill="#e08a1e"/>`,
+ head:`<path d="M-21 -130V-160A21 22 0 0 1 21 -160V-130Q0 -122 -21 -130z" fill="url(#gW)" stroke="${K}" stroke-width="3.500"/>`+dash(-157)+cheeks()+`<path d="M-22 -170Q-24 -198 -8 -196Q0 -190 8 -196Q24 -198 22 -170z" fill="#3a3e49"/><path d="M-22 -177H22V-169H-22z" fill="#e08a1e"/><path d="M-37 -168Q0 -178 37 -172Q30 -162 0 -165Q-26 -163 -37 -168z" fill="#2a2d36"/>`,
+ tool:`<path d="M12 -134L-52 -114M14 -128L-50 -108" stroke="#a66300" stroke-width="3"/><g class="move"><path d="M-18 -125L-76 -107q-9 7 2 10L-16 -115" fill="none" stroke="#ffc94a" stroke-width="5"/><path d="M-58 -113l4 13" stroke="#a66300" stroke-width="3"/></g><path d="M10 -133L36 -156Q36 -136 44 -118z" fill="url(#gO)" stroke="#7a4700" stroke-width="2"/>`},
+Timpani:{coat:['#46a377','#1c5a3d'],legs:'#123324',size:[1.14,1.02],stands:1,
+ body:`<path d="M-27 -126Q0 -132 27 -126L29 -58H-29z" fill="@"/><path d="M-13 -126L-10 -58H10L13 -126L6 -127V-106H-6V-127z" fill="#8a5a2b"/>${dots('#ffd96b',[-7,-103,2.6],[7,-103,2.6])}`,
+ head:face(28,23,'url(#gW)','#1c5a3d')+cheeks()+`<g class="eyes"><circle cx="-10" cy="-158" r="4.500"/><circle cx="10" cy="-158" r="4.500"/></g><path d="M-19 -168l13 3M19 -168l-13 3" stroke="#5b2a12" stroke-width="5"/><path d="M0 -147Q-10 -155 -27 -139Q-31 -143 -32 -148Q-32 -133 -18 -134Q-6 -135 0 -141Q6 -135 18 -134Q32 -133 32 -148Q31 -143 27 -139Q10 -155 0 -147z" fill="#5b2a12"/><path d="M-26 -165Q0 -181 26 -165L23 -172Q0 -187 -23 -172z" fill="#c1272d"/>`,
+ tool:`<path d="M-62 -56H-2A30 34 0 0 1 -62 -56M2 -56H62A30 34 0 0 1 2 -56" fill="url(#gC)"/><path d="M-54 -50Q-50 -38 -42 -32M10 -50Q14 -38 22 -32" stroke="#ffe0c0" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/><path d="M-66 -57H66" stroke="#f3ead6" stroke-width="7"/><path d="M-66 -53H66M-32 -53v27M32 -53v27" stroke="#5e2008" stroke-width="2"/>`}};
 const stand=x=>`<g transform="translate(${x} 0)"><ellipse cy="-2" rx="18" ry="4" fill="url(#gS)"/><path d="M0 -66V-14M0 -18L-13 -2M0 -18L13 -2M0 -18V-1" stroke="${K}" stroke-width="2.5" stroke-linecap="round"/><path d="M-22 -89L21 -95L23 -63L-20 -57z" fill="#2a2a2e"/><path d="M-19 -89L0 -91.500L1 -64L-17 -61.500zM1 -91.600L18 -94L20 -67L2 -64.500z" fill="#fffdf5"/><path d="M-15 -83l12 -1.600M-15 -77l12 -1.600M-14 -71l12 -1.600M4 -86l12 -1.600M5 -80l12 -1.600M5 -74l12 -1.600" stroke="#9a9a9a"/><path d="M-13 -80h4M-7 -76h4M6 -82h4M11 -78h4M-11 -70h4" stroke="${K}" stroke-width="2.600"/></g>`;
 const lg=(id,a,b,x=0,y=1)=>`<linearGradient id="${id}" x2="${x}" y2="${y}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`,rg=(id,a,b,o='')=>`<radialGradient id="${id}" cx=".38" cy=".3" r=".8"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"${o}/></radialGradient>`;
-const DEFS='<defs>'+lg('gR','#ee5a3c','#a81f10',.5)+lg('gB','#3a80c8','#123f72',.5)+lg('gO','#e9a51e','#9a5f00',.5)+lg('gG','#46a377','#1c5a3d',.5)+rg('gW','#ffffff','#e4dccb')+rg('gY','#ffd467','#dd9510')+rg('gK','#4a4a4f','#0d0d0f')+lg('gV','#c0702f','#5f2a10',1)+lg('gC','#f39a5c','#8f3512',1)+lg('gF','#f6deb2','#d9ab6b')+lg('gM','#e2b878','#b98243')+rg('gP','#fff0cf','#e0b878')
+const DEFS='<defs>'+Object.entries(LOOK).map(([k,v])=>lg('c'+k,...v.coat,.5)).join('')+lg('gO','#ffd467','#b97a08',.5)+rg('gW','#ffffff','#e4dccb')+rg('gY','#ffd467','#dd9510')+rg('gK','#4a4a4f','#0d0d0f')+lg('gV','#c0702f','#5f2a10',1)+lg('gC','#f39a5c','#8f3512',1)+lg('gF','#f6deb2','#d9ab6b')+lg('gM','#e2b878','#b98243')+rg('gP','#fff0cf','#e0b878')
 +`<radialGradient id="gS"><stop stop-color="#3b1d05" stop-opacity=".5"/><stop offset="1" stop-color="#3b1d05" stop-opacity="0"/></radialGradient><linearGradient id="gL" x2="0" y2="1"><stop stop-color="#ffd76a" stop-opacity="0"/><stop offset="1" stop-color="#ffdf8a" stop-opacity=".75"/></linearGradient></defs>`;
-/* left arm, right arm; each ends at a hand */
-const ARMS={Violin:['M18 -112Q48 -92 69 -132','M-20 -110Q-8 -80 43 -102'],Viola:['M20 -112Q52 -88 77 -129','M-22 -106Q0 -74 45 -92'],Cello:['M22 -108Q38 -86 5 -104','M-22 -108Q-48 -84 -43 -46'],Bass:['M18 -112Q34 -100 41 -126','M-20 -112Q-48 -80 -25 -44'],Flute:['M20 -112Q46 -104 50 -144','M-20 -112Q6 -88 28 -139'],Oboe:['M18 -112Q30 -92 -2 -109','M-18 -112Q-34 -86 -8 -89'],Clarinet:['M22 -112Q38 -90 13 -90','M-22 -112Q-24 -86 7 -109'],Bassoon:['M18 -110Q28 -90 2 -107','M-20 -106Q-32 -80 -7 -85'],Horn:['M20 -112Q26 -86 2 -92','M-22 -110Q-52 -98 -42 -74'],Trumpet:['M27 -114Q48 -92 27 -78','M-27 -114Q-48 -118 -39 -145'],Trombone:['M20 -112Q34 -112 15 -131','M-20 -112Q-42 -92 -58 -111']};
-const SKIN={Viola:'gY',Clarinet:'gY',Bass:'gK',Trumpet:'gK'},DARK={[R]:'#96200f',[B]:'#123f72',[O]:'#8d5700',[G]:G},GR=[[R,'gR'],[B,'gB'],[O,'gO'],[G,'gG'],[W,'gW'],[Y,'gY'],['#8a4522','gV'],['#cf5a2a','gC'],[K,'gK']];
-const legs=`<path d="M-11 -64Q-20 -46 -15 -24M11 -64Q20 -46 15 -24" stroke="#26262a" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-10 -18h-16q0 -8 11 -8zM10 -18h16q0 -8 -11 -8z" fill="#111"/>`;
-const suit=`<path d="M-15 -62Q-19 -90 -13 -116M15 -62Q19 -90 13 -116" stroke="#000" stroke-opacity=".2" stroke-width="2" fill="none"/><path d="M-10 -127L0 -100L10 -127z" fill="#fffaf0"/><path d="M0 -121l-9 -5v10zM0 -121l9 -5v10z" fill="#1a1a1a"/><circle cy="-90" r="1.8" fill="#fff" opacity=".8"/><circle cy="-78" r="1.8" fill="#fff" opacity=".8"/>`;
-function dress(p){let f=FIG[p.id].replace('/>','/>'+suit);
- for(const[c,g]of GR)f=f.replaceAll(`fill="${c}"`,`fill="url(#${g})"`);
- if(!SKIN[p.id]&&p.id!='Oboe'&&p.id!='Bassoon')f+=`<g fill="#ee6a50" opacity=".32"><circle cx="-16" cy="-147" r="4.5"/><circle cx="16" cy="-147" r="4.5"/></g>`;
- const c=DARK[p.c];(ARMS[p.id]||[]).forEach(a=>{const e=a.match(/(-?\d+) (-?\d+)$/);f+=`<path d="${a}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><circle cx="${e[1]}" cy="${e[2]}" r="5.5" fill="url(#${SKIN[p.id]||'gW'})" stroke="${K}" stroke-width="1.5"/>`});
- if(p.id=='Timpani')f+=`<path d="M-54 -50Q-50 -38 -42 -32M10 -50Q14 -38 22 -32" stroke="#ffe0c0" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/><path d="M-32 -56v30M32 -56v30" stroke="#5e2008" stroke-width="2"/>`;
- return f}
+/* arms: shoulder, elbow, hand. The last one follows the moving part of the instrument; both do for timpani */
+const ARMS={Violin:[[18,-112,48,-92,69,-132],[-20,-110,-8,-80,43,-102]],Viola:[[20,-112,52,-88,77,-129],[-22,-106,0,-74,45,-92]],Cello:[[22,-108,40,-88,11,-104],[-22,-108,-50,-84,-39,-42]],Bass:[[18,-112,34,-100,41,-126],[-20,-112,-48,-80,-25,-44]],Flute:[[14,-112,46,-104,50,-144],[-13,-112,6,-88,28,-139]],Oboe:[[17,-112,30,-92,-2,-109],[-17,-112,-34,-86,-8,-89]],Clarinet:[[17,-114,36,-92,13,-90],[-17,-114,-24,-86,7,-109]],Bassoon:[[18,-110,32,-92,12,-122],[-20,-110,-32,-80,-1,-84]],Horn:[[26,-110,30,-84,2,-88],[-28,-108,-54,-98,-44,-72]],Trumpet:[[29,-114,50,-88,22,-74],[-29,-114,-52,-116,-37,-138]],Trombone:[[20,-114,34,-112,15,-129],[-20,-114,-42,-86,-56,-106]],Timpani:[[26,-114,52,-104,42,-80],[-26,-114,-52,-104,-42,-80]]};
+const SKIN={Viola:'gY',Clarinet:'gY',Bass:'gK',Trumpet:'gK'};
+const legs=(c,up)=>`<path d="${up?'M-11 -64Q-14 -44 -15 -22M11 -64Q14 -44 15 -22':'M-11 -64Q-20 -46 -15 -24M11 -64Q20 -46 15 -24'}" stroke="${c}" stroke-width="${up?12:10}" fill="none" stroke-linecap="round"/><path d="M-10 -18h-16q0 -8 11 -8zM10 -18h16q0 -8 -11 -8z" fill="#111"/>`;
+const stool=`<path d="M-15 -62L-24 -4M15 -62L24 -4M-20 -30H20" stroke="${K}" stroke-width="3"/><circle cx="-24" cy="-4" r="4.5"/><circle cx="24" cy="-4" r="4.5"/>`;
+const bend3=([a,b,c,d,x,y],dx=0,dy=0)=>`M${a} ${b}Q${(c+dx*.5).toFixed(1)} ${(d+dy*.5).toFixed(1)} ${(x+dx).toFixed(1)} ${(y+dy).toFixed(1)}`;
+function dress(p){const L=LOOK[p.id],dark=L.coat[1],arm=a=>`<g class="hand"><path d="${bend3(a)}" fill="none" stroke="${dark}" stroke-width="9" stroke-linecap="round"/><g>${p.id=='Timpani'?`<path d="M${a[4]} ${a[5]}l${a[4]>0?-13:13} 17" stroke="#d9b36a" stroke-width="3.500"/><circle cx="${a[4]+(a[4]>0?-13:13)}" cy="${a[5]+18}" r="6" fill="#fffaf0" stroke="${K}" stroke-width="1.5"/>`:''}<circle cx="${a[4]}" cy="${a[5]}" r="5.5" fill="url(#${SKIN[p.id]||'gW'})" stroke="${K}" stroke-width="1.5"/></g></g>`;
+ return(L.body+`<g class="head">${L.head}</g>`+L.tool+ARMS[p.id].map(arm).join('')).replaceAll('"@"',`"url(#c${p.id})"`).replaceAll('"~"',`"${dark}"`)}
+/* dances. q: beats so far; p.hit: 1 on a note, then fades; p.hold: 1 while a note lasts; p.high: pitch, in octaves from home; p.bow: -1 to 1, turning on each note.
+   all moves everything, top the body above the seat, head the head, by how far the moving part of the instrument travels */
+/* go: how much of the dance shows, 0 while resting */
+let go=1;
+const PI=Math.PI,sin=Math.sin,snap=x=>Math.tanh(5*x),turn=(a,y=-60)=>`rotate(${(a*go).toFixed(2)} 0 ${y})`,move=(x,y)=>`translate(${(x*go).toFixed(2)} ${(y*go).toFixed(2)})`,size=(x,y,o=0)=>`translate(0 ${o}) scale(${(1+(x-1)*go).toFixed(3)} ${(1+(y-1)*go).toFixed(3)}) translate(0 ${-o})`;
+const DANCE={
+Violin:(p,q,t)=>({top:turn(6*sin(PI*q)+p.hold*1.3*sin(t*38)),head:turn(-7-5*sin(PI*q),-134),by:p.bow*17}),
+Viola:(p,q)=>({all:move(7*sin(PI*q),-2*Math.abs(sin(PI*q))),top:turn(-3*sin(PI*q)),head:turn(7*sin(PI*q),-134),by:p.bow*15}),
+Cello:(p,q)=>({top:turn(8*sin(PI*q/2)),head:turn(9*sin(PI*q/2-.7),-134),by:p.bow*16}),
+Bass:(p,q)=>({top:move(0,7*Math.abs(sin(PI*q)))+turn(2*sin(PI*q/2)),head:turn(9*Math.max(0,sin(2*PI*q)),-134),by:p.bow*12}),
+Flute:(p,q,t)=>({all:move(5*sin(PI*q/2),-7-8*p.high-4*sin(PI*q)),top:turn(5*sin(PI*q/2+.6))}),
+Oboe:(p,q)=>({top:turn(5*snap(sin(PI*q)))}),
+Clarinet:(p,q)=>({top:`translate(0 -58) skewX(${(11*go*sin(PI*q)).toFixed(2)}) translate(0 58)`+turn(-5*sin(PI*q+.8))}),
+Bassoon:(p,q)=>({all:move(5*p.bow,-15*p.hit),top:turn(6*p.bow)}),
+Horn:(p,q)=>({top:size(1+.13*p.swell,1+.07*p.swell,-60)+turn(2.5*sin(PI*q/2))}),
+Trumpet:(p,q)=>({all:move(2.5*snap(sin(PI*q)),0),top:move(0,-6*p.hit)+turn(11*p.hit)}),
+Trombone:(p,q)=>({all:move(13*sin(PI*q/2),0),top:turn(-5*sin(PI*q/2+.9)),by:-9+13*p.high}),
+Timpani:(p,q)=>({all:size(1+.06*p.hit,1-.07*p.hit),top:turn(4*snap(sin(PI*q/2))),head:turn(4*p.bow,-134),by:p.hit})};
+/* which way the moving part travels: direction in degrees and scale */
+const TRAVEL={Violin:[78,.62],Viola:[78,.72],Cello:[7,1.06],Bass:[4,1.5],Trombone:[163,1]};
+function dance(p,q,t,dt,on){
+ const ease=(k,to,v)=>p[k]=(p[k]||0)+(to-(p[k]||0))*Math.min(1,dt*v);
+ ease('go',on&&p.inn?1:0,4);p.hold=on&&AC.currentTime<(p.until||0)?1:0;ease('swell',p.hold,p.hold?2.2:5);ease('bow',p.side||1,9);ease('high',Math.max(-1,Math.min(1,((p.n??p.reg)-p.reg)/12)),7);
+ go=p.go;const d=DANCE[p.id](p,q,t);
+ p.all.setAttribute('transform',d.all||'');if(d.head)p.head.setAttribute('transform',d.head);go=1;
+ p.bob.setAttribute('transform',ended?turn(14*sin(t*2)**2):(d.top||'')+turn(1.2*sin(t*1.1+p.i)));
+ if(p.id=='Timpani')p.hands.forEach((h,j)=>{const y=(j==(p.side>0?0:1)?-24*p.hit:0)-4;reach2(p,h,j,0,y)});
+ else if(TRAVEL[p.id]){const[a,s]=TRAVEL[p.id],b=d.by*p.go,r=a*PI/180;p.tool.setAttribute('transform',p.id=='Trombone'?`translate(${b*Math.cos(r)} ${b*sin(r)})`:`translate(${b} 0)`);reach2(p,p.hands[1],1,b*s*Math.cos(r),b*s*sin(r))}}
+function reach2(p,h,j,dx,dy){h.firstChild.setAttribute('d',bend3(ARMS[p.id][j],dx,dy));h.lastChild.setAttribute('transform',`translate(${dx.toFixed(1)} ${dy.toFixed(1)})`)}
 let tall,VB,box;
 function scene(){
- tall=innerWidth<700;VB=tall?[0,0,600,1010]:[0,-20,1440,780];box=[...VB];
+ tall=innerWidth<700;VB=tall?[0,-30,600,1040]:[0,-60,1440,820];box=[...VB];
  const e=(cx,cy,rx,ry,f,s)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="7"/>`;
  const ring=(cx,cy,a)=>a.map(([x,y])=>`<ellipse cx="${cx}" cy="${cy}" rx="${x}" ry="${y}" fill="none" stroke="#c98a45" stroke-opacity=".4" stroke-width="2"/>`).join('');
  const planks=(cx,cy,rx,ry,n)=>`<g stroke="#8a5520" stroke-opacity=".16" stroke-width="2">${Array.from({length:n},(_,z)=>{const q=Math.PI*(z+.5)/n;return`<path d="M${cx} ${cy}L${cx-rx*Math.cos(q)} ${cy-ry*Math.sin(q)}"/>`}).join('')}</g>`;
@@ -392,29 +472,54 @@ function scene(){
  const order=[...PL].sort((a,b)=>(tall?a.t[1]-b.t[1]:a.w[1]-b.w[1]));
  const s=tall?.88:1.1,c=tall?[300,955]:[720,690];
  $('#pit').setAttribute('class',tall?'tall':'');$('#pit').setAttribute('viewBox',VB.join(' '));
- $('#pit').innerHTML=floor+order.map(p=>{const[x,y]=tall?p.t:p.w;return`<g class="pl" data-i="${p.i}" tabindex="0" role="button" aria-label="${p.id}: urge a new style" transform="translate(${x} ${y})"><path class="beam" d="M-12 ${tall?-250:-330}H12L${tall?60:78} 0Q0 ${tall?24:30} ${tall?-60:-78} 0z" fill="url(#gL)"/><ellipse class="spot" rx="${tall?62:80}" ry="${tall?16:21}"/><ellipse rx="${tall?38:48}" ry="${tall?9:12}" fill="url(#gS)"/><g transform="scale(${s})">${tall?'':stand(p.c==R&&p.id!='Cello'?-58:p.id=='Timpani'?-90:58)}${stool}${legs}<g class="bob">${dress(p)}</g></g><text class="nm" y="${tall?34:40}">${p.id}</text><text class="st" y="${tall?54:60}"></text></g>`}).join('')
- +`<g class="pl" data-i="c" tabindex="0" role="button" aria-label="Conductor: change the tempo" transform="translate(${c})"><g transform="scale(${s})"><path d="M-14 -50L-22 -6M14 -50L22 -6" stroke="${K}" stroke-width="5"/><g class="bob"><path d="M-22 -118Q0 -126 22 -118L37 -40Q20 -50 3 -34L0 -70L-3 -34Q-20 -50 -37 -40z" fill="url(#gK)"/><path d="M0 -114V-72M-13 -112Q-16 -84 -22 -56M13 -112Q16 -84 22 -56" stroke="#77777d" stroke-opacity=".6" stroke-width="1.500" fill="none"/><circle cx="-5" cy="-74" r="2" fill="#f4b223"/><circle cx="5" cy="-74" r="2" fill="#f4b223"/><path d="M-11 -122h22v5h-22z" fill="#fffaf0"/><circle cy="-146" r="25" fill="url(#gK)"/><path d="M-24 -150Q-36 -160 -29 -172Q-22 -166 -16 -167Q-10 -182 2 -177Q10 -184 16 -169Q30 -174 29 -160Q34 -150 24 -146z" fill="#1a1a1c"/><path d="M-13 -148q13 -13 26 0" stroke="#fff" stroke-width="2.5" fill="none"/><g id="la"><path d="M-18 -108L-66 -134" stroke="${K}" stroke-width="10" stroke-linecap="round"/><circle cx="-66" cy="-134" r="6.500" fill="url(#gW)"/></g><g id="ra"><path d="M18 -108L62 -134" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M62 -134L92 -176" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><circle cx="62" cy="-134" r="6.500" fill="url(#gW)"/><circle cx="92" cy="-176" r="9" fill="#ffe28a" opacity=".55"/></g></g></g><path id="trail" fill="none" stroke="${R}" stroke-width="2.5"/><text class="nm" y="${tall?20:26}">Conductor</text><text class="st" y="${tall?40:46}"></text></g>`;
- PL.forEach(p=>{p.el=$(`.pl[data-i="${p.i}"]`);p.bob=p.el.querySelector('.bob');p.arm=p.el.querySelector('.arm,.slide')});if(cur)labels()}
-function labels(){if(!spans.length||!PL[0].el)return;const k=where(now()).k;
- PL.forEach(p=>{const inn=ev.some(e=>e.p==p.i&&e.t>=spans[k][0]&&e.t<(spans[k+1]?.[0]??1e9));p.inn=inn;p.el.querySelector('.st').textContent=ended?'taking a bow':p.own?p.own[1].habit?p.verb:p.own[0]:inn||!playing&&pos==0?'as written':'counting rests'});
- $('.pl[data-i="c"] .st').textContent=ended?'finally smiling':rate>1?'pushing the tempo':rate<1?'savouring it':'keeping time'}
+ $('#pit').innerHTML=floor+`<g id="cues">${PL.map(p=>{const[x,y]=tall?p.t:p.w,dx=x-c[0],dy=y-c[1];return`<path d="M${c[0]+dx*.2} ${c[1]-95*s+dy*.1}Q${c[0]+dx*.5} ${Math.min(c[1],y)-150*s+(c[1]-y)*.35} ${x-dx*.09} ${y-75*s}"/>`}).join('')}</g>`+order.map(p=>{const[x,y]=tall?p.t:p.w;return`<g class="pl" data-i="${p.i}" tabindex="0" role="button" aria-label="${p.id}: urge a new style" transform="translate(${x} ${y})"><path class="beam" d="M-12 ${tall?-250:-330}H12L${tall?60:78} 0Q0 ${tall?24:30} ${tall?-60:-78} 0z" fill="url(#gL)"/><ellipse class="spot" rx="${tall?62:80}" ry="${tall?16:21}"/><ellipse rx="${tall?38:48}" ry="${tall?9:12}" fill="url(#gS)"/><g transform="scale(${s})">${tall?'':stand(p.c==R&&p.id!='Cello'?-58:p.id=='Timpani'?-90:p.id=='Trumpet'?62:58)}${LOOK[p.id].stands?'':stool}<g transform="scale(${LOOK[p.id].size.join(' ')})"><g class="all">${legs(LOOK[p.id].legs,LOOK[p.id].stands)}<g class="bob">${dress(p)}</g></g></g></g><text class="nm" y="${tall?34:40}">${p.id}</text><text class="st" y="${tall?54:60}"></text></g>`}).join('')
+ +`<g class="pl" data-i="c" tabindex="0" role="button" aria-label="Conductor: change the tempo" transform="translate(${c})"><g transform="scale(${s})"><path d="M-14 -50L-22 -6M14 -50L22 -6" stroke="${K}" stroke-width="5"/><g class="bob"><path d="M-22 -118Q0 -126 22 -118L37 -40Q20 -50 3 -34L0 -70L-3 -34Q-20 -50 -37 -40z" fill="url(#gK)"/><path d="M0 -114V-72M-13 -112Q-16 -84 -22 -56M13 -112Q16 -84 22 -56" stroke="#77777d" stroke-opacity=".6" stroke-width="1.500" fill="none"/><circle cx="-5" cy="-74" r="2" fill="#f4b223"/><circle cx="5" cy="-74" r="2" fill="#f4b223"/><path d="M-11 -122h22v5h-22z" fill="#fffaf0"/><circle cy="-146" r="25" fill="url(#gK)"/><path d="M-24 -150Q-36 -160 -29 -172Q-22 -166 -16 -167Q-10 -182 2 -177Q10 -184 16 -169Q30 -174 29 -160Q34 -150 24 -146z" fill="#1a1a1c"/><path d="M-13 -148q13 -13 26 0" stroke="#fff" stroke-width="2.5" fill="none"/><g id="la"><path d="" fill="none" stroke="${K}" stroke-width="10" stroke-linecap="round"/><circle r="7.5" fill="url(#gW)" stroke="${K}" stroke-width="1.5"/></g><g id="ra"><path d="" fill="none" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><circle r="6.500" fill="url(#gW)"/><circle r="9" fill="#ffe28a" opacity=".55"/></g></g></g><path id="trail" fill="none" stroke="${R}" stroke-width="2.5"/><text class="nm" y="${tall?20:26}">Conductor</text><text class="st" y="${tall?40:46}"></text></g>`;
+ PL.forEach(p=>{p.el=$(`.pl[data-i="${p.i}"]`);['all','bob','head'].forEach(k=>p[k]=p.el.querySelector('.'+k));p.tool=p.el.querySelector('.move');p.hands=[...p.el.querySelectorAll('.hand')]});if(cur)labels()}
+const names=a=>a.length>3?a.length+' players':a.map((j,i)=>(i?i==a.length-1?' and ':', ':'')+'the '+PL[j].id.toLowerCase()).join('');
+function labels(){if(!cast.length||!PL[0].el)return;const k=where(now()).k;
+ PL.forEach((p,j)=>{p.inn=cast[k][j];const front=p.inn&&lead[k]==j&&playing;p.el.classList.toggle('lead',front);p.el.querySelector('.st').textContent=ended?'taking a bow':p.own?p.own[1].habit?p.verb:p.own[0]:front?'out in front':p.inn||!playing&&pos==0?'as written':'counting rests'})}
+/* the conductor: what they are doing, in words and in gestures */
+const BEATS={1:[[4,30]],2:[[10,30],[0,-20]],3:[[0,30],[32,8],[4,-22]],4:[[0,30],[-24,12],[34,6],[6,-24]]};
+let cueing='';
+function conduct(w,n,ms){
+ const k=w.k,left=cur.len-w.beat,near=Math.min(cur.len/4,2.5/(spans[k][1]/rate)),soon=playing&&left<near&&k+1<PASS,at=soon?k+1:k,fresh=soon||w.beat<near;
+ const inn=fresh?PL.map((_,j)=>j).filter(j=>cast[at][j]&&!(at&&cast[at-1][j])):[],out=fresh&&at?PL.map((_,j)=>j).filter(j=>!cast[at][j]&&cast[at-1][j]):[],front=lead[at],turned=fresh&&front>=0&&(!at||lead[at-1]!=front),on=cast[k].filter(Boolean).length;
+ const point=!playing?[]:inn.length?inn:turned?[front]:[];
+ const say=ended?'finally smiling':!playing?pos?'waiting':'ready when you are':inn.length&&at==0?'starting with '+names(inn):inn.length==1&&on+1>=12?'everyone in':inn.length?'bringing in '+names(inn):out.length?'resting '+names(out):turned?'bringing '+names([front])+' forward':rate>1?'pushing the tempo':rate<1?'slowing it down':front>=0?`balancing ${on} under ${names([front])}`:'keeping time';
+ if(say!=cueing){cueing=say;$('#says').textContent='Conductor: '+say;$('.pl[data-i="c"] .st').textContent=say}
+ const key=point.join();if(key!=conduct.key){conduct.key=key;[...$('#cues').children].forEach((e,j)=>e.classList.toggle('show',point.includes(j)));PL.forEach((p,j)=>p.el.classList.toggle('cue',point.includes(j)))}
+ if(still&&conduct.drawn)return;conduct.drawn=1;
+ /* right hand: the bar's real beat pattern, wider when more players are in */
+ const fast=cur.u<.5?2:cur.bar==1.5?.5:1,B=BEATS[Math.round(cur.bar/fast)]||BEATS[1],b=playing?w.beat/fast:ms/2500,i=Math.floor(b+1e-6),f=b-i,p=B[i%B.length],q=B[(i+1)%B.length],e=f*f*(3-2*f),big=playing?.55+.06*on:.2;
+ const X=60+(p[0]+(q[0]-p[0])*e)*big,Y=-128+(p[1]+(q[1]-p[1])*e-20*sin(PI*f))*big,tx=X+30,ty=Y-42,[r0,r1,r2,r3]=$('#ra').children;
+ r0.setAttribute('d',`M18 -108Q${38+(X-60)*.3} ${-96+(Y+128)*.3} ${X} ${Y}`);r1.setAttribute('d',`M${X} ${Y}L${tx} ${ty}`);r2.setAttribute('cx',X);r2.setAttribute('cy',Y);r3.setAttribute('cx',tx);r3.setAttribute('cy',ty);
+ /* left hand: points at whoever is being cued, sinks when players rest, otherwise shapes the sound */
+ let gx=-58,gy=-118+6*sin(ms/700);if(point.length){const m=point.reduce((a,j)=>{const[x,y]=tall?PL[j].t:PL[j].w;return[a[0]+x/point.length,a[1]+y/point.length]},[0,0]),dx=m[0]-(tall?300:720),dy=m[1]-(tall?955:690)-20,l=Math.hypot(dx,dy)||1;gx=-18+dx/l*62;gy=-108+dy/l*62}else if(out.length&&playing){gx=-54;gy=-72}
+ conduct.x=(conduct.x??gx)+(gx-(conduct.x??gx))*.14;conduct.y=(conduct.y??gy)+(gy-(conduct.y??gy))*.14;const L=$('#la').children;L[0].setAttribute('d',`M-18 -108Q${(conduct.x-18)/2-6} ${(conduct.y-108)/2+12} ${conduct.x} ${conduct.y}`);L[1].setAttribute('cx',conduct.x);L[1].setAttribute('cy',conduct.y);
+ const z=tall?.88:1.1;trail.push([tx*z,ty*z]);if(trail.length>38)trail.shift();$('#trail').setAttribute('d',playing?'M'+trail.map(v=>v.map(x=>x.toFixed(1)).join(' ')).join('L'):'')}
 $('#pit').onclick=e=>{const g=e.target.closest('.pl');if(!g)return;const i=g.dataset.i;if(i=='c'){const x=now();rate=rate==1?1.3:rate>1?.75:1;if(playing)anchor(x);labels()}else urge(PL[i])};
 $('#pit').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
 
 /* ---------- page parts ---------- */
-function wave(){const w=$('#wave');if(w.children.length!=RN)w.innerHTML='<i></i>'.repeat(RN);ramp.forEach((v,i)=>w.children[i].style.height=5+v*95+'%')}
+function wave(){const w=$('#wave');if(w.children.length!=RN)w.innerHTML='<i></i>'.repeat(RN);ramp.forEach((v,i)=>w.children[i].style.height=2+v*98+'%')}
 let lastI=null;
 const later=()=>{clearTimeout(rsT);rsT=setTimeout(restyle,90)};
-const sk=e=>{const b=$('#wave').getBoundingClientRect(),f=(e.clientX-b.left)/b.width;if(!shaping)return seek(unfrac(f));
+const sk=e=>{const b=$('#wave').getBoundingClientRect(),f=(e.clientX-b.left)/b.width;
  const i=Math.max(0,Math.min(RN-1,Math.floor(f*RN))),v=Math.max(0,Math.min(1,(b.bottom-e.clientY)/b.height)),from=lastI??[i,v],n=Math.max(1,Math.abs(i-from[0]));
- for(let z=0;z<=n;z++)ramp[Math.round(from[0]+(i-from[0])*z/n)]=from[1]+(v-from[1])*z/n;lastI=[i,v];drawn=true;wave();later()};
-$('#shape').onclick=()=>{shaping=!shaping;$('#shape').setAttribute('aria-pressed',shaping);$('#shape').textContent=shaping?'Done':'Shape';$('#bar').classList.toggle('shaping',shaping)};
-$('#shapes').innerHTML=Object.keys(SHAPES).map(k=>`<button>${k}</button>`).join('');[...$('#shapes').children].forEach(b=>b.onclick=()=>{const f=SHAPES[b.textContent];drawn=!!f;ramp=f?ramp.map((_,i)=>f(i/(RN-1))):own(cur);wave();later()});
+ for(let z=0;z<=n;z++)ramp[Math.round(from[0]+(i-from[0])*z/n)]=from[1]+(v-from[1])*z/n;lastI=[i,v];mine();wave();later()};
+const mine=()=>{if(shape){shape='';presets()}};
+function presets(){const L=[['Steady, 1 of 10'],...ARCS[cur.id]];$('#shapes').innerHTML=L.map(a=>`<button aria-pressed="${a[0]==shape}">${a[0]}</button>`).join('');
+ [...$('#shapes').children].forEach((b,i)=>b.onclick=()=>{const[name,...pts]=L[i];shape=name;ramp=!i?flat():pts.length?through(pts):own(cur);presets();wave();later()})}
 $('#wave').onpointerdown=e=>{lastI=null;$('#wave').setPointerCapture(e.pointerId);sk(e)};$('#wave').onpointermove=e=>{if(e.buttons)sk(e)};
-$('#wave').onkeydown=e=>{const d={ArrowRight:3,ArrowLeft:-3}[e.key];const u={ArrowUp:.1,ArrowDown:-.1}[e.key];if(d){e.preventDefault();seek(now()+d)}if(u){e.preventDefault();drawn=true;const c=frac(now())*(RN-1);ramp=ramp.map((v,i)=>Math.max(0,Math.min(1,v+u*Math.max(0,1-Math.abs(i-c)/12))));wave();later()}};
+$('#wave').onkeydown=e=>{const u={ArrowUp:.1,ArrowDown:-.1}[e.key];if(u){e.preventDefault();mine();const c=frac(now())*(RN-1);ramp=ramp.map((v,i)=>Math.max(0,Math.min(1,v+u*Math.max(0,1-Math.abs(i-c)/12))));wave();later()}};
+/* position: runs in seconds, apart from the intensity */
+const go2=e=>{const b=$('#line').getBoundingClientRect();seek(total*Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)))};
+$('#line').onpointerdown=e=>{$('#line').setPointerCapture(e.pointerId);go2(e)};$('#line').onpointermove=e=>{if(e.buttons)go2(e)};
+$('#line').onkeydown=e=>{const d={ArrowRight:5,ArrowLeft:-5}[e.key];if(d){e.preventDefault();seek(now()+d)}};
+const clock=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
 $('#play').onclick=()=>playing?pause():play();
 addEventListener('keydown',e=>{if(e.key==' '&&!e.target.closest('button,a,.pl')){e.preventDefault();$('#play').click()}});
-$('#pieces').innerHTML=P.map(p=>`<button>${p.title}</button>`).join('');
+$('#pieces').innerHTML=P.map(p=>`<button>${p.title}<small>${p.by}</small></button>`).join('');
 [...$('#pieces').children].forEach((b,i)=>b.onclick=()=>{load(i);if(!playing)play()});
 
 /* ---------- the two zooms ---------- */
@@ -423,20 +528,21 @@ $('#zoom').innerHTML=[['Pit',28],['Player',18]].map(([n,s])=>`<button aria-press
 let pk=-1,lt=0,trail=[];
 function frame(ms){
  const dt=Math.min(.05,(ms-lt)/1000);lt=ms;const n=now(),w=where(n);
- if(playing){while(vq.length&&vq[0].at<=AC.currentTime){const{e}=vq.shift();PL[e.p].hit=1;}
+ if(playing){while(vq.length&&vq[0].at<=AC.currentTime){const{e,at}=vq.shift(),q=PL[e.p];q.hit=1;if(!e.x){q.side=-(q.side||1);q.n=e.n;q.until=at+e.d/rate}}
   if(w.k!=pk){pk=w.k;labels();const a=PL.filter(p=>p.inn);if(a.length)focus=a[(w.k*5+2)%a.length].i}}
+ const beats=(w.k*cur.len+w.beat)/(cur.u<.5?2:1); /* fast pieces: dance at half speed */
  PL.forEach(p=>{p.hit=Math.max(0,p.hit-dt*5);p.el.classList.toggle('on',p.hit>.35);
-  if(still)return;const sw=Math.sin(ms/900+p.i)*1.2;p.bob.setAttribute('transform',ended?`rotate(${14*Math.sin(Math.min(1,1)*ms/500)**2} 0 -60)`:`translate(0 ${-p.hit*7}) rotate(${sw+(playing&&p.inn?Math.sin(w.beat*Math.PI+p.i)*3:0)} 0 -60)`);
-  if(p.arm&&p.arm.classList)p.arm.setAttribute('transform',p.id=='Timpani'?`translate(0 ${-p.hit*10})`:`translate(${(p.i%2?1:-1)*p.hit*12} 0)`)});
- if(!still){const ph=playing?w.beat*Math.PI:ms/1500,a=Math.sin(ph)*(playing?20:5),b=Math.cos(ph*2)*(playing?10:2);$('#ra').setAttribute('transform',`rotate(${a+b} 18 -108)`);$('#la').setAttribute('transform',`rotate(${-a*.7} -18 -108)`);
-  const s=tall?.88:1.1,r=(a+b)*Math.PI/180,x=74,y=-68;trail.push([(18+x*Math.cos(r)-y*Math.sin(r))*s,(-108+x*Math.sin(r)+y*Math.cos(r))*s]);if(trail.length>45)trail.shift();$('#trail').setAttribute('d',playing?'M'+trail.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L'):'')}
+  if(!still)dance(p,beats,ms/1000,dt,playing)});
+ conduct(w,n,ms);
  let tg=VB;if(view=='Player'){const p=PL[focus],[x,y]=tall?p.t:p.w,W2=tall?300:560,H2=W2*VB[3]/VB[2];tg=[x-W2/2,y-H2*.68,W2,H2]}
  if(box.some((v,i)=>Math.abs(v-tg[i])>.2)){box=box.map((v,i)=>v+(tg[i]-v)*(still?1:.09));$('#pit').setAttribute('viewBox',box.map(v=>v.toFixed(1)).join(' '))}
- const f=frac(n);[...$('#wave').children].forEach((b,i)=>b.classList.toggle('p',f>0&&i/78<=f));$('#wave').setAttribute('aria-valuenow',Math.round(f*100));
+ const f=frac(n);[...$('#wave').children].forEach((b,i)=>b.classList.toggle('p',f>0&&i/RN<=f));$('#wave').setAttribute('aria-valuenow',Math.round(level(f)*10));
+ const far=Math.min(100,n/total*100);$('#line i').style.width=far+'%';$('#line').setAttribute('aria-valuenow',Math.round(far));
+ const tm=clock(n/rate)+' / '+clock(total/rate);if($('#time').textContent!=tm)$('#time').textContent=tm;
  requestAnimationFrame(frame)}
 addEventListener('resize',()=>{if((innerWidth<700)!=tall)scene()});
 $('#real').onclick=()=>{real=!real;sayReal()};sayReal();PL.forEach(p=>{const n=p.id.toLowerCase(),s=document.createElement('script');s.async=true;s.src='sounds/'+n+'.js';document.head.append(s)});
-sliders();scene();load(0);requestAnimationFrame(frame);
+sliders();scene();load(P.findIndex(p=>p.id=='gymnopedie'));requestAnimationFrame(frame);
 </script>
 </body>
 </html>

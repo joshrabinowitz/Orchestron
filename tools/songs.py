@@ -49,7 +49,7 @@ def roots(voices,L,w):
         best=max(((h[r]*1.2+max(h[(r+q)%12]*1.0 for q in[t])+h[(r+7)%12]*.8+h[(r+10)%12]*.3+(.35*sum(h) if r==low%12 else 0),r,t) for r in range(12) for t in(3,4)))
         last=(best[1],best[2]);out.append(last)
     return out
-def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,harm,w,mel,swing=0):
+def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,harm,w,mel,swing=None,early=0,rush=None):
     assert arc[-1][0]==L and L%seg==0,id
     rt=roots(harm,L,w);P=[];lone={}
     def chord(ks,oct,gap=1):
@@ -85,7 +85,9 @@ def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,har
     for s,d,n in mel:
         if s<seg:m+=[round(s*48)-q,n,max(2,round(d*48))];q=round(s*48)
     o=dict(id=id,title=title,by=by,c1=c1,c2=c2,u=u,acc=acc,bar=bar,len=seg,segs=round(L/seg),ton=ton,minor=minor,pair=pair,arc=[[b,p,*(r+[.6,1][len(r):])] for b,p,*r in arc],w=w,roots=[x for r in rt for x in r],mel=m,parts=P)
-    if swing:o['swing']=swing # built-in lilt, 0 to 1, on the scale of the Swing slider
+    if swing:o['swing']=swing # built-in lilt for key passages: (first beat, last beat, 0 to 1 on the scale of the Swing slider)
+    if early:o['early']=early # seconds the woodwinds play ahead of the beat
+    if rush:o['rush']=rush # speed at the start and at the end, rising a little each section
     open(f'{OUT}/{id}.js','w').write(f'/* {title}, {by}. {credit} */\n(window.SONGS=window.SONGS||[])[{i}]={json.dumps(o,ensure_ascii=False,separators=(",",":"))};\n')
     print(id.ljust(10),'segments wider than range:',{k:v for k,v in lone.items() if v},'jumps',sum(1 for t,x in P for a in range(3,len(x),3) if x[a] and abs(x[a+1]-x[a-2])>16),'segs',o['segs'],'~%ds'%(L*u/(1+(max(acc,1.15)-1)*.5)),'melody',len(mel),'| notes',' '.join(f'{p[:4]}:{len(x[1])//3}/t{x[0]}' for p,x in zip(ORD,P)),'|',''.join('C C# D Eb E F F# G Ab A Bb B'.split()[a]+('m ' if b==3 else ' ') for a,b in rt[:10]))
 CC='Notes converted from the Mutopia Project edition: %s'
@@ -98,7 +100,7 @@ song(0,'grieg','In the Hall of the Mountain King','Edvard Grieg, 1875','Begins a
 # 2 Toccata: organ
 a,b,p=tr('toccata',0,576);m=top(a);l=top(b)
 song(1,'toccata','Toccata and Fugue in D minor','Johann Sebastian Bach, c. 1705','Begins as a thunderclap','Ends as the whole storm',1.25,1.1,4,8,576,2,1,1,[(12,1,0),(48,.7),(88,.85),(120,1,.8),(176,.5,.6,1.4),(240,.7,.6,1.4),(304,.5,.4,1.4),(336,.35,.6,1.4),(408,.75,.6,1.4),(464,.7,.6,1.4),(504,.9,.8,1.4),(576,1,1)],CC%MU+'BachJS/BWV565/ToccataFugue/ (CC0), an organ score orchestrated for twelve players.',
- {'Violin':(m,0,A),'Oboe':(m,0,A),'Cello':(l,0,A),'Viola':(rest(a)+l,0,A),'Bass':(p+top(b,False),0,A),'Bassoon':(top(b,False),0,A),'Flute':(m,3,A),'Clarinet':(rest(a)+m,3,A),'Trombone':(p,2,A),'Horn':(rest(a)+rest(b),2,A),'Trumpet':([x for x in m if x[1]>=.45],4,A),'Timpani':(p,4,12)},[a,b,p],1,m,swing=.35)
+ {'Violin':(m,0,A),'Oboe':(m,0,A),'Cello':(l,0,A),'Viola':(rest(a)+l,0,A),'Bass':(p+top(b,False),0,A),'Bassoon':(top(b,False),0,A),'Flute':(m,3,A),'Clarinet':(rest(a)+m,3,A),'Trombone':(p,2,A),'Horn':(rest(a)+rest(b),2,A),'Trumpet':([x for x in m if x[1]>=.45],4,A),'Timpani':(p,4,12)},[a,b,p],1,m,swing=[(112,120,.25),(496,504,.25),(544,560,.3)])
 # 3 Für Elise: the pickup moves to the end of an empty bar
 a,b=tr('elise',0,161,1);m=top(a);l=b
 bas=[(s,1.4,n) for s,d,n in top(b,False) if abs((s/1.5)%1)<.02]
@@ -122,7 +124,7 @@ song(4,'moonlight','Moonlight Sonata','Ludwig van Beethoven, 1801','Begins under
 # 6 Gymnopedie
 a,b=tr('gym',0,144);ch=[x for x in a if abs(x[0]%3-1)<.01 and x[1]==2];m=[x for x in a if x not in ch]
 song(5,'gymnopedie','Gymnopédie No. 1','Erik Satie, 1888','Begins without hurrying','Ends without arriving',.86,1.0,3,12,144,2,0,1,[(12,.35),(39,.6),(63,.55),(84,.75),(120,1),(144,.4,.2)],CC%MU+'SatieE/gymnopedie_1/ (CC0), a piano score orchestrated for twelve players.',
- {'Viola':(top(ch),0,0),'Clarinet':(top(rest(ch)),0,0),'Horn':(top(ch,False),0,0),'Bass':(b,0,A),'Cello':(b,0,A),'Oboe':(top(m),0,0),'Flute':(top(m),2,0),'Violin':(top(m),4,0),'Bassoon':(top(ch,False),4,0),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':(b,6,A)},[a,b],3,[(s-12,d,n) for s,d,n in m])
+ {'Viola':(top(ch),0,0),'Clarinet':(top(rest(ch)),0,0),'Horn':(top(ch,False),0,0),'Bass':(b,0,A),'Cello':(b,0,A),'Oboe':(top(m),0,0),'Flute':(top(m),2,0),'Violin':(top(m),4,0),'Bassoon':(top(ch,False),4,0),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':(b,6,A)},[a,b],3,[(s-12,d,n) for s,d,n in m],early=.07)
 # 7 Nachtmusik: string parts, winds doubling
 q=tr('nacht1',0,768)
 def quart(q,hvy):return {'Violin':(q[0],0,0),'Clarinet':(top(q[1]),0,0),'Viola':(q[2],0,0),'Cello':(q[3],0,0),'Bass':(top(q[3],False),0,-12),'Oboe':(top(q[1]),2,0),'Flute':(top(q[0]),4,0),'Bassoon':(top(q[3]),3,0),'Horn':((0,2) if hvy else top(q[2]),3,0),'Trombone':(top(q[2]),5,-12),'Trumpet':((0,2),6,0),'Timpani':('timp',5,0)}
@@ -144,8 +146,9 @@ for r in(0,1):
         bs+=[(t0,.5,RT[c]),(t0+1,.5,RT[c]+7)]
 L=len(bars)*4
 half=lambda z:[x for x in m if int(x[0]//4)%2==z]
-song(8,'bumblebee','Flight of the Bumblebee','Nikolai Rimsky-Korsakov, 1900','Begins annoyed','Ends furious',.4,1.25,2,8,L,9,1,.5,[(8,.6,0),(28,.5),(60,.8,.7),(72,.65),(80,.7,0),(100,.6),(132,.95,.7),(144,1,1)],'Melody entered by hand after comparing transcriptions; accompaniment written for this project.',
- {'Violin':(m,0,0),'Flute':(half(0),0,0),'Clarinet':(half(1),0,0),'Viola':(ch,0,0),'Bass':(bs,0,A),'Cello':(bs,0,A),'Oboe':(half(1),4,0),'Bassoon':(top(ch,False),2,A),'Horn':(top(ch),2,0),'Trombone':((0,),5,0),'Trumpet':(top(ch),6,A),'Timpani':('timp',5,0)},[ch,bs],2,m)
+low=[x for x in bs if x[0]<72]+[(s,d,n-24) for s,d,n in m if s>=72] # cello: bass line, then the tune two octaves down
+song(8,'bumblebee','Flight of the Bumblebee','Nikolai Rimsky-Korsakov, 1900','Begins as one bee','Ends as the hive',.42,1.15,2,8,L,9,1,.5,[(16,.08),(32,.2,1),(56,.36,1),(72,.5,1),(88,.62,1),(112,.78,1),(144,1,1)],'Melody entered by hand after comparing transcriptions; accompaniment written for this project.',
+ {'Flute':(half(0),0,0),'Clarinet':(half(1),0,0),'Bass':(bs,1,A),'Cello':(low,1.5,0),'Bassoon':(half(0),2.2,-24),'Viola':(ch,3,0),'Oboe':(half(1),3.6,0),'Horn':(top(ch),4.4,0),'Trombone':((0,),5.2,0),'Timpani':('timp',6,0),'Trumpet':(top(ch),6.6,A),'Violin':(top(ch),6.8,0)},[ch,bs],2,m,rush=(.62,1.05))
 # 10 Symphony 7
 t=tr('sym7',0,560);p7=o5(t)
 song(9,'seventh','Symphony No. 7, Allegretto','Ludwig van Beethoven, 1812','Begins as footsteps','Ends as a procession',.62,1.1,2,16,560,9,1,1,[(52,.2),(100,.4),(148,.7),(198,1),(298,.55),(368,.65,.7),(412,.4),(450,1,.4),(500,.6),(560,.4,.2)],CC%MU+'BeethovenLv/O92/Symphony7_2/ (CC0), full orchestral score. The trombone borrows the second violin part.',p7,t,2,lead([x for x in t if x]))
