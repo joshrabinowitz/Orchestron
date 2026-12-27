@@ -3,6 +3,13 @@
 What changed in each version of [Orrrchestra](https://joshrabinowitz.github.io/Orchestron/), newest first.
 Versions before 0.2.7 were filled in later, from the commit history.
 
+## 0.2.8 (2026-12-27)
+
+- Tap a player to have them sit out, again to make them the lead, and once more to bring them back. If the player with the tune
+  sits out, someone else takes it. This replaces asking the conductor to notice them.
+- A fifth conductor, Vocal, favors the human voice: the singers carry the tune in every piece.
+- The red line follows the tip of the baton exactly, even when the conductor leans.
+
 ## 0.2.7 (2026-12-27)
 
 - A new piece, *Dance of the Sugar Plum Fairy*, and a new player to lead it: a celesta with a snow globe for a head.

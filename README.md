@@ -10,9 +10,9 @@ An art piece: sixteen AI players, two singers, and a conductor you choose perfor
 
 The players start by playing what is written. Move a style slider and they change their parts: into jazz, a West African rhythm, or their own habits. The violin can't leave a long note alone, and the cello arrives a little late.
 
-- **Players:** each looks and dances like their instrument, moves their hands as the notes would really be played (strings, fingerings, valves, slide, bow, and sticks), and has a motivation and changing moods, shown under their name. Tap one to ask the conductor to pay attention to them.
+- **Players:** each looks and dances like their instrument, moves their hands as the notes would really be played (strings, fingerings, valves, slide, bow, and sticks), and has a motivation and changing moods, shown under their name. Tap one to have them sit out, again to make them the lead, and once more to bring them back.
 - **Conductor:** turns to a player, points, and says exactly what they want, always calmly and kindly: "Grow louder over 2 bars, toward the high G." By default they are traditional: phrasing, balance, and emphasis, with every note as written. Move a style slider and they ask for more, like fewer notes or swing. Tap to change the pace.
-- **Choice of conductor:** Traditional, Minimal, Romantic, or Lively. Each has their own tempo, swells, note lengths, favorite instruments, gestures, and way of asking. None of them changes the written notes, though Minimal leaves many of them out.
+- **Choice of conductor:** Traditional, Minimal, Romantic, Lively, or Vocal, whose singers carry the tune in every piece. Each has their own tempo, swells, note lengths, favorite instruments, gestures, and way of asking. The players keep to the written notes, though Minimal leaves many of them out.
 - **Singers:** a soprano (a rose) and a baritone (a lion) sing without words at chosen moments in the four slow, lyrical pieces. They sit until they are cued, then stand.
 - **Pace:** slow the music to half speed, or speed it up by a quarter. The pitch stays the same.
 - **Intensity:** runs from -5 to 5 and starts at 0. Draw on the bars, or pick a shape made for the piece: higher is louder, faster, and fuller. At -5 only the melody and one sparse accompaniment are left.

@@ -19,8 +19,9 @@ in the user's chat with a friend.
 
 - A website, with about half its visitors expected on phones.
 - Musical rules plus personality, not a generative AI model.
-- Players play the written notes until a style slider moves. Tapping a player asks
-  the conductor to pay attention to them; it doesn't change their style.
+- Players play the written notes until a style slider moves. Tapping a player
+  moves them from enabled, to disabled, to lead, and back. One lead at a time; the states last from piece to piece. A lead
+  who would be silent for over two seconds plays the tune, and if a disabled player had the tune, someone else takes it.
 - The conductor is always respectful, kind, and even-keeled: all business, with no anger,
   insults, or compliments. Directions are very specific (how many bars, which beat, which
   note), and it is always clear who they are talking to. By
@@ -37,9 +38,11 @@ in the user's chat with a friend.
 - Intensity 0 is thinned out too: about seven players, without needless doubling.
 - About 10% of the musicians are left-handed: the trombone and the second viola.
 - Visitors control the room: which hall, how much echo, where they sit, and the tone.
+- The red line must follow the tip of the conductor's baton accurately.
 - The conductor beats real patterns with the baton in the right hand; the left hand cues
   entrances on time and shapes phrases. Bows never touch the other hand.
-- Hands move realistically, from physical models of how each instrument plays its part.
+- Each instrument is realistic, with its strings, buttons, keys, valves, or slide. Fingers, bows, and sticks move to the
+  right places for the notes being played, from physical models of how each instrument plays its part.
 - Each piece has its own arc, which decides who plays when, and its own intensity presets.
 - Sixteen players: thirteen instruments, with a second viola, cello, and flute. A second is
   a full character with their own part, not a copy.
@@ -49,10 +52,11 @@ in the user's chat with a friend.
   so their parts are written by hand. They are silent below intensity -2.
 - The celesta leads the Sugar Plum Fairy and visits Für Elise, Moonlight, and Gymnopédie for a few notes, like
   the singers. Elsewhere it rests.
-- Visitors choose the conductor: Traditional (the default), Minimal, Romantic, or Lively. They differ in tempo,
+- Visitors choose the conductor: Traditional (the default), Minimal, Romantic, Lively, or Vocal. They differ in tempo,
   volume, note lengths, preferred players, requests, gestures, and looks. All are kind, calm, and specific, and
   any may change the pitch or timing of written notes. So far none
   changes a pitch or when a note starts; Minimal leaves notes out: few players, sparse harmony.
+  Vocal favors the human voice: the singers carry the tune in every piece.
 - Visitors control the pace, mostly to slow it down. Für Elise, Eine kleine Nachtmusik, and
   the Sugar Plum Fairy are unhurried by default.
 - Pieces never end early unless the listener chooses to.

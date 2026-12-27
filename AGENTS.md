@@ -73,7 +73,7 @@ user rather than quietly diverging from it.
   slightly on every run because they contain timestamps.
 - Deploy: push to `main`. GitHub Pages publishes it within a few minutes.
 - Check changes at desktop and phone widths, and play at least one piece.
-- Run one headless Chrome at a time, always close it, and check for leftovers afterward. How, and why:
+- Run at most four headless Chromes at once, always close them, and check for leftovers before starting more. How, and why:
   `CHROME-OVERLOAD.md`
 
 ## Versions

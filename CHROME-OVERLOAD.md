@@ -28,7 +28,9 @@ The 12 Chrome rows total about 208% CPU, roughly two of four cores. What "Aperit
 3. Run the list command again. It should print nothing.
 
 ## Prevent it
-- One headless Chrome at a time. No `node a.mjs & node b.mjs & wait`. Confirm it exited before starting another.
+- At most four headless Chromes at once, counting other sessions' (the user's limit). Count before starting each one, and
+  don't start a new batch until the last one has exited. Give each its own port and `--user-data-dir`:
+  `ps -axo command | grep '^/Applications/Google Chrome.*--headless' | grep -vc -- '--type='`
 - Always close it, including on errors, timeouts, Ctrl-C, and `kill`. In Node:
 
   ```js
