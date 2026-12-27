@@ -37,11 +37,12 @@ This file holds the idea and the user's current decisions. Past versions: `CHANG
 
 ## The singer
 
-- Use human voices only at notes where they are especially ear-pleasing with the music. This holds for every piece and conductor.
+- Use human voices only at notes where they are especially ear-pleasing with the music. The Vocal
+  conductor is the one exception.
 - One baritone, singing pure notes with no words. Only long, held, single notes, whatever the conductor, style, or piece.
 - He sings in the slow, lyrical pieces (Air, Moonlight, Gymnopédie, Seventh, Evening Waltz), only at featured moments. Judicious, never
   mechanical, so that part is written by hand. He is silent there below intensity -2.
-- With the Vocal conductor he sings in every piece, every other phrase and at the peaks.
+- With the Vocal conductor he sings in every piece, every other phrase and at the peaks. The user chose to keep this as it is.
 - The user removed the soprano because she didn't sound good.
 
 ## The conductors
@@ -87,15 +88,6 @@ This file holds the idea and the user's current decisions. Past versions: `CHANG
 - **Bumblebee:** mellow; starts with one or two players and builds in number and speed, led by woodwinds and low strings, with
   little violin.
 - **Für Elise, Eine kleine Nachtmusik, and the Sugar Plum Fairy:** unhurried by default.
-
-## To decide: how the Vocal conductor follows the voice rule
-
-Vocal has the baritone sing on a fixed pattern, so he also sings notes that may not be especially ear-pleasing. The options:
-
-1. **By fit (Claude recommends):** the page picks long notes that blend with the chord, sit in his warm range, and don't clash with
-   the tune. He sings less, but still in every piece.
-2. **By hand:** his notes are picked for each piece, with the user listening to each one. The most control, and the most work.
-3. **An exception:** Vocal stays as it is.
 
 ## Not built yet
 
