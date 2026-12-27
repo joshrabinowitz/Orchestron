@@ -31,9 +31,9 @@ This file holds the idea and the user's current decisions. Past versions: `CHANG
   places for the notes being played, from physical models of how each instrument plays its part. Bows never touch the other hand.
 - About 10% are left-handed: the trombone and the second viola.
 - Everyone has a chair, and a music stand they could really read.
-- Seating, wide: the two singers in front, either side of the conductor, with the violin and cello outside them. Behind them the
-  violas, flute, and second cello. Around the back, from the left: celesta, woodwinds, brass, timpani, and bass. Phones keep similar
-  groups in more rows. Captions stay clear of other players' faces.
+- Seating, wide: a front row with the soprano on one side of the conductor and the two baritones on the other, strings outside them, and
+  the celesta and bass at the ends. A viola and a cello behind them. Around the back, from the left: woodwinds, brass, timpani.
+  Phones keep similar groups in more rows. Captions stay clear of other players' faces.
 - The bassoon player is a sleepy bear in pajamas and a nightcap, who wants five more minutes.
 - The celesta leads the Sugar Plum Fairy and visits Für Elise, Moonlight, and Gymnopédie for a few notes. Elsewhere it rests.
 
@@ -41,13 +41,15 @@ This file holds the idea and the user's current decisions. Past versions: `CHANG
 
 - Use human voices only at notes where they are especially ear-pleasing with the music. The Vocal
   conductor is the one exception.
-- Two baritones, a lion and a frog, singing pure notes with no words. Only long, held, single notes, whatever the conductor, style, or piece.
+- Two baritones, a lion and a frog, and a soprano, a moon in a midnight gown, singing pure notes with no words. Only long, held, single notes, whatever the conductor, style, or piece.
 - The lion is the first singer. He sings in the slow, lyrical pieces (Air, Moonlight, Gymnopédie, Seventh, Evening Waltz), only at featured moments. Judicious, never
   mechanical, so that part is written by hand. He is silent there below intensity -2.
 - With the Vocal conductor the lion sings in every piece, every other phrase and at the peaks. The user chose to keep this as it is.
 - The frog sings a second line under the lion's, only on long notes where both fit the chord and nobody plays a half step away.
   Otherwise he rests, and with Minimal he does not join in. If the lion sits out, the frog takes his line.
-- The user removed the soprano because she didn't sound good.
+- The soprano sings a few long notes above the others, written by hand, in the same slow pieces. She rests with Minimal, and keeps to
+  those notes with Vocal. The user chose her voice, VocalSet's `female7`, by ear. An earlier soprano, `female5`, was removed because she
+  didn't sound good.
 
 ## The conductors
 

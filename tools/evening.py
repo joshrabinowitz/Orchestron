@@ -123,6 +123,8 @@ def parts():
     return {k:sorted(v) for k,v in out.items()},[(t,d,n) for t,d,v,b in V for n in(*v,b)]
 # the singer's long notes: 'beat note length', as in songs.py
 SING=['180 E4 3, 183 D4 3, 186 D#4 3, 189 D4 3, 237 D#4 3, 240 C4 3, 243 D4 3, 258 D4 3, 261 D#4 3, 264 D4 3, 267 D#4 3, 270 D4 3, 273 E4 3, 276 D4 6, 282 B3 6']
+# the soprano's
+HIGH='180 C5 3, 183 B4 3, 186 C5 3, 189 A4 3, 237 G4 3, 240 A4 3, 243 B4 3, 270 B4 3, 273 C5 3, 276 B4 3, 279 A4 3, 282 G4 6'
 if __name__=='__main__':
     N='C C# D Eb E F F# G G# A Bb B'.split();name=lambda n:N[n%12]+str(n//12-1);P,harm=parts()
     print(BARS,'bars, all lengths right')

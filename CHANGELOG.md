@@ -3,6 +3,12 @@
 What changed in each version of [Orrrchestra](https://joshrabinowitz.github.io/Orchestron/), newest first.
 Versions before 0.2.7 were filled in later, from the commit history.
 
+## 0.2.15 (2026-12-27)
+
+- A soprano: a moon in a midnight gown, whose glow widens as she sings. She adds a few long, high notes to the five slow pieces.
+- New seats: the singers in the middle of the front row, strings beside them, and woodwinds and brass around the back. Phones get
+  tidier rows.
+
 ## 0.2.14 (2026-12-27)
 
 - A second baritone: a frog in raspberry velvet with a very small crown. He joins the lion on long notes where the two voices blend,

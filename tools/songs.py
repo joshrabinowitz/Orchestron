@@ -57,6 +57,11 @@ VOX={'air':['52 A3 1, 53 B3 2, 55 C#4 1, 56 A#3 1, 57 B3 3, 72 A3 1, 73 G3 1, 74
  'gymnopedie':['36 B3 3, 39 A3 3, 42 B3 3, 45 A3 3, 117 B3 3, 120 A3 3, 123 G#3 3, 126 E3 3, 129 A3 3, 138 A3 5'],
  'seventh':[('Viola', 68, 99, 0), '207 D3 2, 209 C#3 1, 210 B2 1, 211 C#3 1, 212 D3 1, 213 E3 1, 214 F#3 1, 215 G#3 1, 216 B3 1, 217 A3 1.5, 447 E4 2, 449 C#4 1, 450 A3 1, 451 C#4 1, 452 C#4 1, 453 B3 2, 455 A3 1, 456 G#3 1, 457 A3 1, 458 B3 1, 459 C#4 1, 460 D4 1, 461 E4 1, 462 D4 1, 463 C#4 1.5']}
 import evening;VOX['evening']=evening.SING
+# The soprano, also written by hand, and even more sparing: a few long notes above the others
+HIGH={'air':'0 A4 3.8, 26 C#5 1.9, 52 A4 0.95, 53 B4 1.95, 55 C#5 1.95, 57 D#5 0.95, 58 E5 1.95, 70 C#5 0.95, 71 D5 0.95, 72 A4 1.9, 74 A4 4',
+ 'moonlight':'92 G#4 4, 96 A4 2, 192 D#5 2, 194 E5 2, 196 A4 2, 198 C5 2, 200 C#5 4, 272 G#4 5',
+ 'gymnopedie':'72 D5 5, 117 G4 3, 120 A4 3, 129 A4 3, 138 A4 5',
+ 'seventh':'202 E5 4, 206 F#5 4, 210 E5 4, 214 B4 4, 218 C#5 5, 448 E5 4, 452 F#5 4, 456 E5 4, 460 B4 4, 464 C#5 5','evening':evening.HIGH}
 def sung(lines,lo,hi,tune,P,u):
     o={}
     for x in lines:
@@ -117,6 +122,7 @@ def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,har
     celesta=P.pop()
     if id in VOX:P+=[sung(VOX[id],47,66,mel,P,u)]
     if celesta[1]:P+=[[9,[]] for _ in range(16-len(P))]+[celesta]
+    if id in HIGH:P+=[[9,[]] for _ in range(18-len(P))]+[sung([HIGH[id]],60,78,mel,P,u)] # after the celesta and the second baritone
     m=[];q=0
     for s,d,n in mel:
         m+=[round(s*48)-q,n,max(2,round(d*48))];q=round(s*48)

@@ -1,10 +1,10 @@
 # Orrrchestra
 
-An art piece: sixteen AI players, two singers, and a conductor you choose perform eleven classical pieces, and one written for them, in your browser.
+An art piece: sixteen AI players, three singers, and a conductor you choose perform eleven classical pieces, and one written for them, in your browser.
 
 **See and hear it:** [joshrabinowitz.github.io/Orchestron](https://joshrabinowitz.github.io/Orchestron/)
 
-[![The orchestra pit, with sixteen players, two singers, a conductor, and the play bar](docs/screenshot.png)](https://joshrabinowitz.github.io/Orchestron/)
+[![The orchestra pit, with sixteen players, three singers, a conductor, and the play bar](docs/screenshot.png)](https://joshrabinowitz.github.io/Orchestron/)
 
 ## What it does
 
@@ -14,7 +14,7 @@ The players start by playing what is written. Move a style slider and they chang
 - **Tap a player** to have them sit out, again to make them a lead, and once more to bring them back. You can have several leads, each with their own line.
 - **Conductor:** turns to a player, points, and says exactly what they want, always calmly and kindly: "Grow louder over 2 bars, toward the high G." Tap the conductor to change the pace.
 - **Choice of conductor:** Traditional, Minimal, Romantic, Lively, or Vocal. Each has their own tempo, swells, favorite instruments, and gestures. When a piece ends, the conductor bows, and the next one takes over with the next piece.
-- **Singers:** two baritones, a lion and a frog. The lion sings long, held notes without words, in the five slow, lyrical pieces, or in every piece with the Vocal conductor. The frog joins underneath where the two voices blend.
+- **Singers:** two baritones, a lion and a frog, and a soprano, a moon. The lion sings long, held notes without words, in the five slow, lyrical pieces, or in every piece with the Vocal conductor. The frog joins underneath where the two voices blend. The soprano adds a few long, high notes to the slow pieces.
 - **Pieces:** twelve, oldest first, from Bach to *Evening Waltz*, a new piece by an AI, `ant:opus-5.6:~low`.
 - **Pace:** from half speed to a quarter faster. The pitch stays the same.
 - **Intensity:** from -5 to 5. Draw on the bars, or pick a shape made for the piece: higher is louder, faster, and fuller. At -5 only the melody and one sparse accompaniment are left.
@@ -35,7 +35,7 @@ The notes come from free editions, mostly by the [Mutopia Project](https://www.m
 The code is under the MIT License: see `LICENSE`. These parts have their own terms:
 
 - Music: `songs/README.md`. `songs/moonlight.js` and `songs/air.js` are CC BY-SA 4.0.
-- Recordings: `sounds/README.md`. The instruments are CC0, and `sounds/baritone.js` is CC BY 4.0.
+- Recordings: `sounds/README.md`. The instruments are CC0, and `sounds/baritone.js` and `sounds/soprano.js` are CC BY 4.0.
 - Fonts inside `index.html`: Alegreya Sans and Jost, both under the SIL Open Font License 1.1.
 
 ## Project notes
