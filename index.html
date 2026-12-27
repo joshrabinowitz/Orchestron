@@ -92,7 +92,7 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">Orrrchestra <small id="version">v0.1.0</small></div><nav><a href="#stage">Tonight</a><a href="#arc">Intensity</a><a href="#style">Style</a></nav></header>
+<header><div class="logo">Orrrchestra <small id="version">v0.2.0</small></div><nav><a href="#stage">Tonight</a><a href="#arc">Intensity</a><a href="#style">Style</a></nav></header>
 <div class="pieces" id="pieces" role="group" aria-label="Choose a piece"></div>
 <div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Twelve players and one conductor. Tap a player to urge them into a new style. The conductor decides who plays; tap them to argue about the tempo.</p></div>
 </div>
@@ -111,16 +111,16 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 <footer>The players start from the written notes. Urge one, or move a slider, and they rearrange their part by rule, not from a script. The music is <span class="cmp"></span>’s own notes, orchestrated for these twelve where needed, from free editions by the <a href="https://www.mutopiaproject.org/">Mutopia Project</a> (<a href="https://github.com/joshrabinowitz/Orchestron/blob/main/songs/README.md">sources and licenses</a>). Each world slider borrows a few traits from a large and varied region; it is a sketch, not the real tradition.</footer>
 </main>
 <!-- raise v whenever the song files change, so browsers do not mix old songs with a new page -->
-<script src="songs/grieg.js?v=2"></script>
-<script src="songs/toccata.js?v=3"></script>
-<script src="songs/elise.js?v=2"></script>
-<script src="songs/fifth.js?v=2"></script>
-<script src="songs/moonlight.js?v=2"></script>
-<script src="songs/gymnopedie.js?v=3"></script>
-<script src="songs/nachtmusik.js?v=2"></script>
-<script src="songs/air.js?v=2"></script>
-<script src="songs/bumblebee.js?v=3"></script>
-<script src="songs/seventh.js?v=2"></script>
+<script src="songs/grieg.js?v=3"></script>
+<script src="songs/toccata.js?v=4"></script>
+<script src="songs/elise.js?v=3"></script>
+<script src="songs/fifth.js?v=3"></script>
+<script src="songs/moonlight.js?v=3"></script>
+<script src="songs/gymnopedie.js?v=4"></script>
+<script src="songs/nachtmusik.js?v=3"></script>
+<script src="songs/air.js?v=3"></script>
+<script src="songs/bumblebee.js?v=4"></script>
+<script src="songs/seventh.js?v=3"></script>
 <script>
 const $=s=>document.querySelector(s),R='#d4351c',B='#1e5c9b',O='#c98200',G='#2e7d57',K='#1a1a1a',Y='#f4b223',W='#fff';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -231,8 +231,8 @@ seventh:[['The procession arrives'],['Passing by',[0,.05],[.5,.9],[1,.05]],['Slo
 const flat=()=>Array(RN).fill(BASE);let shape='Steady, 0',score=flat(); /* score: the piece's own arc, which the conductor follows */
 const through=pts=>flat().map((_,i)=>{const x=i/(RN-1),b=Math.max(1,pts.findIndex(p=>x<=p[0])),[p,q]=[pts[b-1],pts[b]];return p[1]+(q[1]-p[1])*(1-Math.cos(Math.PI*(x-p[0])/(q[0]-p[0])))/2});
 /* what the conductor asks for: [what it means, face, gesture]. Most requests change that player's notes or style for a few bars */
-const ASK={cue:['come in','keen','point'],front:['step forward','fond','open'],cut:['rest now','stern','fist'],watch:['stay with me','sly','point'],crisp:['shorter notes','stern','pinch'],long:['longer notes','fond','open'],own:['do it your way','sly','wave'],fewer:['fewer notes','stern','flat'],up:['up an octave','keen','up'],down:['down an octave','stern','flat'],swing:['swing it','sly','wave'],jazz:['jazz it up','sly','wave'],slide:['slide into the notes','fond','wave'],urge:['I saw that','shock','hip'],tempo:['new tempo','keen','open'],wait:['','sly','hip'],end:['','fond','open']};
-const SAY={cue:['Now!','You. In.','With me. Go.','Your moment. Take it.','Eyes up. Now.','In you come.'],all:['Together. Now!','All of you. In!','As one, please. Now.'],front:['This one is yours.','Step out. I will hold them back.','Lead us.','Sing. They can wait.'],cut:['And rest.','Thank you. Enough.','Sit. Breathe.','Enough. For now.']};
+const ASK={cue:['come in','keen','point'],front:['step forward','fond','open'],cut:['rest now','stern','fist'],watch:['stay with me','sly','point'],crisp:['shorter notes','stern','pinch'],long:['longer notes','fond','open'],own:['do it your way','sly','wave'],fewer:['fewer notes','stern','flat'],up:['up an octave','keen','up'],down:['down an octave','stern','flat'],swing:['swing it','sly','wave'],jazz:['jazz it up','sly','wave'],slide:['slide into the notes','fond','wave'],sing:['sing the line','fond','open'],swell:['grow through the phrase','keen','up'],fade:['taper the phrase','fond','flat'],accent:['mark the beat','stern','pinch'],under:['play under the tune','stern','flat'],urge:['I saw that','shock','hip'],tempo:['new tempo','keen','open'],wait:['','sly','hip'],end:['','fond','open']};
+const SAY={cue:['Now!','You. In.','With me. Go.','Your moment. Take it.','Eyes up. Now.','In you come.'],all:['Together. Now!','All of you. In!','As one, please. Now.'],front:['This one is yours.','Step out. I will hold them back.','Lead us.','Sing. They can wait.'],sing:['Sing it. Exactly as written.','Tell me the whole sentence.','A beautiful line. Let it speak.','This is the tune. Carry it.'],swell:['Grow. Slowly. Slowly.','Climb with it.','More, to the top of the phrase.','Build it. Do not rush it.'],fade:['Let it fall. Gently.','Taper it. Like a sigh.','Finish the phrase.','Down, and breathe.'],accent:['Lean on the first beat.','Mark it. Cleanly.','Together on the downbeat.','Exactly in time, please.'],under:['Under the tune, please.','Support. Do not compete.','Listen to the @.','Softer. The @ has it.'],cut:['And rest.','Thank you. Enough.','Sit. Breathe.','Enough. For now.']};
 const LINES={
 Violin:[['own','Go on, trill. You were going to.'],['fewer','Half the notes. Twice the truth.'],['slide','Slide into it. Shamelessly.'],['watch','I see you, Violin. Everyone does.']],
 Viola:[['own','Fill the gaps. Nobody else will.'],['up','Up an octave. Let them see you.'],['long','Longer. You have earned it.'],['watch','They never notice you. I do.']],
@@ -278,10 +278,11 @@ function build(){
   const put=(f,t,d,n,p,v,o)=>{const a=f(t),at=T+a*s,e=!o.x&&p>3&&p<8?Math.min(at,pc.early||0):0;ev.push({t:at-e,d:Math.max(.03,(f(t+d)-a)*s),n,p,v:v*(o.x?.42:.44+.11*(2*level((k+(Math.floor(t/pc.bar+1e-6)+.5)*pc.bar/pc.len)/PASS)-1)),...o})};
   const walk=t=>hash(slot(t),k,5)<Z.jazz;
   /* the conductor picks who plays, and brings one of the busiest players forward for each phrase */
-  const here=PL.map((p,j)=>(p.own||st>=pc.parts[j].tier)&&arrs[k][j].length?arrs[k][j].length:0),ph=pc.arc.findIndex(a=>K0<a[0]),was=k&&ph==pc.arc.findIndex(a=>K0-pc.len<a[0])?lead[k-1]:-1,top=Math.max(...here.slice(0,11)),pick=here.map((n,j)=>n>=top*.7&&n&&j<11?j:-1).filter(j=>j>=0);
+  const here=PL.map((p,j)=>(p.own||st>=pc.parts[j].tier)&&arrs[k][j].length?arrs[k][j].length:0),ph=pc.arc.findIndex(a=>K0<a[0]),was=k&&ph==pc.arc.findIndex(a=>K0-pc.len<a[0])?lead[k-1]:-1,top=Math.max(...here.slice(0,11)),pick=here.map((n,j)=>n>=top*.7&&n&&j<11&&!pc.mellow?.[PL[j].id]?j:-1).filter(j=>j>=0);
   cast.push(here.map(n=>n>0));lead.push(here[was]?was:pick.length?pick[(ph*5+1)%pick.length]:-1);
   /* requests: about one every five seconds, starting on a barline; entrances are cued just before they happen */
-  const bn=Math.max(1,Math.round(5/(pc.bar*s)))*pc.bar,mine=[];
+  /* with every style at zero the conductor is a traditionalist: phrasing, balance, and emphasis, never different notes */
+  const trad=!Object.values(Z).some(v=>v>0),bn=Math.max(1,Math.round(5/(pc.bar*s)))*pc.bar,mine=[];
   for(let b=0;b<pc.len-.01;b+=bn){if(b&&pc.len-b<bn*.5){mine.at(-1).e=pc.len;break}
    const e=Math.min(pc.len,b+bn),on=PL.map((_,j)=>j).filter(j=>here[j]),inn=b?[]:on.filter(j=>!k||!cast[k-1][j]),out=b||!k?[]:PL.map((_,j)=>j).filter(j=>!here[j]&&cast[k-1][j]),seed=k*97+b,last=orders.slice(-2).flatMap(o=>o.who);let o;
    if(inn.length)o={kind:'cue',who:inn,say:least(SAY[inn.length>2?'all':'cue'].map(x=>['',x]),seed)[1]};
@@ -293,13 +294,20 @@ function build(){
      /* only ask for what would make a real difference here */
      const fits={watch:!change,crisp:len>.2,long:N.some((x,i)=>N[i+1]&&N[i+1].t-x.t-x.d>.1),own:JSON.stringify(way(p,pc,k,arrs[k][j]).filter(x=>x.t>=b&&x.t<e))!=JSON.stringify(arrs[k][j].filter(x=>x.t>=b&&x.t<e)),fewer:off>1&&off<N.length&&j!=lead[k],up:mean<p.reg+7,down:mean>p.reg-5,swing:!pc.swing&&N.some(x=>Math.abs(x.t/pair%1-.5)<.05),jazz:N.some(x=>x.d>=.5),slide:len>.3};
      for(const[kind,say]of LINES[p.id])if(fits[kind]&&(kind=='watch'?!change:change&&!p.own))pool.push([{kind,who:[j]},say])}
+    if(trad){pool.length=0;const jokes=hash(seed,5,23)<.2;for(const j of on){const N=arrs[k][j].filter(x=>x.t>=b&&x.t<e&&x.k!='drop');if(!N.length||(last.includes(j)&&on.length>2))continue;
+     const mid=(b+e)/2,avg=a=>a.reduce((q,x)=>q+x.n,0)/a.length,A1=N.filter(x=>x.t<mid),B1=N.filter(x=>x.t>=mid),up=A1.length&&B1.length?avg(B1)-avg(A1):0,name=lead[k]>=0?PL[lead[k]].id.toLowerCase():'';
+     const kind=jokes?'watch':up>1.5?'swell':up<-1.5||K0+e>=pc.arc[ph][0]-.01?'fade':j==lead[k]?'sing':N.length>=4*(e-b)/pc.bar&&hash(seed,j,9)<.5?'accent':name?'under':'accent';
+     (kind=='watch'?[LINES[PL[j].id].at(-1)[1]]:SAY[kind].filter(x=>name&&j!=lead[k]||!x.includes('@'))).forEach(x=>pool.push([{kind,who:[j]},x.replace('@',name)]))}}
     if(!pool.length)on.forEach(j=>pool.push([{kind:'watch',who:[j]},LINES[PL[j].id].at(-1)[1]]));
     const[x,say]=least(pool,seed);o={...x,say}}
    if(o){Object.assign(o,{b,e,at:Math.max(orders.length?orders.at(-1).at+.9:0,b?T+b*s:o.kind=='cue'&&k?T-Math.min(1.6,pc.len*s/4):T)});orders.push(o);mine.push(o)}}
+  /* emphasis: the downbeat, then the middle of the bar, then the other beats; louder toward the top of each phrase */
+  const stress=t=>{const q=((t+1e-6)%pc.bar)/pc.bar,beat=Math.abs(t-Math.round(t))<.02;return(q<.01?1.12:pc.bar%2==0&&Math.abs(q-.5)<.01?1.05:beat?1:.93)*(.88+.26*level((K0+t)/(pc.len*PASS),score))};
+  const shade=(a,t)=>{if(!a||!SAY[a])return 1;const o=mine.find(o=>t>=o.b&&t<o.e),x=o?(t-o.b)/(o.e-o.b):0;return a=='swell'?.95+.27*x:a=='fade'?1.1-.25*x:a=='sing'?1.12:a=='under'?.82:a=='accent'?(t%pc.bar<.02?1.2:.97):1};
   PL.forEach((p,j)=>{if(!here[j])return;const asked=t=>mine.find(o=>o.who.includes(j)&&t>=o.b&&t<o.e)?.kind,mineOwn=t=>asked(t)=='own';let part=arrs[k][j];if(mine.some(o=>o.kind=='own'&&o.who[0]==j))part=[...part.filter(x=>!mineOwn(x.t)),...way(p,pc,k,part).filter(x=>mineOwn(x.t))].sort((a,b)=>a.t-b.t);
    const own=p.own?.[1],W=own?{...Z,...own}:Z,bend_=own?tune(REG.some(r=>r[3]&&own[r[0]])?own:Z):bend,both_=t=>own?.swing||asked(t)=='swing'?lop(swing(t,Math.max(Z.swing,own?.swing||.6))):both(t);
    part=groove(part,j,W,k,cyc,pc.len,g.length==3);
-   part.forEach((x,q)=>{const ask=asked(x.t);if(ask=='fewer'&&Math.abs(x.t-Math.round(x.t))>.05)return;if(ask=='crisp')x={...x,d:x.d*.45};if(ask=='long'&&part[q+1])x={...x,d:Math.max(x.d,Math.min(4,part[q+1].t-x.t))};if(ask=='up'||ask=='down')x={...x,n:x.n+(ask=='up'?12:-12)};if(x.k=='drop'||(j==3&&walk(x.t)))return;const r=z=>hash(j,q,k,z),o={pz:st<2&&i==0};let n=bend_(x.n),t=x.t+(W.nam?W.nam*.03/s:0),v=j==lead[k]?1.15:.97;if(ask=='slide')o.gl=-1.5;if((j==3||own?.lat)&&t>=.25&&r(20)<W.lat*.7)t-=.25;
+   part.forEach((x,q)=>{const ask=asked(x.t);if(ask=='fewer'&&Math.abs(x.t-Math.round(x.t))>.05)return;if(ask=='crisp')x={...x,d:x.d*.45};if(ask=='long'&&part[q+1])x={...x,d:Math.max(x.d,Math.min(4,part[q+1].t-x.t))};if(ask=='up'||ask=='down')x={...x,n:x.n+(ask=='up'?12:-12)};if(x.k=='drop'||(j==3&&walk(x.t)))return;const r=z=>hash(j,q,k,z),o={pz:st<2&&i==0};let n=bend_(x.n),t=x.t+(W.nam?W.nam*.03/s:0),v=(j==lead[k]?1.2:.93)*(pc.mellow?.[p.id]||1)*stress(x.t)*shade(ask,x.t);if(ask=='slide')o.gl=-1.5;if((j==3||own?.lat)&&t>=.25&&r(20)<W.lat*.7)t-=.25;
     if(r(1)<W.avant*.22)return;
     if(r(2)<W.avant*.55)n+=[-12,12,-13,11,23,6][Math.floor(r(3)*6)];
     if(r(4)<W.avant*.3)o.gl=(r(5)-.5)*14;
@@ -326,7 +334,9 @@ const BANK={};let real=true;
 async function gotSound(id){
  const dec=new OfflineAudioContext(1,1,44100),out={};
  try{for(const[k,l]of Object.entries(SND[id]))out[k]=await Promise.all(l.map(async([m,b])=>{const a=await dec.decodeAudioData(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer),x=a.getChannelData(0);
-  let s=0;while(s<x.length&&Math.abs(x[s])<.008)s++;return{m,a,s:Math.max(0,s/a.sampleRate-.002)}}));
+  let s=0;while(s<x.length&&Math.abs(x[s])<.008)s++;/* start where the note really speaks, so notes written together sound together however slowly an instrument starts */
+  const w=a.sampleRate*.01|0,E=[];for(let i=0;i<50&&s+(i+1)*w<x.length;i++){let q=0;for(let z=0;z<w;z++)q+=x[s+i*w+z]**2;E.push(Math.sqrt(q/w))}const top=Math.max(...E),on=E.findIndex(v=>v>=.45*top)*.01;
+  return{m,a,s:Math.max(0,s/a.sampleRate-.002+Math.max(0,on-.015))}}));
  BANK[id]=out;delete SND[id]}catch(e){console.warn('Using the synth for '+id,e)}sayReal()}
 function sayReal(){const n=Object.keys(BANK);$('#real').textContent=real?'Sound: recorded':'Sound: synth';$('#real').setAttribute('aria-pressed',real);
  $('#realnote').textContent=!real?'All twelve players are synthesized.':n.length==12?'All twelve players are recorded.':n.length?`Recorded so far: ${n.map(x=>x.toLowerCase()).sort().join(', ')}. The rest are synthesized.`:'Recordings are loading. The synth plays until then.'}
@@ -335,9 +345,9 @@ function reach(n,id,B){if(id=='Violin'||id=='Cello'||id=='Horn')return n;const m
 function sample(e,at,p,d){
  const B=BANK[p.id],kind=B.hit?'hit':e.pz&&B.pz?'pz':d<.24?'sp':'sus',n=reach(e.n,p.id,B),z=B[kind].reduce((a,b)=>Math.abs(b.m-n)<Math.abs(a.m-n)?b:a),gl=kind=='hit'?0:e.gl;
  const g=AC.createGain(),l=AC.createBiquadFilter(),pan=AC.createStereoPanner(),q=2**((n-z.m)/12);
- l.type='lowpass';l.frequency.value=p.id=='Horn'?900+5200*e.v*e.v:2500+9500*e.v; /* softer notes are darker */
+ l.type='lowpass';l.frequency.value=p.id=='Horn'?900+5200*e.v*e.v:(2500+9500*e.v)*(cur.mellow?.[p.id]?.42:p.id=='Clarinet'?.55:1); /* softer notes are darker */
  pan.pan.value=(p.w[0]-720)/900;const vol=LOUD[p.id]*e.v,ring=kind=='hit'?(d<.24?.5:2):kind=='pz'?.7:kind=='sp'?Math.max(d,.16):d,rel=kind=='sus'?.14:.1;
- g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+(kind=='sus'?.02:.003));g.gain.setValueAtTime(vol,at+Math.max(.021,ring-.02));g.gain.linearRampToValueAtTime(0,at+Math.max(.021,ring-.02)+rel);
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+(kind=='sus'?.02:kind=='hit'?.003:.007));g.gain.setValueAtTime(vol,at+Math.max(.021,ring-.02));g.gain.linearRampToValueAtTime(0,at+Math.max(.021,ring-.02)+rel);
  l.connect(g);g.connect(pan);pan.connect(master);
  /* a held note longer than its recording crossfades back into the steady part, as often as needed */
  const end=at+ring+rel+.05,X=Math.min(.4,1/q); /* shorter when sped up, so each repeat moves forward */

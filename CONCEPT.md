@@ -19,10 +19,10 @@ in the user's chat with a friend.
 
 - A website, with about half its visitors expected on phones.
 - Musical rules plus personality, not a generative AI model.
-- Players play the written notes until the conductor asks for something, a visitor urges
-  them, or a style slider moves.
-- The conductor has attitude, and it is always clear who they are talking to. Their
-  requests change notes and style more than volume.
+- Players play the written notes until a visitor urges them or a style slider moves.
+- The conductor has attitude, and it is always clear who they are talking to. By
+  default they are very traditional: the written notes, well emphasized and impeccably
+  timed. With a style on, their requests change notes and style more than volume.
 - Each player has a personality, a motivation, and a current mood, even at rest. They
   never all sway together.
 - Styles and world sliders matter more than intensity, which runs from -5
@@ -35,6 +35,10 @@ in the user's chat with a friend.
   music stand they could really read.
 - The page is compact: little scrolling.
 - No bar or note views: nobody will look at MIDI sequences.
+- Woodwinds are preferred in general: when choosing who carries a tune, pick them over
+  violins, which can sound harsh. The flute sounds especially nice. The clarinet plays
+  low, because it bites up high.
+- Symphony No. 5: a softer, darker violin, with the flute and clarinet covering some of its line.
 - Toccata: straight time, with swing saved for a few key moments. Less is more.
 - Gymnopédie: opens the page; woodwinds play slightly ahead of the beat.
 - Bumblebee: mellow; starts with one or two players and builds in number and speed, led

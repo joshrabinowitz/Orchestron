@@ -25,7 +25,7 @@ for name,path in SCORES.items():
         with zipfile.ZipFile(got) as z:data=z.read(next(n for n in z.namelist() if os.path.basename(n)==name+'.mid'))
         open(M+name+'.mid','wb').write(data)
 ORD='Violin Viola Cello Bass Flute Oboe Clarinet Bassoon Horn Trumpet Trombone Timpani'.split()
-REG=dict(zip(ORD,[76,62,50,36,82,74,67,48,58,68,50,45]));LO=dict(zip(ORD,[55,48,36,28,60,58,50,34,41,54,40,38]));HI=dict(zip(ORD,[100,84,76,60,98,91,91,72,77,84,71,57]))
+REG=dict(zip(ORD,[76,62,50,36,82,74,67,48,58,68,50,45]));LO=dict(zip(ORD,[55,48,36,28,60,58,46,34,41,54,40,38]));HI=dict(zip(ORD,[100,84,76,60,98,91,79,72,77,84,71,57]))
 def tr(f,a,b,off=0):
     return [[(s-a+off,d,n) for s,d,n,v in t[2] if a-1e-6<=s<b-1e-6] for t in load(M+f+'.mid')[0]]
 def top(v,hi=True):
@@ -49,7 +49,7 @@ def roots(voices,L,w):
         best=max(((h[r]*1.2+max(h[(r+q)%12]*1.0 for q in[t])+h[(r+7)%12]*.8+h[(r+10)%12]*.3+(.35*sum(h) if r==low%12 else 0),r,t) for r in range(12) for t in(3,4)))
         last=(best[1],best[2]);out.append(last)
     return out
-def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,harm,w,mel,swing=None,early=0,rush=None):
+def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,harm,w,mel,swing=None,early=0,rush=None,mellow=None):
     assert arc[-1][0]==L and L%seg==0,id
     rt=roots(harm,L,w);P=[];lone={}
     def chord(ks,oct,gap=1):
@@ -69,6 +69,7 @@ def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,har
         elif isinstance(v,tuple):v=chord(v,{'Horn':53,'Trombone':46,'Trumpet':62,'Viola':57,'Clarinet':60,'Oboe':67}[p])
         if sh=='auto' and v:
             av=sum(x[2] for x in v)/len(v);sh=12*round((REG[p]-av)/12)
+        if p=='Clarinet' and v and sorted(x[2] for x in v)[len(v)//2]+(sh or 0)>65:sh=(sh or 0)-12 # a low, mellow clarinet: up high it bites
         o=set();groups={}
         for s,d,n in v:
             if s<L-1e-6:groups.setdefault(int(s/seg+1e-6),[]).append((s,d,n+(sh or 0)))
@@ -87,6 +88,7 @@ def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,har
     o=dict(id=id,title=title,by=by,c1=c1,c2=c2,u=u,acc=acc,bar=bar,len=seg,segs=round(L/seg),ton=ton,minor=minor,pair=pair,arc=[[b,p,*(r+[.6,1][len(r):])] for b,p,*r in arc],w=w,roots=[x for r in rt for x in r],mel=m,parts=P)
     if swing:o['swing']=swing # built-in lilt for key passages: (first beat, last beat, 0 to 1 on the scale of the Swing slider)
     if early:o['early']=early # seconds the woodwinds play ahead of the beat
+    if mellow:o['mellow']=mellow # players to soften: loudness, 0 to 1; they also sound darker and are never brought forward
     if rush:o['rush']=rush # speed at the start and at the end, rising a little each section
     open(f'{OUT}/{id}.js','w').write(f'/* {title}, {by}. {credit} */\n(window.SONGS=window.SONGS||[])[{i}]={json.dumps(o,ensure_ascii=False,separators=(",",":"))};\n')
     print(id.ljust(10),'segments wider than range:',{k:v for k,v in lone.items() if v},'jumps',sum(1 for t,x in P for a in range(3,len(x),3) if x[a] and abs(x[a+1]-x[a-2])>16),'segs',o['segs'],'~%ds'%(L*u/(1+(max(acc,1.15)-1)*.5)),'melody',len(mel),'| notes',' '.join(f'{p[:4]}:{len(x[1])//3}/t{x[0]}' for p,x in zip(ORD,P)),'|',''.join('C C# D Eb E F F# G Ab A Bb B'.split()[a]+('m ' if b==3 else ' ') for a,b in rt[:10]))
@@ -116,7 +118,11 @@ def lead(v):
             k=round(s*48)
             if k not in o or n>o[k][2]:o[k]=(s,d,n)
     return [o[k] for k in sorted(o)]
-song(3,'fifth','Symphony No. 5','Ludwig van Beethoven, 1808','Begins with a knock','Ends with the door down',.33,1.15,2,8,1016,0,1,1,[(48,.8,0),(118,.9,.7),(186,.55,.8),(248,1,.5),(340,.9,.8),(390,.7),(456,.3,.3),(496,1,.9),(536,.8,0),(606,.9,.7),(676,.6,.8),(748,1,.5),(830,.95),(940,1),(1016,1,1)],CC%MU+'BeethovenLv/O67/Symphony5_1/ (CC0), full orchestral score. The trombone borrows the second violin part.',o5(t),t,2,lead([t[7]]))
+def cover(own,other,n=8): # where a player rests for a whole section, they take another's line
+    busy={int(q/n) for s,d,_ in own for q in(s,s+d-.01)}
+    return own+[x for x in top(other) if int(x[0]/n) not in busy]
+p5=o5(t);p5['Clarinet']=(cover(t[2],t[7]),0,0);p5['Flute']=(cover(t[0],t[7]),0,0)
+song(3,'fifth','Symphony No. 5','Ludwig van Beethoven, 1808','Begins with a knock','Ends with the door down',.33,1.15,2,8,1016,0,1,1,[(48,.8,0),(118,.9,.7),(186,.55,.8),(248,1,.5),(340,.9,.8),(390,.7),(456,.3,.3),(496,1,.9),(536,.8,0),(606,.9,.7),(676,.6,.8),(748,1,.5),(830,.95),(940,1),(1016,1,1)],CC%MU+'BeethovenLv/O67/Symphony5_1/ (CC0), full orchestral score. The trombone borrows the second violin part; the flute and clarinet cover the first violin where they would rest.',p5,t,2,lead([t[7]]),mellow={'Violin':.6})
 # 5 Moonlight
 a,b=tr('moonlight1',0,280);ar=[x for x in a if x[1]<.34 and abs(x[0]*3-round(x[0]*3))<.02];m=[x for x in a if x not in ar];bl=top(b,False)
 song(4,'moonlight','Moonlight Sonata','Ludwig van Beethoven, 1801','Begins underwater','Ends just at the surface',1.0,1.0,4,8,280,1,1,1,[(20,.3),(60,.5),(92,.6),(112,.75),(148,1,.5),(168,.4),(216,.65),(240,.55),(280,.35,.2)],CC%MU+'BeethovenLv/O27/moonlight/ by Stewart Holmes, orchestrated for twelve players. This file is licensed CC BY-SA 4.0.',
@@ -124,7 +130,7 @@ song(4,'moonlight','Moonlight Sonata','Ludwig van Beethoven, 1801','Begins under
 # 6 Gymnopedie
 a,b=tr('gym',0,144);ch=[x for x in a if abs(x[0]%3-1)<.01 and x[1]==2];m=[x for x in a if x not in ch]
 song(5,'gymnopedie','Gymnopédie No. 1','Erik Satie, 1888','Begins without hurrying','Ends without arriving',.86,1.0,3,12,144,2,0,1,[(12,.35),(39,.6),(63,.55),(84,.75),(120,1),(144,.4,.2)],CC%MU+'SatieE/gymnopedie_1/ (CC0), a piano score orchestrated for twelve players.',
- {'Viola':(top(ch),0,0),'Clarinet':(top(rest(ch)),0,0),'Horn':(top(ch,False),0,0),'Bass':(b,0,A),'Cello':(b,0,A),'Oboe':(top(m),0,0),'Flute':(top(m),2,0),'Violin':(top(m),4,0),'Bassoon':(top(ch,False),4,0),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':(b,6,A)},[a,b],3,[(s-12,d,n) for s,d,n in m],early=.07)
+ {'Viola':(top(ch),0,0),'Clarinet':(top(rest(ch)),0,0),'Horn':(top(ch,False),0,0),'Bass':(b,0,A),'Cello':(b,0,A),'Oboe':(top(m),0,0),'Flute':(top(m),2,0),'Violin':(top(m),4,0),'Bassoon':(top(ch,False),4,0),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':(b,6,A)},[a,b],3,[(s-12,d,n) for s,d,n in m],early=.03)
 # 7 Nachtmusik: string parts, winds doubling
 q=tr('nacht1',0,768)
 def quart(q,hvy):return {'Violin':(q[0],0,0),'Clarinet':(top(q[1]),0,0),'Viola':(q[2],0,0),'Cello':(q[3],0,0),'Bass':(top(q[3],False),0,-12),'Oboe':(top(q[1]),2,0),'Flute':(top(q[0]),4,0),'Bassoon':(top(q[3]),3,0),'Horn':((0,2) if hvy else top(q[2]),3,0),'Trombone':(top(q[2]),5,-12),'Trumpet':((0,2),6,0),'Timpani':('timp',5,0)}
