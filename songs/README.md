@@ -7,7 +7,7 @@ The arrangements for sixteen players were made by an AI, Claude, as rules in `to
 - **Fifth and Seventh:** the second violin part (viola), the lower cello and bassoon notes (cello), and the lower flute notes (flute, which also covers second violin in the Fifth).
 - **Other pieces:** inner lines, doubled lines, or simple harmony we added.
 
-The soprano and baritone parts in `air.js`, `moonlight.js`, `gymnopedie.js`, and `seventh.js` are also Claude's: phrases borrowed from the score, and long harmony notes chosen by hand. None of these pieces was written for voices.
+The baritone part in `air.js`, `moonlight.js`, `gymnopedie.js`, and `seventh.js` is also Claude's: phrases borrowed from the score, and long harmony notes chosen by hand. None of these pieces was written for voices.
 
 The celesta leads `sugarplum.js`, as Tchaikovsky wrote it. Its few notes in `elise.js`, `moonlight.js`, and `gymnopedie.js` are the melody an octave higher, added by Claude.
 

@@ -47,18 +47,17 @@ in the user's chat with a friend.
 - Each piece has its own arc, which decides who plays when, and its own intensity presets.
 - Sixteen players: thirteen instruments, with a second viola, cello, and flute. A second is
   a full character with their own part, not a copy.
-- Two singers, a soprano and a baritone, sing pure notes with no words. They sing only in the
-  slow, lyrical pieces (Air, Moonlight, Gymnopédie, Seventh) and only at featured moments:
-  long harmony notes in quiet passages, the melody at the peaks. Judicious, never mechanical,
-  so their parts are written by hand. They are silent below intensity -2.
+- One singer, a baritone, sings pure notes with no words. He sings only in the slow, lyrical pieces (Air, Moonlight,
+  Gymnopédie, Seventh) and only at featured moments, except with the Vocal conductor: judicious, never mechanical, so
+  his part is written by hand. He is silent below intensity -2. The user removed the soprano because she didn't sound good.
 - The celesta leads the Sugar Plum Fairy and visits Für Elise, Moonlight, and Gymnopédie for a few notes, like
-  the singers. Elsewhere it rests.
+  the singer. Elsewhere it rests.
 - Visitors choose the conductor: Traditional (the default), Minimal, Romantic, Lively, or Vocal. They differ in tempo,
   volume, note lengths, preferred players, requests, gestures, and looks. All are kind, calm, and specific, and
   any may change the pitch or timing of written notes. So far they
   only move borrowed lines by octaves, for a lead or a stand-in; Minimal leaves notes out: few players, sparse harmony.
-  Vocal favors the human voice: a singer's long notes float above the tune in every piece.
-- Singers only ever sing long, held, single notes, whatever the conductor, style, or piece.
+  Vocal favors the human voice: the singer's long notes float around the tune in every piece.
+- He only ever sings long, held, single notes, whatever the conductor, style, or piece.
 - Visitors control the pace, mostly to slow it down. Für Elise, Eine kleine Nachtmusik, and
   the Sugar Plum Fairy are unhurried by default.
 - Pieces never end early unless the listener chooses to.

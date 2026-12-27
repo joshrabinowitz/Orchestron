@@ -15,10 +15,10 @@ whose recordings are also CC0 1.0. We used twelve notes, from a
 
 ## Voices
 
-`soprano.js` and `baritone.js` are from [VocalSet](https://doi.org/10.5281/zenodo.1193957) by Julia Wilkins,
+`baritone.js` is from [VocalSet](https://doi.org/10.5281/zenodo.1193957) by Julia Wilkins,
 Prem Seetharaman, Alison Wahl, and Bryan Pardo (2018), licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The credit must stay.
 
-Each is one singer (`female5` and `male8`) on five notes, singing "oo" without vibrato. We cut out the
+It is one singer (`male8`) on five notes, singing "oo" without vibrato. We cut out the
 steady part of each note, evened its loudness, extended it to 7 seconds by overlapping pieces of itself, and
 compressed it. "Baritone" is our label, from the notes he sings.

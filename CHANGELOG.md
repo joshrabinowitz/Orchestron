@@ -5,7 +5,8 @@ Versions before 0.2.7 were filled in later, from the commit history.
 
 ## Unreleased
 
-- The singers only sing long, held, single notes. With Vocal, these float above the tune, which the instruments now carry.
+- The soprano is gone. The baritone is now the only singer.
+- He only sings long, held, single notes. With Vocal, these float around the tune, which the instruments now carry.
 - When a player who shares the tune sits out, someone takes all of the missing part.
 - Several players can lead at once. All are favored, and each has their own line.
 - At intensity -5, a lead you choose plays the melody.

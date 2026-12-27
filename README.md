@@ -1,10 +1,10 @@
 # Orrrchestra
 
-An art piece: sixteen AI players, two singers, and a conductor you choose perform eleven classical pieces in your browser.
+An art piece: sixteen AI players, a singer, and a conductor you choose perform eleven classical pieces in your browser.
 
 **See and hear it:** [joshrabinowitz.github.io/Orchestron](https://joshrabinowitz.github.io/Orchestron/)
 
-[![The orchestra pit, with sixteen players, two singers, a conductor, and the play bar](docs/screenshot.png)](https://joshrabinowitz.github.io/Orchestron/)
+[![The orchestra pit, with sixteen players, a singer, a conductor, and the play bar](docs/screenshot.png)](https://joshrabinowitz.github.io/Orchestron/)
 
 ## What it does
 
@@ -12,8 +12,8 @@ The players start by playing what is written. Move a style slider and they chang
 
 - **Players:** each looks and dances like their instrument, moves their hands as the notes would really be played (strings, fingerings, valves, slide, bow, and sticks), and has a motivation and changing moods, shown under their name. Tap one to have them sit out, again to make them a lead (as many as you like, each with their own line), and once more to bring them back.
 - **Conductor:** turns to a player, points, and says exactly what they want, always calmly and kindly: "Grow louder over 2 bars, toward the high G." By default they are traditional: phrasing, balance, and emphasis, with every note as written. Move a style slider and they ask for more, like fewer notes or swing. Tap to change the pace.
-- **Choice of conductor:** Traditional, Minimal, Romantic, Lively, or Vocal, whose singers hold long notes above the tune in every piece. Each has their own tempo, swells, note lengths, favorite instruments, gestures, and way of asking. Players keep to the written notes, though Minimal leaves many out, and a lead or a stand-in may borrow the tune in their own range.
-- **Singers:** a soprano (a rose) and a baritone (a lion) sing long, held notes without words, at chosen moments in the four slow, lyrical pieces, or in every piece with the Vocal conductor. They sit until they are cued, then stand.
+- **Choice of conductor:** Traditional, Minimal, Romantic, Lively, or Vocal, whose singer holds long notes around the tune in every piece. Each has their own tempo, swells, note lengths, favorite instruments, gestures, and way of asking. Players keep to the written notes, though Minimal leaves many out, and a lead or a stand-in may borrow the tune in their own range.
+- **Singer:** a baritone (a lion) sings long, held notes without words, at chosen moments in the four slow, lyrical pieces, or in every piece with the Vocal conductor. He sits until he is cued, then stands.
 - **Pace:** slow the music to half speed, or speed it up by a quarter. The pitch stays the same.
 - **Intensity:** runs from -5 to 5 and starts at 0. Draw on the bars, or pick a shape made for the piece: higher is louder, faster, and fuller. At -5 only the melody and one sparse accompaniment are left.
 - **Room:** move the players to a studio, chamber room, recital hall, concert hall, cathedral, or outdoors. Set the echo, your seat, and the tone, or add applause and an old-record sound.

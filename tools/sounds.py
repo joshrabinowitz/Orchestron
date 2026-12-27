@@ -3,7 +3,7 @@
 Run on a Mac (it uses afconvert): python3 tools/sounds.py [output folder, default sounds/] [instruments, default all]
 
 To add an instrument, add its recordings to L below, then its volume to LOUD in index.html.
-The two singers are cut from longer recordings: see VOICES.
+The singer is cut from longer recordings: see VOICES.
 Resolve any line marked <<<CHECK: the measured pitch disagrees with the file's label.
 """
 import sys,os,io,json,subprocess,urllib.parse,urllib.request,zipfile,random,statistics,wave,array,math,base64,re
@@ -78,10 +78,9 @@ def finish(x,kind,b,ins,name,midi,dc):
     w2=f'{S}/work/{b}_t.wav';f=wave.open(w2,'wb');f.setnchannels(1);f.setsampwidth(2);f.setframerate(44100);f.writeframes(x.tobytes());f.close()
     m4=f'{S}/work/{b}.m4a';subprocess.run(['afconvert','-f','m4af','-d','aac','-b','72000',w2,m4],check=True)
     return ins,kind,name,midi,dc,base64.b64encode(open(m4,'rb').read()).decode()
-# The singers: one VocalSet singer each, on a plain "oo" without vibrato. [file, start and end of the steady part, in seconds]
+# The singer, from VocalSet, on a plain "oo" without vibrato. [file, start and end of the steady part, in seconds]
 VOCALSET='https://zenodo.org/api/records/1193957/files/VocalSet.zip/content'
-VOICES={'Soprano':('female5','f5',[('arpeggios',.5,1.34),('arpeggios',1.46,2.3),('arpeggios',2.42,3.32),('long',6.5,10.2),('long',12.43,14.65)]),
- 'Baritone':('male8','m8',[('long',.5,2.72),('arpeggios',4.52,5.36),('arpeggios',2.12,2.78),('long',3.26,5.84),('long',6.2,8.47)])}
+VOICES={'Baritone':('male8','m8',[('long',.5,2.72),('arpeggios',4.52,5.36),('arpeggios',2.12,2.78),('long',3.26,5.84),('long',6.2,8.47)])}
 class Remote(io.RawIOBase): # read a few files from the 2 GB zip without downloading it all
     def __init__(s):
         with urllib.request.urlopen(urllib.request.Request(VOCALSET,headers={'Range':'bytes=0-0'}),timeout=60) as r:s.url=r.geturl();s.n=int(r.headers['Content-Range'].split('/')[1])
