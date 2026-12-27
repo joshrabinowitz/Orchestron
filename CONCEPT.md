@@ -37,6 +37,7 @@ This file holds the idea and the user's current decisions. Past versions: `CHANG
 
 ## The singer
 
+- Use human voices only at notes where they are especially ear-pleasing with the music. This holds for every piece and conductor.
 - One baritone, singing pure notes with no words. Only long, held, single notes, whatever the conductor, style, or piece.
 - He sings in the slow, lyrical pieces (Air, Moonlight, Gymnopédie, Seventh, Evening Waltz), only at featured moments. Judicious, never
   mechanical, so that part is written by hand. He is silent there below intensity -2.
