@@ -42,5 +42,4 @@ The code is under the MIT License: see `LICENSE`. These parts have their own ter
 
 - Concept, decisions, and what's not built yet: `CONCEPT.md`
 - What changed in each version: `CHANGELOG.md`
-- Design docs and plans, as written at the time: `docs/superpowers/`
 - Instructions for coding agents: `AGENTS.md`

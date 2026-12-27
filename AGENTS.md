@@ -21,30 +21,32 @@ Instructions from the user and this file take precedence over skills.
 - Put the recommended option first and say why in a few words. Two to four options is usually enough.
 - Don't ask about small things with an obvious answer: pick one and say so.
 
-## Designing a major feature
+## Designing before building
 
-1. `superpowers:brainstorming`: work out what the feature is and why,
-   compare approaches, and write the design doc.
-2. The user approves the design doc.
-3. `superpowers:writing-plans`: turn the approved design into a plan.
+No design docs or written plans, but don't skip the thinking. Before building anything a visitor would notice, do a short
+design step in the chat:
 
-No feature code or dependencies until the design doc is approved.
-Throwaway spikes are fine if the user agrees to them; label them as throwaway.
+1. Look at how the page does it now, and what the change would touch.
+2. Say back what you understood, in a sentence or two, and anything that conflicts with `CONCEPT.md`.
+3. Offer two or three real ways to do it, as numbered options, the recommended one first. For looks or layout, show a
+   sketch, mockup, or picture rather than describing it.
+4. Wait for the user to pick. Then build, and record the decision in `CONCEPT.md`.
+
+Skip it for fixes, wording, small adjustments, or when the user has already said exactly what they want or told you to choose.
+For a big feature, use `superpowers:brainstorming` for the conversation, but leave out its design doc and the plan that follows.
 
 ## Building
 
 - Isolate the work: `superpowers:using-git-worktrees`
-- Execute the plan: `superpowers:subagent-driven-development` or
-  `superpowers:executing-plans` (the user chooses)
-- No test-driven development, even where a skill or plan template calls for it.
+- No test-driven development, even where a skill calls for it.
   Check changes by running the page and listening.
 - Hit a bug or failing test: `superpowers:systematic-debugging`
 - Before saying something works: `superpowers:verification-before-completion`
 - Before merging: `superpowers:requesting-code-review`, kept light. This is a toy: look only for what a visitor would notice.
 - Wrap up a branch: `superpowers:finishing-a-development-branch`
 
-If the build shows the design is wrong, stop and revise the design doc with the
-user rather than quietly diverging from it.
+If the build shows the design is wrong, stop and rethink it with the user rather than quietly
+diverging from it.
 
 ## Where things go
 
@@ -58,8 +60,6 @@ user rather than quietly diverging from it.
 - What changed in each semantic version: `CHANGELOG.md` (see Versions)
 - Why the Chrome rules exist, and how to clean up: `docs/chrome-testing.md`
 - README image: `docs/screenshot.png` (retake it after a big visual change)
-- Design docs: `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
-- Plans: `docs/superpowers/plans/YYYY-MM-DD-<topic>.md`
 
 ## Tech stack and commands
 

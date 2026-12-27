@@ -24,3 +24,11 @@ The celesta leads `sugarplum.js`, as Tchaikovsky wrote it. Its few notes in `eli
 | `bumblebee.js` | Melody entered by hand | Public domain melody | Accompaniment and form are Claude's |
 | `sugarplum.js` | [Piano four hands arrangement by E. Langer](https://archive.org/details/suiteforfullorch00tcha) (New York: G. Schirmer, 1918), entered by hand in `tools/sugarplum.py` | Public domain | Orchestrated by Claude, not from Tchaikovsky's full score |
 | `seventh.js` | [Mutopia: Symphony No. 7, 2nd movement](https://www.mutopiaproject.org/ftp/BeethovenLv/O92/Symphony7_2/) | CC0 | Full score; trombone plays second violin |
+
+## How the Sugar Plum Fairy was checked
+
+`tools/sugarplum.py` holds all 52 bars, entered by hand from the Schirmer scan. Run it to check the bar lengths.
+
+- Compared with an [independent MIDI file](https://tedmuller.us/Piano/SugarPlumFairy.htm): 830 of 867 note positions match. Every
+  disputed bar was checked again in the scan, and ours follows the print. That file states no license, so nothing was copied.
+- Not used: Daniel Rosen's LilyPond score on IMSLP, reported as CC BY-NC-SA.
