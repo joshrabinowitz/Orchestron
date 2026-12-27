@@ -107,5 +107,6 @@ It has 4 cores and 8 GB, and one test Chrome can use more than a core and about 
 
 - Use only music and recordings we may publish, and credit them in the folder's
   README. `songs/moonlight.js` and `songs/air.js` must stay CC BY-SA 4.0.
+- The code is MIT (`LICENSE`). Music, recordings, and fonts keep their own licenses, listed in `README.md`.
 - Keep the VocalSet credit (CC BY 4.0) in the page footer, `sounds/README.md`, and `sounds/baritone.js`.
 - Label made-up content as made up.

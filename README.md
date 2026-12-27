@@ -32,6 +32,14 @@ The notes come from free editions, mostly by the [Mutopia Project](https://www.m
 
 The world styles are sketches, not the real traditions.
 
+## License
+
+The code is under the MIT License: see `LICENSE`. These parts have their own terms:
+
+- Music: `songs/README.md`. `songs/moonlight.js` and `songs/air.js` are CC BY-SA 4.0.
+- Recordings: `sounds/README.md`. The instruments are CC0, and `sounds/baritone.js` is CC BY 4.0.
+- Fonts inside `index.html`: Alegreya Sans and Jost, both under the SIL Open Font License 1.1.
+
 ## Project notes
 
 - Concept, decisions, and what's not built yet: `CONCEPT.md`
