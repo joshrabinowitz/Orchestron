@@ -42,4 +42,4 @@ File: `index.html`
 ## 4. Finish
 
 - [x] Update `README.md` and `CONTEXT1.md`; review the whole diff
-- [ ] The user listens before anything is merged or pushed
+- [x] The user approves publishing

@@ -275,7 +275,7 @@ function sample(e,at,p,d){
  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+(kind=='sus'?.02:.003));g.gain.setValueAtTime(vol,at+Math.max(.021,ring-.02));g.gain.linearRampToValueAtTime(0,at+Math.max(.021,ring-.02)+rel);
  l.connect(g);g.connect(pan);pan.connect(master);
  /* a held note longer than its recording crossfades back into the steady part, as often as needed */
- const end=at+ring+rel+.05,X=.4;
+ const end=at+ring+rel+.05,X=Math.min(.4,1/q); /* shorter when sped up, so each repeat moves forward */
  for(let t=at,from=z.s;;){const o=AC.createBufferSource(),x=AC.createGain(),out=t+(z.a.duration-.3-from)/q,more=kind=='sus'&&out<end;
   o.buffer=z.a;o.playbackRate.setValueAtTime(q,t);if(gl&&t==at){o.playbackRate.setValueAtTime(q*2**(gl/12),t);o.playbackRate.exponentialRampToValueAtTime(q,t+Math.min(.18,d*.6))}
   if(t>at){x.gain.setValueAtTime(0,t);x.gain.linearRampToValueAtTime(1,t+X)}
