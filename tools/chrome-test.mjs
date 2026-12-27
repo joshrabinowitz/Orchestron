@@ -1,4 +1,4 @@
-/* Runs one check of the page in headless Chrome, and always closes it. Why: CHROME-OVERLOAD.md
+/* Runs one check of the page in headless Chrome, and always closes it. Why: docs/chrome-testing.md
    node tools/chrome-test.mjs <index.html or URL> <check.mjs> [--still]
    The check exports: default async ({ev, send, sleep, errs}) => {...}; ev runs JavaScript in the page.
    --still: don't animate the page. Use it for any check that doesn't look at the drawing. */

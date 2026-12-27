@@ -31,8 +31,7 @@ conductor noticing the player.
 Changed by the user after v0.2.8: singers only sing long, held, single notes, with every conductor, and the soprano is removed.
 
 In every piece the baritone holds long notes, about two to six seconds each, around the tune. He rests every other phrase, except
-at the peaks. The notes come from the tune, choosing
-long ones that fit the harmony. The instruments carry the tune itself, over a smaller, softer, joined-up orchestra. The other
+at the peaks. The notes come from the tune, choosing long ones that fit the harmony. The instruments carry the tune itself, over a smaller, softer, joined-up orchestra. The other
 conductors keep him to featured moments in four slow pieces.
 
 ## Approaches

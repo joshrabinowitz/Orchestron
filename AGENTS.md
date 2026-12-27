@@ -3,8 +3,7 @@
 Orrrchestra is a website: sixteen AI players, a singer, and a conductor perform classical
 pieces. It is an art piece. Concept and decisions: `CONCEPT.md`
 
-Current phase: build. The site is live at https://joshrabinowitz.github.io/Orchestron/
-(update this line when the phase changes)
+The site is live at https://joshrabinowitz.github.io/Orchestron/, and still being built.
 
 ## Superpowers
 
@@ -57,6 +56,7 @@ user rather than quietly diverging from it.
 - Concept and the user's decisions: `CONCEPT.md`. Replace outdated decisions; don't
   keep a diary.
 - What changed in each semantic version: `CHANGELOG.md` (see Versions)
+- Why the Chrome rules exist, and how to clean up: `docs/chrome-testing.md`
 - README image: `docs/screenshot.png` (retake it after a big visual change)
 - Design docs: `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
 - Plans: `docs/superpowers/plans/YYYY-MM-DD-<topic>.md`
@@ -76,7 +76,7 @@ user rather than quietly diverging from it.
 
 ## Testing in Chrome without overloading this Mac
 
-It has 4 cores and 8 GB, and one test Chrome can use more than a core and about 1.4 GB. Details: `CHROME-OVERLOAD.md`
+It has 4 cores and 8 GB, and one test Chrome can use more than a core and about 1.4 GB. Details: `docs/chrome-testing.md`
 
 - Start test Chromes only with `node tools/chrome-test.mjs <page> <check.mjs>`. Never launch Chrome directly.
 - At most two at once, counting other sessions and subagents. Run heavy checks (many builds of the music) one at a time.
@@ -98,7 +98,7 @@ It has 4 cores and 8 GB, and one test Chrome can use more than a core and about 
 - Raise the middle number only for a major change, and reset the third to 0. If unsure,
   it isn't major.
 - The first number stays 0 until the user calls the piece finished.
-- Keep a `CHANGELOG.md` (create it if it's missing), with one section per semantic version, newest first.
+- Keep `CHANGELOG.md`, with one section per semantic version, newest first.
   Add each change a visitor would see or hear under "Unreleased", in plain words, in the same commit as the
   change. When publishing, rename that heading to the new version and date.
 - Commit and PR titles: put the version before the slug, like `Add chairs v0.1.0 (slug)`.
