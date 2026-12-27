@@ -5,6 +5,9 @@ Versions before 0.2.7 were filled in later, from the commit history.
 
 ## Unreleased
 
+- When a piece ends, the conductor bows and walks off, and the next conductor walks on and starts the next piece in the list.
+  Press pause to stay where you are.
+- The applause is gone.
 - The soprano is gone. The baritone is now the only singer.
 - He only sings long, held, single notes. With Vocal, these float around the tune, which the instruments now carry.
 - When a player who shares the tune sits out, someone takes all of the missing part.

@@ -16,7 +16,7 @@ The players start by playing what is written. Move a style slider and they chang
 - **Singer:** a baritone (a lion) sings long, held notes without words, at chosen moments in the four slow, lyrical pieces, or in every piece with the Vocal conductor. He sits until he is cued, then stands.
 - **Pace:** slow the music to half speed, or speed it up by a quarter. The pitch stays the same.
 - **Intensity:** runs from -5 to 5 and starts at 0. Draw on the bars, or pick a shape made for the piece: higher is louder, faster, and fuller. At -5 only the melody and one sparse accompaniment are left.
-- **Room:** move the players to a studio, chamber room, recital hall, concert hall, cathedral, or outdoors. Set the echo, your seat, and the tone, or add applause and an old-record sound.
+- **Room:** move the players to a studio, chamber room, recital hall, concert hall, cathedral, or outdoors. Set the echo, your seat, and the tone, or add an old-record sound.
 - **Style:** mix in jazz, swing, avant-garde, or rhythms and scales from twelve world regions.
 - **Zoom:** see the whole pit or one player.
 - **Pieces:** choose from eleven at the top of the page, from Bach to Rimsky-Korsakov, oldest first.

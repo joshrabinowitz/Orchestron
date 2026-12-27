@@ -60,6 +60,7 @@ in the user's chat with a friend.
 - He only ever sings long, held, single notes, whatever the conductor, style, or piece.
 - Visitors control the pace, mostly to slow it down. Für Elise, Eine kleine Nachtmusik, and
   the Sugar Plum Fairy are unhurried by default.
+- When a piece ends, the conductor bows, and another conductor takes their place and starts the next piece in the list.
 - Pieces never end early unless the listener chooses to.
 - Each player's looks and dance represent their instrument. Everyone has a chair, and a
   music stand they could really read.
