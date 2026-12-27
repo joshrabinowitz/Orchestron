@@ -25,9 +25,11 @@ conductor noticing the player.
 
 ## 2. The Vocal conductor
 
-The two singers carry the tune in every piece, taking turns by phrase and singing together at the peaks. The orchestra is
-smaller, softer, and joined up. In fast passages they sing the main notes, about three a second at most, not every note. At intensity -5
-one voice has the melody. The other conductors keep the singers as they were: featured moments in four slow pieces.
+Changed by the user after v0.2.8: singers only sing long, held, single notes, with every conductor.
+
+In every piece a singer holds long notes, about two to six seconds each, above the tune. They take turns by phrase and sing together at the
+peaks. The notes come from the tune, choosing long ones that fit the harmony. The instruments carry the tune itself, over a smaller,
+softer, joined-up orchestra. The other conductors keep the singers to featured moments in four slow pieces.
 
 ## Approaches
 

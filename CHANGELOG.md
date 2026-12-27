@@ -3,6 +3,14 @@
 What changed in each version of [Orrrchestra](https://joshrabinowitz.github.io/Orchestron/), newest first.
 Versions before 0.2.7 were filled in later, from the commit history.
 
+## Unreleased
+
+- The singers only sing long, held, single notes. With Vocal, these float above the tune, which the instruments now carry.
+- When a player who shares the tune sits out, someone takes all of the missing part.
+- At intensity -5, a lead you choose plays the melody.
+- The timpani keep to two notes at a time when they lead, one for each drum.
+- The conductor speaks to everyone you just clicked, and only if something changed.
+
 ## 0.2.8 (2026-12-27)
 
 - Tap a player to have them sit out, again to make them the lead, and once more to bring them back. If the player with the tune

@@ -54,9 +54,10 @@ in the user's chat with a friend.
   the singers. Elsewhere it rests.
 - Visitors choose the conductor: Traditional (the default), Minimal, Romantic, Lively, or Vocal. They differ in tempo,
   volume, note lengths, preferred players, requests, gestures, and looks. All are kind, calm, and specific, and
-  any may change the pitch or timing of written notes. So far none
-  changes a pitch or when a note starts; Minimal leaves notes out: few players, sparse harmony.
-  Vocal favors the human voice: the singers carry the tune in every piece.
+  any may change the pitch or timing of written notes. So far they
+  only move borrowed lines by octaves, for a lead or a stand-in; Minimal leaves notes out: few players, sparse harmony.
+  Vocal favors the human voice: a singer's long notes float above the tune in every piece.
+- Singers only ever sing long, held, single notes, whatever the conductor, style, or piece.
 - Visitors control the pace, mostly to slow it down. Für Elise, Eine kleine Nachtmusik, and
   the Sugar Plum Fairy are unhurried by default.
 - Pieces never end early unless the listener chooses to.

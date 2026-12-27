@@ -92,7 +92,7 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">Orrrchestra <small id="version">v0.2.8</small></div><nav><a href="#stage">Tonight</a><a href="#leader">Conductor</a><a href="#arc">Intensity</a><a href="#room">Room</a><a href="#style">Style</a></nav></header>
+<header><div class="logo">Orrrchestra <small id="version">v0.2.9</small></div><nav><a href="#stage">Tonight</a><a href="#leader">Conductor</a><a href="#arc">Intensity</a><a href="#room">Room</a><a href="#style">Style</a></nav></header>
 <div class="pieces" id="pieces" role="group" aria-label="Choose a piece"></div>
 <div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Sixteen players, two singers, and a conductor, who decides who performs. Tap a player to have them sit out, tap again to make them the lead, and once more to bring them back. Tap the conductor to change the pace.</p></div>
 </div>
@@ -166,24 +166,39 @@ let PASS=8,arrs=[];
 /* the listener's choices, made by clicking players: who sits out, and who leads (-1: nobody). Kept from piece to piece */
 const off=new Set;let boss=-1;
 const RANGE={Violin:[55,88],Viola:[48,76],Cello:[36,67],Bass:[28,50],Flute:[60,93],Oboe:[58,86],Clarinet:[50,84],Bassoon:[34,65],Horn:[41,72],Trumpet:[54,82],Trombone:[40,68],Timpani:[41,57],Soprano:[60,81],Baritone:[45,65],Celesta:[60,103]};
-/* the tune of section k, moved by octaves into player j's range, one note at a time; s: seconds per beat. Singers sing only its main
-   notes when it is fast. The timpani can't carry a tune, so they play the bass line's rhythm */
-const tuneFor=(pc,k,j,s)=>lineFor(j==11?pc.parts[3].seg[k]:pc.tune[k],j,s);
+/* the tune of section k, moved by octaves into player j's range, one note at a time; s: seconds per beat. Singers hold only its main
+   notes. The timpani can't carry a tune, so they play the bass line's rhythm */
+const tuneFor=(pc,k,j,s)=>{const N=lineFor(j==11?pc.parts[3].seg[k]:pc.tune[k],j,s);return PL[j].voice?held(pc,k,N,s):N};
+/* singers only sing long, held, single notes: from any line, a note every two seconds or more, preferring long notes, strong beats, and notes
+   that fit the harmony for as long as they last. Each is held until the next, or for one breath */
+const HOLD=2,BREATH=6;
+function held(pc,k,N,s){
+ N=[...N].filter(x=>x.k!='drop').sort((a,b)=>a.t-b.t||b.n-a.n);const out=[],L=pc.len;if(!N.length)return out;
+ const fits=(x,d)=>{let q=0,z=0;for(let t=x.t+.01;t<Math.min(L,x.t+d);t+=pc.w/2,z++){const i=Math.max(0,Math.min(pc.roots.length/2-1,Math.floor((k*L+t)/pc.w)));if([0,pc.roots[i*2+1],7].includes(((x.n-pc.roots[i*2])%12+12)%12))q++}return z?q/z:0};
+ const worth=x=>Math.min(3,x.d*s)+2.5*fits(x,HOLD/s)+(x.t%pc.bar<.02?1.2:Math.abs(x.t-Math.round(x.t))<.02?.4:0);
+ for(let from=N[0].t,to=from+1/s;;){const c=N.filter(x=>x.t>=from-.01&&x.t<=to&&(L-x.t)*s>=Math.min(HOLD,L*s*.6));if(!c.length){const y=N.find(x=>x.t>to&&(L-x.t)*s>=HOLD);if(!y)break;from=y.t;to=from+1/s;continue}
+  const x=c.reduce((a,b)=>worth(b)>worth(a)+.001?b:a);out.push({...x});from=x.t+HOLD/s;to=from+1.6/s}
+ if(!out.length)out.push({...N.reduce((a,b)=>worth(b)>worth(a)?b:a)});
+ out.forEach((x,i)=>x.d=Math.min(BREATH/s,(out[i+1]?.t??L)-x.t-.15/s) /* time to breathe */);const long=out.filter(x=>x.d*s>=1.4);long.bare='held';return long}
 function lineFor(from,j,s){
  const p=PL[j],[lo,hi]=RANGE[p.kin],out=[],M=[...from].filter(x=>x.k!='drop').sort((a,b)=>a.t-b.t||b.n-a.n);if(!M.length)return out;
  const miss=o=>M.reduce((q,x)=>q+Math.max(0,lo-x.n-o,x.n+o-hi)+.01*Math.abs(x.n+o-(lo+hi)/2),0),o=[-48,-36,-24,-12,0,12,24,36,48].reduce((a,b)=>miss(b)<miss(a)?b:a);
- for(const x of M){const y=out.at(-1);if(y&&(x.t-y.t<.01||p.voice&&(x.t-y.t)*s<.32)){y.skip=x.t-y.t>.01||y.skip;continue}
-  if(y)y.d=y.skip?x.t-y.t:Math.min(y.d,x.t-y.t);let n=x.n+o;while(n<lo)n+=12;while(n>hi)n-=12;out.push({t:x.t,d:x.d,n})}
- const z=out.at(-1);if(z.skip){const e=M.at(-1);z.d=e.t+e.d-z.t}out.forEach(x=>delete x.skip);out.bare='tune';return out}
+ for(const x of M){const y=out.at(-1);if(y&&x.t-y.t<.01)continue;
+  if(y)y.d=Math.min(y.d,x.t-y.t);let n=x.n+o;while(n<lo)n+=12;while(n>hi)n-=12;out.push({t:x.t,d:x.d,n})}
+ out.bare='tune';return out}
 /* the longest silence in a section, in beats */
 const hole=(N,len)=>{let e=0,g=0;for(const x of [...N].sort((a,b)=>a.t-b.t)){g=Math.max(g,x.t-e);e=Math.max(e,x.t+x.d)}return Math.max(g,len-e)};
+/* two drums, two notes: the pair written for them in this section, or else the key note and the fifth above it */
+function drums(pc,k,N){const fold=n=>{while(n<41)n+=12;while(n>55)n-=12;return n},W=pc.parts[11].seg[k].filter(x=>x.k!='drop').map(x=>x.n),top=[...new Set(W)].sort((a,b)=>W.filter(n=>n==b).length-W.filter(n=>n==a).length).slice(0,2),pair=top.length>1?top:[fold(36+pc.ton),fold(43+pc.ton)];
+ const far=(a,b)=>{const d=((a-b)%12+12)%12;return Math.min(d,12-d)};N.forEach(x=>x.n=far(x.n,pair[0])<=far(x.n,pair[1])?pair[0]:pair[1])}
 /* a lead's line: their own part if it keeps them busy, or else the tune. Silences over a second are filled from the other one, then
    from the low strings, so they are never left waiting unless everybody is */
-function leadLine(pc,k,j,s){
- const own=pc.parts[j].seg[k].filter(x=>x.k!='drop'),tune=tuneFor(pc,k,j,s),mine=own.length&&(hole(own,pc.len)*s<=2||hole(own,pc.len)<=hole(tune,pc.len)),out=(mine?own:tune).map(x=>({...x}));
+function leadLine(pc,k,j,s,melody){
+ const own=pc.parts[j].seg[k].filter(x=>x.k!='drop'),tune=tuneFor(pc,k,j,s),mine=!melody&&own.length&&(hole(own,pc.len)*s<=2||hole(own,pc.len)<=hole(tune,pc.len)),out=(mine?own:tune).map(x=>({...x}));
  for(const N of[mine?tune:own,...[2,3,0].map(q=>lineFor(pc.parts[q].seg[k],j,s))]){const S=[...out].sort((a,b)=>a.t-b.t),gaps=[];let e=0;for(const x of[...S,{t:pc.len,d:0}]){if((x.t-e)*s>1)gaps.push([e,x.t]);e=Math.max(e,x.t+x.d)}
   for(const[a,b]of gaps)N.forEach(x=>{if(x.t>=a-.01&&x.t<b-.05)out.push({...x,d:Math.min(x.d,b-x.t)})})}
- out.sort((a,b)=>a.t-b.t);out.bare='lead'+mine;out.tune=!mine;return out}
+ if(PL[j].voice)return held(pc,k,out,s);
+ out.sort((a,b)=>a.t-b.t);if(j==11)drums(pc,k,out);out.bare='lead'+mine;out.tune=!mine;return out}
 const CEL=17,guest=(j,pc)=>PL[j].voice||(j==CEL&&pc.id!='sugarplum');
 
 /* each player's habits, used when the conductor asks a player to do it their way */
@@ -285,7 +300,7 @@ const pitch=(n,pc)=>(pc.minor&&pc.ton==0?'C D♭ D E♭ E F F♯ G A♭ A B♭ B
 let orders=[];const FAM=[['the strings',0,1,2,3,12,13],['the woodwinds',4,5,6,7,14],['the violas',1,12],['the cellos',2,13],['the flutes',4,14],['the brass',8,9,10],['the singers',15,16],['the percussion',11,17]];
 const WAYS=new Map(),way=(p,pc,k,N)=>{const id=pc.id+k+p.id+(N.bare||'');if(!WAYS.has(id))WAYS.set(id,arrange(p.id,pc,N));return WAYS.get(id)};
 /* the conductors. tempo: speed; shape: how strongly volume and speed follow the shape and the phrases; ease: speed in the last section
-   of a phrase; len: note lengths; join: hold notes until the next; crowd: players added or removed; most: the most players at once; sings: the singers carry the tune; single: no two on the same line;
+   of a phrase; len: note lengths; join: hold notes until the next; crowd: players added or removed; most: the most players at once; sings: a singer's long notes float above the tune; single: no two on the same line;
    sparse: accompanists play one written note a bar;
    pluck: accompanying strings pluck short notes; likes: players preferred, added to the
    usual; turn: which requests they swap for others; say: their own words; size, bounce, hand: how they move. Looks are in HAIR and SUIT */
@@ -299,8 +314,8 @@ romantic:{name:'Romantic',about:'Slower and freer. Long, joined lines, big swell
  say:{swell:c=>`Let this grow ${c.over}, and reach the ${c.top}, please.`,fade:c=>`Let this fade ${c.over}, and stay with the last ${c.last}, please.`,sing:c=>`Sing ${c.tune?'the tune':'this line'} for ${c.bars}, please, in one long breath to the ${c.top}.`,under:c=>`Stay underneath the ${c.lead} for ${c.bars}, please, and hold them up.`}},
 lively:{name:'Lively',about:'Quick and dancing. Short, springy notes, a lift on every first beat, plenty of woodwinds, and strings that often pluck when they accompany.',tempo:1.06,shape:2,ease:1,len:.74,crowd:0,pluck:true,likes:{4:.08,5:.08,6:.08,7:.08,14:.08},turn:(k,h)=>k!='under'&&h<.55?'accent':k,size:1.12,bounce:1.5,hand:1.8,
  say:{accent:c=>`Lift off from beat 1, and keep the rest light for ${c.bars}, please.`,swell:c=>`Louder and lighter ${c.over}, please, up to the ${c.top}.`,fade:c=>`Softer ${c.over}, please, and stay on your toes to the last ${c.last}.`,sing:c=>`Let ${c.tune?'the tune':'this line'} dance for ${c.bars}, please.`,watch:c=>`Keep the beat bouncing for ${c.bars}, please.`}}};
-CONDUCTORS.vocal={name:'Vocal',about:'The human voice first. The soprano and baritone carry the tune in every piece, taking turns by phrase and joining at the peaks, over a smaller, softer orchestra.',tempo:.95,shape:1.5,ease:.95,len:1,join:true,crowd:-1.5,sings:true,likes:{2:.1,6:.06,8:.1,12:.08,13:.1},turn:(k,h)=>k=='accent'||(k=='watch'&&h<.6)?'under':k,size:1.05,bounce:.7,hand:.6,
- say:{swell:c=>`Open up ${c.over}, please, as one breath, up to the ${c.top}.`,fade:c=>`Let the breath run out ${c.over}, please, down to the last ${c.last}.`,sing:c=>`${c.tune?'Carry the tune':'Shape this line'} for ${c.bars}, please, breathing where a singer would.`,under:c=>`Stay beneath the ${c.lead} for ${c.bars}, please, and leave room for each breath.`}};
+CONDUCTORS.vocal={name:'Vocal',about:'The human voice first. In every piece the soprano or baritone sings long, held notes above the tune, taking turns by phrase and joining at the peaks, over a smaller, softer orchestra.',tempo:.95,shape:1.5,ease:.95,len:1,join:true,crowd:-1.5,sings:true,likes:{2:.1,6:.06,8:.1,12:.08,13:.1},turn:(k,h)=>k=='accent'||(k=='watch'&&h<.6)?'under':k,size:1.05,bounce:.7,hand:.6,
+ say:{swell:c=>`Open up ${c.over}, please, as one breath, up to the ${c.top}.`,fade:c=>`Let the breath run out ${c.over}, please, down to the last ${c.last}.`,sing:c=>`${c.tune?'Carry the tune':'Shape this line'} for ${c.bars}, please, in one breath if you can.`,under:c=>`Stay beneath the ${c.lead} for ${c.bars}, please, and leave room for each breath.`}};
 let con=CONDUCTORS.trad;
 const FORCE=.25; /* how far the shape pushes loudness and speed; 1 is full. Who joins in follows the piece, through the conductor. */
 let ramp=flat();
@@ -319,11 +334,12 @@ const rests=(j,k)=>{const n=cast.findIndex((c,i)=>i>=k&&c[j]);return n<0?0:Math.
    The melody moves between flute, clarinet, and bassoon only when it leaves their range */
 let singer=4;
 function bareParts(pc,k,s){const M=pc.tune[k].map(x=>x.n).sort((a,b)=>a-b),m=M[M.length>>1],R={4:[62,99],6:[52,70],7:[34,57],17:[60,108]},ok=j=>!off.has(j),far=j=>{const[a,b]=R[j]||RANGE[PL[j].kin];return Math.max(0,a-m,m-b)};
- let pool=[4,6,7].filter(ok);if(pc.id=='sugarplum'&&ok(CEL))pool=[CEL];if(con.sings&&[15,16].some(ok))pool=[15,16].filter(ok);if(boss>=0&&boss!=11)pool=[boss];if(!pool.length)pool=[14,5,0,1,12,8,9,10,2,13,3,15,16,CEL].filter(ok);
+ let pool=[4,6,7].filter(ok);if(pc.id=='sugarplum'&&ok(CEL))pool=[CEL];if(boss>=0&&boss!=11&&!PL[boss].voice)pool=[boss];const above=con.sings&&!PL[boss]?.voice?[15,16].filter(ok)[k%2]??[15,16].find(ok):-1; /* Vocal: a voice above the melody */
+if(!pool.length)pool=[14,5,0,1,12,8,9,10,2,13,3,15,16,CEL].filter(ok);
  if(!k||!pool.includes(singer))singer=pool[0]??-1;if(m!=null&&singer>=0&&far(singer)>(k?3:0))singer=pool.sort((a,b)=>far(a)-far(b))[0];const low_=[2,13,3,7].find(j=>ok(j)&&j!=singer);
  let step=pc.bar;while(step*s<1.6&&step<pc.len)step*=2;while(step*s>3.4)step/=2;
  const low=[];for(let b=0;b<pc.len-.01;b+=step){const x=pc.parts[3].seg[k].find(x=>x.t>=b-.01&&x.t<b+step-.01);if(x){let n=x.n;while(n<36)n+=12;while(n>55)n-=12;low.push({t:x.t,n,d:(b+step-x.t)*.95})}}
- const out=PL.map((_,j)=>j==boss?leadLine(pc,k,j,s):j==singer?!R[j]?tuneFor(pc,k,j,s):pc.tune[k].map(x=>{let n=x.n;while(n<R[singer][0]-3)n+=12;while(n>R[singer][1])n-=12;return{...x,n}}):j==low_?low:[]);out.forEach(a=>a.bare='bare');return out}
+ const out=PL.map((_,j)=>j==boss?leadLine(pc,k,j,s,j!=11):j==above?tuneFor(pc,k,j,s):j==singer?!R[j]?tuneFor(pc,k,j,s):pc.tune[k].map(x=>{let n=x.n;while(n<R[singer][0]-3)n+=12;while(n>R[singer][1])n-=12;return{...x,n}}):j==low_?low:[]);out.forEach(a=>a.bare='bare');return out}
 /* who to keep when not everyone plays: first whoever has the tune, then the bass line, then whoever adds the most notes nobody else has.
    Woodwinds are preferred, and the choice shifts a little from phrase to phrase so everyone gets a turn */
 const NOTES=new Map(),notesOf=(pc,k,j)=>{const id=pc.id+k+'/'+j;if(!NOTES.has(id))NOTES.set(id,new Set((j<0?pc.tune[k]:pc.parts[j].seg[k]).map(x=>Math.round(x.t*12)*12+(x.n%12+12)%12)));return NOTES.get(id)};
@@ -338,7 +354,7 @@ function choose(pc,k,on,max,before,least=2){const tune=notesOf(pc,k,-1),phrase=p
  return keep}
 function build(){WAYS.clear();
  const pc=cur,i=curI,{ton,minor,pair}=pc;PASS=pc.segs;
- arrs=Array.from({length:PASS},(_,k)=>PL.map((p,j)=>{const N=pc.parts[j].seg[k];return N}));
+ arrs=Array.from({length:PASS},(_,k)=>PL.map((p,j)=>pc.parts[j].seg[k]));
  /* each scale degree moves to one region's tuning, so all players agree on pitch */
  const tune=V=>{const sc=REG.filter(r=>r[3]&&V[r[0]]>0),tot=sc.reduce((q,r)=>q+V[r[0]],0);
  return n=>{const c=((n-ton)%12+12)%12;let u=hash(c,91)*Math.max(1,tot);for(const r of sc){u-=V[r[0]];if(u<0){const l=typeof r[3]=='function'?r[3](minor):r[3];let b=0,bd=99;[...l,1200].forEach(v=>{const d=Math.abs(v/100-c);if(d<bd){bd=d;b=v/100}});return n-c+b}}return n};},bend=tune(Z);
@@ -352,27 +368,27 @@ function build(){WAYS.clear();
  const root=t=>{const s=slot(t);q3=pc.roots[s*2+1];return 36+pc.roots[s*2]},third=()=>q3;
  ev=[];spans=[];cast=[];lead=[];orders=[];const solos=[],sang={},said={},least=(pool,seed)=>{const id=x=>x.kind+x.who,m=Math.min(...pool.map(x=>said[id(x)]||0)),a=pool.filter(x=>(said[id(x)]||0)==m),x=a[Math.floor(hash(seed,7,31)*a.length)];said[id(x)]=(said[id(x)]||0)+1;return x}; /* whoever has been asked for this least */let T=0,took=-1;
  for(let k=0;k<PASS;k++){
-  let I=0,J=0;for(let z=0;z<8;z++){I+=level((k+(z+.5)/8)/PASS)/8;J+=level((k+(z+.5)/8)/PASS,score)/8}K0=k*pc.len;const st=(I<.5?J*(.5+I):Math.max(J,2*I-1))*8,s=pc.u/pace(pc,K0+pc.len/2)/(pc.rush?pc.rush[0]+(pc.rush[1]-pc.rush[0])*k/(PASS-1):1)/clamp(1+(Math.max(pc.acc,1.15)-1)*(2*I-1)*FORCE*con.shape,.7,1.4)/con.tempo/(phraseEnd(pc,k)?con.ease:1),loud=1,lay=1,bare=I<.05;spans.push([T,s]);if(bare)arrs[k]=bareParts(pc,k,s);
+  let I=0,J=0;for(let z=0;z<8;z++){I+=level((k+(z+.5)/8)/PASS)/8;J+=level((k+(z+.5)/8)/PASS,score)/8}K0=k*pc.len;const st=(I<.5?J*(.5+I):Math.max(J,2*I-1))*8,s=pc.u/pace(pc,K0+pc.len/2)/(pc.rush?pc.rush[0]+(pc.rush[1]-pc.rush[0])*k/(PASS-1):1)/clamp(1+(Math.max(pc.acc,1.15)-1)*(2*I-1)*FORCE*con.shape,.7,1.4)/con.tempo/(phraseEnd(pc,k)?con.ease:1),_=[15,16].forEach(j=>{if(arrs[k][j].length)arrs[k][j]=held(pc,k,arrs[k][j],s)}),loud=1,lay=1,bare=I<.05;spans.push([T,s]);if(bare)arrs[k]=bareParts(pc,k,s);
   /* loudness follows the shape one bar at a time; the style sliders' own sounds (o.x) do not */
   const put=(f,t,d,n,p,v,o)=>{const a=f(t),at=T+a*s,e=!o.x&&PL[p].c==B?Math.min(at,pc.early||0):0;ev.push({t:at-e,d:Math.max(.03,(f(t+d)-a)*s),n,p,v:v*(o.x?.42:Math.max(.24,.44+.11*con.shape*(2*level((k+(Math.floor(t/pc.bar+1e-6)+.5)*pc.bar/pc.len)/PASS)-1))),...o})};
-  const walk=t=>hash(slot(t),k,5)<Z.jazz;
+  const walk=t=>boss!=3&&sub!=3&&hash(slot(t),k,5)<Z.jazz;
   /* the conductor picks who plays, and brings one of the busiest players forward for each phrase */
   const here=PL.map((p,j)=>!off.has(j)&&(bare||(guest(j,pc)?I>=.3:st>=pc.parts[j].tier))&&arrs[k][j].length?arrs[k][j].length:0);
   /* how many play: 2 near -5, about 7 at 0, everyone at 5, and more where the piece itself is fullest */
   if(!bare){const few=2+Math.min(1,2*I)*(3.5+2.5*J),max=Math.max(2,Math.min(15,Math.round((I<=.5?few:few+(15-few)*(2*I-1))+con.crowd*Math.min(1,2*I)),con.most||15)),on=PL.map((_,j)=>j).filter(j=>here[j]&&!guest(j,pc));if(on.length>max||on.length&&con.single){const keep=choose(pc,k,on,Math.min(max,on.length),k?cast[k-1]:[],2+2*Math.min(1,2*I)+Math.max(0,(max-4)*(2*I-1)*.75));if(J>.85&&!con.sparse&&here[11]&&!keep.includes(11))keep.push(11);on.forEach(j=>{if(!keep.includes(j))here[j]=0})}}
   /* the listener's lead, a conductor who favors the voice, and someone to take the tune if whoever had it is sitting out */
-  const whole=new Set,give=j=>{const N=tuneFor(pc,k,j,s);if(N.length){arrs[k][j]=N;here[j]=N.length;if(j!=11)whole.add(j)}};let sub=-1;
+  const whole=new Set,give=j=>{const N=tuneFor(pc,k,j,s);if(N.length){arrs[k][j]=N;here[j]=N.length;if(j!=11&&!PL[j].voice)whole.add(j)}};let sub=-1,above=-1;
   if(!bare){const V=con.sings&&!PL[boss]?.voice?[15,16].filter(j=>!off.has(j)):[],phr=pc.arc.findIndex(a=>K0<a[0]);if(con.sings&&PL[boss]?.voice)here[31-boss]=0; /* a singer who leads sings alone */
-   if(V.length){const on=J>.8?V:[V[phr%V.length]];V.forEach(j=>{here[j]=0;if(on.includes(j))give(j)})}
-   if(boss>=0&&!whole.has(boss)){const N=leadLine(pc,k,boss,s);arrs[k][boss]=N;here[boss]=N.length;if(N.tune&&boss!=11&&pc.tune[k].length)whole.add(boss)}
+   if(V.length){const on=J>.8?V:[V[phr%V.length]];above=on[0];V.forEach(j=>{here[j]=0;if(on.includes(j))give(j)})}
+   if(boss>=0&&!whole.has(boss)){const N=leadLine(pc,k,boss,s);arrs[k][boss]=N;here[boss]=N.length;if(N.tune&&boss!=11&&!PL[boss].voice&&pc.tune[k].length)whole.add(boss)}
    if(off.size&&!whole.size){const T0=notesOf(pc,k,-1),got=new Set;PL.forEach((p,j)=>{if(here[j])notesOf(pc,k,j).forEach(x=>T0.has(x)&&got.add(x))});
-    if(got.size<T0.size*.5){const M=pc.tune[k],all=PL.map((_,j)=>j).filter(j=>!off.has(j)&&j!=11),a=all.filter(j=>!guest(j,pc)),bad=j=>{const[lo,hi]=RANGE[PL[j].kin];return M.reduce((q,x)=>q+Math.max(0,lo-x.n,x.n-hi),0)/M.length+([2,3,7,13].includes(j)?12:0)-([4,5,6,14].includes(j)?3:0)-(j==took?4:0)};
+    if([...T0].filter(x=>!got.has(x)&&[...off].some(j=>notesOf(pc,k,j).has(x))).length>T0.size*.1){const M=pc.tune[k],all=PL.map((_,j)=>j).filter(j=>!off.has(j)&&j!=11),a=all.some(j=>!PL[j].voice)?all.filter(j=>!PL[j].voice&&(!guest(j,pc)||all.every(i=>guest(i,pc)))):[],bad=j=>{const[lo,hi]=RANGE[PL[j].kin];return M.reduce((q,x)=>q+Math.max(0,lo-x.n,x.n-hi),0)/M.length+([2,3,7,13].includes(j)?12:0)-([4,5,6,14].includes(j)?3:0)-(j==took?4:0)};
      if(all.length){sub=(a.length?a:all).reduce((x,j)=>bad(j)<bad(x)?j:x);give(sub);took=sub}}}}
   /* sparse: whoever has the tune plays it whole; if it is passed around, up to two players share it. The others keep their first note in
      each bar, one note at a time, and let it ring. Singers join only with the tune */
   let tuners=[];
   if(con.sparse&&!bare){const T0=notesOf(pc,k,-1),of=(j,n)=>[...notesOf(pc,k,j)].filter(x=>T0.has(x)).length/(n||1);
-   PL.forEach((p,j)=>{if(p.voice&&here[j]&&!whole.has(j)&&j!=boss&&of(j,notesOf(pc,k,j).size)<.6)here[j]=0});
+   PL.forEach((p,j)=>{if(p.voice&&here[j]&&j!=boss&&of(j,notesOf(pc,k,j).size)<.6)here[j]=0});
    const got=new Set,mine=j=>[...notesOf(pc,k,j)].filter(x=>T0.has(x)&&!got.has(x)).length,on=PL.map((_,j)=>j).filter(j=>here[j]&&!guest(j,pc)&&j!=11);
    while(tuners.length<2&&got.size<T0.size*.6){const j=on.filter(j=>!tuners.includes(j)).reduce((a,j)=>a<0||mine(j)>mine(a)?j:a,-1);if(j<0||mine(j)<T0.size*(tuners.length?.15:.01))break;tuners.push(j);notesOf(pc,k,j).forEach(x=>T0.has(x)&&got.add(x))}
    arrs[k]=arrs[k].map((N,j)=>{if(!here[j]||guest(j,pc)||whole.has(j)||j==boss||tuners.includes(j)||of(j,T0.size)>=.5)return N;const out=[];
@@ -380,7 +396,7 @@ function build(){WAYS.clear();
     out.forEach((x,i)=>x.d=Math.max(x.d,Math.min(x.d*2,(out[i+1]?.t??pc.len)-x.t)));out.bare='sparse';here[j]=out.length;return out})}
   const ph=pc.arc.findIndex(a=>K0<a[0]),was=k&&ph==pc.arc.findIndex(a=>K0-pc.len<a[0])?lead[k-1]:-1,top=Math.max(...here.map((n,j)=>j==11||guest(j,pc)?0:n)),pick=here.map((n,j)=>n>=top*.7&&n&&j!=11&&!guest(j,pc)&&!pc.mellow?.[PL[j].id]?j:-1).filter(j=>j>=0);
   cast.push(here.map(n=>n>0));const has=j=>[...notesOf(pc,k,-1)].filter(x=>notesOf(pc,k,j).has(x)).length/(notesOf(pc,k,-1).size||1),carries=j=>{if(whole.has(j))return true;if(!PL[j].voice)return has(j)>=.5;const N=notesOf(pc,k,j);return N.size>2&&[...N].filter(x=>notesOf(pc,k,-1).has(x)).length/N.size>=.6},solo=PL.findIndex((p,j)=>p.voice&&here[j]&&carries(j)),tuneful=here.map((n,j)=>n&&j!=11&&!guest(j,pc)&&!pc.mellow?.[PL[j].id]&&(has(j)>=.5||tuners[0]==j)?j:-1).filter(j=>j>=0);
-  lead.push(boss>=0&&here[boss]?boss:bare?here[singer]?singer:-1:solo>=0?solo:sub>=0?sub:pc.id=='sugarplum'&&[CEL,4,6].some(j=>tuneful.includes(j))?[CEL,4,6].find(j=>tuneful.includes(j)):here[was]&&!PL[was].voice&&(!tuneful.length||tuneful.includes(was))?was:tuneful.length?tuneful[(ph*5+1)%tuneful.length]:pick.length?pick[(ph*5+1)%pick.length]:-1);
+  lead.push(boss>=0&&here[boss]?boss:bare?here[singer]?singer:-1:above>=0&&here[above]?above:solo>=0?solo:sub>=0?sub:pc.id=='sugarplum'&&[CEL,4,6].some(j=>tuneful.includes(j))?[CEL,4,6].find(j=>tuneful.includes(j)):here[was]&&!PL[was].voice&&(!tuneful.length||tuneful.includes(was))?was:tuneful.length?tuneful[(ph*5+1)%tuneful.length]:pick.length?pick[(ph*5+1)%pick.length]:-1);
   /* requests: about one every five seconds, starting on a barline; entrances are cued just before they happen */
   /* with every style at zero the conductor is a traditionalist: phrasing, balance, and emphasis, never different notes */
   const trad=!Object.values(Z).some(v=>v>0),bn=Math.max(1,Math.round(5/(pc.bar*s)))*pc.bar,mine=[];
@@ -399,19 +415,19 @@ function build(){WAYS.clear();
      const off=N.filter(x=>Math.abs(x.t-Math.round(x.t))>.05).length,mean=N.reduce((a,x)=>a+x.n,0)/N.length,len=N.reduce((a,x)=>a+x.d,0)/N.length*s;
      /* only ask for what would make a real difference here */
      const fits={crisp:len>.2,long:N.some((x,i)=>N[i+1]&&N[i+1].t-x.t-x.d>.1),own:JSON.stringify(way(p,pc,k,arrs[k][j]).filter(x=>x.t>=b&&x.t<e))!=JSON.stringify(arrs[k][j].filter(x=>x.t>=b&&x.t<e)),fewer:off>1&&off<N.length&&j!=lead[k],up:mean<p.reg+7,down:mean>p.reg-5,swing:!pc.swing&&N.some(x=>Math.abs(x.t/pair%1-.5)<.05),jazz:N.some(x=>x.d>=.5),slide:len>.3};
-     for(const kind of change?KEYS:['watch'])if((!p.voice||['long','swing','jazz','slide','watch'].includes(kind))&&(kind=='watch'||fits[kind]))pool.push({kind,who:[j]})}
+     for(const kind of change?KEYS:['watch'])if((!p.voice||['long','slide','watch'].includes(kind))&&(kind=='watch'||fits[kind]))pool.push({kind,who:[j]})}
     if(trad){pool.length=0;const steady=hash(seed,5,23)<.12;for(const j of on){const N=arrs[k][j].filter(x=>x.t>=b&&x.t<e&&x.k!='drop');if(!N.length||(last.includes(j)&&on.length>2))continue;
      const mid=(b+e)/2,avg=a=>a.reduce((q,x)=>q+x.n,0)/a.length,A1=N.filter(x=>x.t<mid),B1=N.filter(x=>x.t>=mid),up=A1.length&&B1.length?avg(B1)-avg(A1):0,name=lead[k]>=0;
      const kind=con.turn(steady?'watch':up>1.5?'swell':up<-1.5||K0+e>=pc.arc[ph][0]-.01?'fade':j==lead[k]?'sing':N.length>=4*(e-b)/pc.bar&&hash(seed,j,9)<.5?'accent':name?'under':'accent',some(seed,j));
      const others=on.filter(i=>i!=lead[k]);pool.push(kind=='under'&&others.length?{kind,who:others}:{kind:kind=='under'?'sing':kind,who:[j]})}}
     if(!pool.length)on.forEach(j=>pool.push({kind:'watch',who:[j]}));
     o={...least(pool,seed)}}
-   if(o&&TELL[o.kind]){const N=arrs[k][o.who[0]].filter(x=>x.t>=b&&x.t<e&&x.k!='drop'),top=Math.max(...N.map(x=>x.n)),end=N.at(-1);const j=o.who[0],z=Math.max(1,Math.round((e-b)/pc.bar)),peak=N.find(x=>x.n==top),same=(a,b)=>{const A=notesOf(pc,k,a),B=notesOf(pc,k,b);return[...A].filter(x=>B.has(x)).length/(Math.max(A.size,B.size)||1)},mate=bare?null:on.find(i=>i!=j&&same(i,j)>=.6);
-    o.say=(con.say?.[o.kind]||TELL[o.kind])({tune:lead[k]>=0&&(bare||carries(lead[k])),mate:mate==null?'':PL[mate].name,bass:[2,3,7,13].includes(j)&&j!=lead[k],over:z==1?'across this bar':`over ${z} bars`,bars:z==1?'this bar':z+' bars',beat:peak?when((peak.t-b)%pc.bar).replace('on ',''):'',top:N.length?'high '+pitch(top,pc):'top',last:end?pitch(end.n,pc):'end',lead:lead[k]>=0?PL[lead[k]].name:'melody',id:PL[o.who[0]].id})}
+   if(o&&TELL[o.kind]){const N=arrs[k][o.who[0]].filter(x=>x.t>=b&&x.t<e&&x.k!='drop'),top=Math.max(...N.map(x=>x.n)),end=N.at(-1);const j=o.who[0],z=Math.max(1,Math.round((e-b)/pc.bar)),peak=N.find(x=>x.n==top),same=(a,b)=>{const[A,B]=[a,b].map(i=>new Set(arrs[k][i].map(x=>Math.round(x.t*12)*12+(x.n%12+12)%12)));return[...A].filter(x=>B.has(x)).length/(Math.max(A.size,B.size)||1)},mate=bare?null:on.find(i=>i!=j&&same(i,j)>=.6);
+    o.say=(con.say?.[o.kind]||TELL[o.kind])({tune:lead[k]>=0&&!PL[lead[k]].voice&&(bare||carries(lead[k])),mate:mate==null?'':PL[mate].name,bass:[2,3,7,13].includes(j)&&j!=lead[k],over:z==1?'across this bar':`over ${z} bars`,bars:z==1?'this bar':z+' bars',beat:peak?when((peak.t-b)%pc.bar).replace('on ',''):'',top:N.length?'high '+pitch(top,pc):'top',last:end?pitch(end.n,pc):'end',lead:lead[k]>=0?PL[lead[k]].name:'melody',id:PL[o.who[0]].id})}
    if(o){Object.assign(o,{b,e,at:Math.max(orders.length?orders.at(-1).at+.9:0,b?T+b*s:(o.kind=='cue'||o.kind=='cut')&&k?T-Math.min(1.6,pc.len*s/4):T),hit:o.hits?.[0].t??T+b*s});orders.push(o);mine.push(o)}}
   mine.forEach(o=>o.end=T+o.e*s);
   /* singers are cued one by one, two seconds before they come in after a rest */
-  PL.forEach((p,j)=>{if(p.voice&&here[j])for(const x of arrs[k][j]){const t=T+x.t*s;if(t-(sang[j]??-9)>2.5){const tune=carries(j),w=when(x.t%pc.bar),z=solos.at(-1);
+  PL.forEach((p,j)=>{if(p.voice&&here[j])for(const x of arrs[k][j]){const t=T+x.t*s;if(t-(sang[j]??-9)>2.5){const tune=false,w=when(x.t%pc.bar),z=solos.at(-1);
    if(z&&Math.abs(z.hit-t)<.3){z.who.push(j);z.hits[0].who.push(j);z.say=`Please stand, and come in together ${w}.`}
    else solos.push({kind:'cue',who:[j],say:`Please stand, and come in ${w}, starting on ${pitch(x.n,pc)}${tune?'. You have the tune.':J<.5?', quietly.':', with a full tone.'}`,at:Math.max(0,t-2),hit:t,hits:[{t,who:[j]}],b:0,e:0,end:t+1.2})}sang[j]=t+x.d*s}});
   /* emphasis: the downbeat, then the middle of the bar, then the other beats; louder toward the top of each phrase */
@@ -419,17 +435,17 @@ function build(){WAYS.clear();
   const shade=(a,t)=>{if(!a)return 1;const o=mine.find(o=>t>=o.b&&t<o.e),x=o?(t-o.b)/(o.e-o.b):0;const S=Math.min(1.8,con.shape);return a=='swell'?1+S*(.27*x-.05):a=='fade'?1+S*(.1-.25*x):a=='sing'?1.12:a=='under'?.82:a=='accent'?(t%pc.bar<.02?1.2:.97):1};
   PL.forEach((p,j)=>{if(!here[j])return;const asked=t=>mine.find(o=>o.who.includes(j)&&t>=o.b&&t<o.e)?.kind,mineOwn=t=>asked(t)=='own';let part=arrs[k][j];if(mine.some(o=>o.kind=='own'&&o.who[0]==j))part=[...part.filter(x=>!mineOwn(x.t)),...way(p,pc,k,part).filter(x=>mineOwn(x.t))].sort((a,b)=>a.t-b.t);
    const W=Z,both_=t=>asked(t)=='swing'?lop(swing(t,Math.max(Z.swing,.6))):both(t);
-   part=groove(part,j,W,k,cyc,pc.len,g.length==3);
+   if(!p.voice)part=groove(part,j,W,k,cyc,pc.len,g.length==3);
    part.forEach((x,q)=>{const ask=asked(x.t);if(ask=='fewer'&&Math.abs(x.t-Math.round(x.t))>.05)return;if(ask=='crisp')x={...x,d:x.d*.45};if(ask=='long'&&part[q+1])x={...x,d:Math.max(x.d,Math.min(4,part[q+1].t-x.t))};if(ask=='up'||ask=='down')x={...x,n:x.n+(ask=='up'?12:-12)};if(x.k=='drop'||(j==3&&walk(x.t)))return;
     /* the conductor's own note lengths; singers keep theirs */
-    const written=x.w??x.d;if(!p.voice&&!bare){if(con.len!=1)x={...x,d:x.d*con.len};if(con.join){const y=part.find((y,z)=>z>q&&y.t>x.t+.01);if(y)x={...x,d:Math.max(x.d,Math.min(x.d*1.5,y.t-x.t))}}}const r=z=>hash(j,q,k,z),o={pz:st<2&&pc.id=='grieg'||con.pluck&&!bare&&p.c==R&&j!=lead[k]&&!tuneful.includes(j)&&some(ph,j)<.6&&x.d*s<.5&&part.every(y=>y.d*s>.13)||pc.id=='sugarplum'&&p.c==R&&written<=.5&&(k<5||k>7)};let n=bend(x.n),t=x.t+(W.nam?W.nam*.03/s:0),v=(con.sings&&!p.voice&&j!=boss?.78:1)*(j==boss?1.45:j==lead[k]?1.2:p.voice?.72+.4*J:guest(j,pc)?.75:.93)*(pc.mellow?.[p.id]||1)*stress(x.t)*shade(ask,x.t);if(ask=='slide')o.gl=-1.5;else if(p.voice&&q&&x.t-part[q-1].t-part[q-1].d<.05&&Math.abs(x.n-part[q-1].n)<6)o.gl=Math.sign(part[q-1].n-x.n)*.4; /* singers lean from one note into the next */if(j==3&&t>=.25&&r(20)<W.lat*.7)t-=.25;
+    const written=x.w??x.d;if(!p.voice&&!bare){if(con.len!=1)x={...x,d:x.d*con.len};if(con.join){const y=part.find((y,z)=>z>q&&y.t>x.t+.01);if(y)x={...x,d:Math.max(x.d,Math.min(x.d*1.5,y.t-x.t))}}}const r=z=>hash(j,q,k,z),o={pz:st<2&&pc.id=='grieg'||con.pluck&&!bare&&p.c==R&&j!=lead[k]&&!tuneful.includes(j)&&some(ph,j)<.6&&x.d*s<.5&&part.every(y=>y.d*s>.13)||pc.id=='sugarplum'&&p.c==R&&written<=.5&&(k<5||k>7)};let n=bend(x.n),t=x.t+(W.nam?W.nam*.03/s:0),v=(con.sings&&!p.voice&&j!=boss&&!whole.has(j)&&!tuneful.includes(j)&&j!=singer?.78:1)*(j==boss?1.45:j==lead[k]?1.2:p.voice?.72+.4*J:guest(j,pc)?.75:.93)*(pc.mellow?.[p.id]||1)*stress(x.t)*shade(ask,x.t);if(ask=='slide')o.gl=-1.5;else if(p.voice&&q&&x.t-part[q-1].t-part[q-1].d<.05&&Math.abs(x.n-part[q-1].n)<6)o.gl=Math.sign(part[q-1].n-x.n)*.4; /* singers lean from one note into the next */if(j==3&&t>=.25&&r(20)<W.lat*.7)t-=.25;
     if(r(1)<W.avant*.22)return;
     if(r(2)<W.avant*.55)n+=[-12,12,-13,11,23,6][Math.floor(r(3)*6)];
     if(r(4)<W.avant*.3)o.gl=(r(5)-.5)*14;
     if(r(6)<W.avant*.5)t=Math.max(0,t+(r(7)-.5)*.8);
-    if(r(8)<W.avant*.2){put(both_,t,x.d,n+1,j,v*.6,o);put(both_,t,x.d,n+6,j,v*.5,o)}
+    if(!p.voice&&r(8)<W.avant*.2){put(both_,t,x.d,n+1,j,v*.6,o);put(both_,t,x.d,n+6,j,v*.5,o)}
     if(o.gl==null){if(r(9)<W.sas*.7)o.gl=r(10)<.5?-1:1;else if(r(11)<W.eas*.6)o.gl=-.8;else if(r(12)<W.nam*.6)o.gl=-.6}
-    if(ask=='jazz'&&x.d>=.5){const g=Math.min(.25,x.d/3);put(both_,t,g,n-1,j,v*.85,o);put(both_,t+g,x.d-g,n,j,v,o)}else if(r(13)<W.jazz*.35&&x.d>=1){put(both_,t,x.d*.25,n-1,j,v*.8,o);put(both_,t+x.d*.25,x.d*.75,n,j,v,o)}else put(both_,t,x.d,n,j,v,o);
+    if(ask=='jazz'&&x.d>=.5){const g=Math.min(.25,x.d/3);put(both_,t,g,n-1,j,v*.85,o);put(both_,t+g,x.d-g,n,j,v,o)}else if(!p.voice&&r(13)<W.jazz*.35&&x.d>=1){put(both_,t,x.d*.25,n-1,j,v*.8,o);put(both_,t+x.d*.25,x.d*.75,n,j,v,o)}else put(both_,t,x.d,n,j,v,o);
     if(W.pac&&!bare&&(j==1||j==8))put(both_,t,x.d,n+(j==1?-5:7),j,v*W.pac*.8,{})})});
   /* jazzy: the bass walks, one note a beat, toward the next chord */
   if(Z.jazz&&!bare)for(let t=0;t<pc.len-.01;t+=pc.w)if(walk(t)){const nx=root(t+pc.w),n=root(t),c=Math.max(1,Math.round(pc.w*(pc.u>.7?2:1)));for(let z=0;z<c;z++)put(both,t+z*pc.w/c,pc.w/c*.9,n+(z&&z==c-1?nx-n+(nx>n?-1:1):[0,q3,7,12][z%4]),3,.9,{pz:1})}
@@ -1000,18 +1016,20 @@ function conduct(w,n,ms){
  if(trail.length>30)trail.shift();$('#trail').setAttribute('d',playing&&trail.length>1?'M'+trail.map(v=>v.map(x=>x.toFixed(1)).join(' ')).join('L'):'')}
 /* clicking a player: with the group, sitting out, leading, and back again. The look changes at once; the music and the conductor follow
    when the clicking stops, so passing through "sitting out" makes no sound */
-let cycT;
-function cycle(p){const was=boss;if(off.delete(p.i))boss=p.i;else if(boss==p.i)boss=-1;else off.add(p.i);
+let cycT;const before=new Map,state=j=>off.has(j)?'off':boss==j?'boss':'back';
+function cycle(p){const was=boss;if(!before.has(p.i))before.set(p.i,state(p.i));if(off.delete(p.i))boss=p.i;else if(boss==p.i)boss=-1;else off.add(p.i);
  for(const q of[p,PL[was]])if(q){show(q);feel(q,performance.now()/1000)}
  clearTimeout(cycT);cycT=setTimeout(()=>{const done=ended;restyle();if(done)ended=true;PL.forEach(q=>q.gate?.gain.setTargetAtTime(off.has(q.i)?0:1,AC.currentTime,.05));
-  const x=off.has(p.i),b=boss==p.i;interrupt(x?'off':b?'boss':'back',[p.i],x?'Please rest until I call you.':b?`You lead ${playing?'from here':'this time'}, please.`:'Please rejoin the others, as written.')},350)}
+  /* speak to whoever changed, most recent first; if several changed the same way, to all of them */
+  const new_=[...before].filter(([j,x])=>x!=state(j)).map(x=>x[0]);before.clear();if(!new_.length)return;const kind=state(new_.at(-1)),who=new_.filter(j=>state(j)==kind);
+  interrupt(kind,who,kind=='off'?'Please rest until I call you.':kind=='boss'?`You lead ${playing?'from here':'this time'}, please.`:playing&&!who.some(j=>PL[j].inn)?'Welcome back. Please keep resting; I will cue you.':'Please rejoin the others.')},350)}
 $('#pit').onclick=e=>{const g=e.target.closest('.pl');if(!g)return;if(g.dataset.i!='c')return cycle(PL[g.dataset.i]);setPace(rate==1?.75:rate<1?1.25:1)};
 /* the pace slider and tapping the conductor do the same thing. Notes already on their way to the speakers are not played twice */
 function setPace(v){const x=now(),was=rate;rate=v;$('#pace').value=v*100;showPace();if(playing){anchor(x);next=ev.findIndex(e=>e.t>=x+.18*was);if(next<0)next=ev.length}labels();
  const n=Math.round(Math.abs(v-1)*100);interrupt('tempo',PL.map(p=>p.i).filter(j=>PL[j].inn),v>1?`A little faster now: ${n} percent, please.`:v<1?`Slower now: ${n} percent below ${con==CONDUCTORS.trad?'the written':'my usual'} tempo.`:`Back to ${con==CONDUCTORS.trad?'the written':'my usual'} tempo, please.`)}
 function showPace(){const x=$('#pace');x.previousElementSibling.lastChild.textContent=x.value+'%';x.setAttribute('aria-valuetext',x.value+' percent of the conductor’s tempo');x.style.setProperty('--v',(x.value-50)/.75+'%')}
 let paceT;$('#pace').oninput=()=>{showPace();clearTimeout(paceT);paceT=setTimeout(()=>setPace($('#pace').value/100),120)};showPace();
-$('#pit').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+$('#pit').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();if(!e.repeat)e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
 
 /* ---------- page parts ---------- */
 function wave(){const w=$('#wave');if(w.children.length!=RN)w.innerHTML='<i></i>'.repeat(RN);ramp.forEach((v,i)=>{const c=w.children[i].style;c.height=`max(3px,${Math.abs(v-.5)*100}%)`;c.bottom=Math.min(v,.5)*100+'%'})}

@@ -27,10 +27,25 @@ The 12 Chrome rows total about 208% CPU, roughly two of four cores. What "Aperit
    `pkill -f -- '--headless.*--user-data-dir=(/private)?/tmp/'`
 3. Run the list command again. It should print nothing.
 
+## Why it happens
+Two different ways, both seen:
+- Stacking (2026-12-26): a script failed before closing its Chrome, and leftovers built up to 11.
+- Too many at once (2026-12-27): nothing was left over, but a session and its subagent ran two or three heavy checks together. Load
+  reached 20 on 4 cores.
+
+One test Chrome, measured 2026-12-27 (CPU 100% = one core; memory counts shared parts more than once):
+
+| Doing | CPU | Memory |
+|---|---|---|
+| Page open, not playing | 56% | 1.3 GB |
+| Playing | 78% | 1.4 GB |
+| Animation off | 32% | 1.4 GB |
+| Building music nonstop | 117% | 1.5 GB |
+
+The page animates all the time, so even an idle one costs about half a core. Four busy ones need more than this Mac has.
+
 ## Prevent it
-- At most four headless Chromes at once, counting other sessions' (the user's limit). Count before starting each one, and
-  don't start a new batch until the last one has exited. Give each its own port and `--user-data-dir`:
-  `ps -axo command | grep '^/Applications/Google Chrome.*--headless' | grep -vc -- '--type='`
+- Use `tools/chrome-test.mjs`. It starts at most two at once, counting other sessions', waits when the Mac is busy, and always closes its own.
 - Always close it, including on errors, timeouts, Ctrl-C, and `kill`. In Node:
 
   ```js
@@ -42,19 +57,3 @@ The 12 Chrome rows total about 208% CPU, roughly two of four cores. What "Aperit
   Nothing can catch `kill -9`, so still check for leftovers.
 - macOS has no `timeout` command; use `perl -e 'alarm N; exec @ARGV'`.
 - At the end of testing, run the list command above.
-
-Shell wrapper (`test.mjs` connects to port 9222 and does not launch Chrome itself):
-
-```bash
-#!/bin/bash
-chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-dir=$(mktemp -d /tmp/headless-chrome.XXXXXX) || exit 1
-pid=
-cleanup() { [ -n "$pid" ] && kill "$pid" 2>/dev/null; wait; pkill -f -- "--user-data-dir=$dir"; rm -rf "$dir"; }
-trap cleanup EXIT
-trap 'exit 1' INT TERM HUP
-perl -e 'alarm 60; exec @ARGV' "$chrome" --headless=new --remote-debugging-port=9222 \
-  --user-data-dir="$dir" about:blank >/dev/null 2>&1 &
-pid=$!
-node test.mjs
-```

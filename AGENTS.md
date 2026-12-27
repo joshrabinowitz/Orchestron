@@ -52,7 +52,7 @@ user rather than quietly diverging from it.
 - Page, styles, and code: `index.html`
 - Music, one file per piece: `songs/` (sources and licenses: `songs/README.md`)
 - Recorded instruments: `sounds/` (source and license: `sounds/README.md`)
-- Scripts that build those two folders: `tools/`. Edit the scripts, not the
+- Scripts that build those two folders, and the Chrome test launcher: `tools/`. Edit the scripts, not the
   generated `.js` files.
 - Concept and the user's decisions: `CONCEPT.md`. Replace outdated decisions; don't
   keep a diary.
@@ -73,8 +73,19 @@ user rather than quietly diverging from it.
   slightly on every run because they contain timestamps.
 - Deploy: push to `main`. GitHub Pages publishes it within a few minutes.
 - Check changes at desktop and phone widths, and play at least one piece.
-- Run at most four headless Chromes at once, always close them, and check for leftovers before starting more. How, and why:
-  `CHROME-OVERLOAD.md`
+
+## Testing in Chrome without overloading this Mac
+
+It has 4 cores and 8 GB, and one test Chrome can use more than a core and about 1.4 GB. Details: `CHROME-OVERLOAD.md`
+
+- Start test Chromes only with `node tools/chrome-test.mjs <page> <check.mjs>`. Never launch Chrome directly.
+- At most two at once, counting other sessions and subagents. Run heavy checks (many builds of the music) one at a time.
+- If it says BUSY, wait. Don't work around it.
+- Add `--still` to any check that doesn't look at the drawing.
+- Put several small checks in one script, and keep it under a minute.
+- When giving work to a subagent, tell it these rules, and don't run your own checks while it runs its own.
+- Afterward, check for leftovers. Never use `pkill Chrome`: it closes the user's own windows.
+- Don't open the page for the user more than once per round of changes: an open tab keeps animating.
 
 ## Versions
 
