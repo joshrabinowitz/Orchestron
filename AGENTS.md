@@ -41,7 +41,7 @@ Throwaway spikes are fine if the user agrees to them; label them as throwaway.
   Check changes by running the page and listening.
 - Hit a bug or failing test: `superpowers:systematic-debugging`
 - Before saying something works: `superpowers:verification-before-completion`
-- Before merging: `superpowers:requesting-code-review`
+- Before merging: `superpowers:requesting-code-review`, kept light. This is a toy: look only for what a visitor would notice.
 - Wrap up a branch: `superpowers:finishing-a-development-branch`
 
 If the build shows the design is wrong, stop and revise the design doc with the

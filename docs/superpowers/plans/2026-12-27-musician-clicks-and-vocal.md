@@ -1,5 +1,7 @@
 # Musician clicks and a Vocal conductor: plan
 
+> Written at the time, so some details have changed since. Current decisions: `CONCEPT.md`.
+
 **Goal:** the design in `docs/superpowers/specs/2026-12-27-musician-clicks-and-vocal-design.md`.
 **Where:** all code in `index.html`. No automated tests (project rule); checks run in up to four headless Chromes at a time.
 

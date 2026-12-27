@@ -1,5 +1,7 @@
 # Recorded instruments for all twelve players
 
+> Written at the time, so some details have changed since. Current decisions: `CONCEPT.md`.
+
 Status: approved by the user on 2026-12-26
 
 ## Why

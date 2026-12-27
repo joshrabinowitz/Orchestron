@@ -48,8 +48,11 @@ in the user's chat with a friend.
 - Each piece has its own arc, which decides who plays when, and its own intensity presets.
 - Sixteen players: thirteen instruments, with a second viola, cello, and flute. A second is
   a full character with their own part, not a copy.
+- Seating, wide: strings and the singer in front, woodwinds behind them, brass along the back, timpani and bass on the
+  right, celesta on the left. Phones keep the same groups in more rows. Captions should stay clear of other players' faces.
+- The bassoon player is a sleepy bear in pajamas and a nightcap, who wants five more minutes. Captions are cheerful, never glum.
 - One singer, a baritone, sings pure notes with no words. He sings only in the slow, lyrical pieces (Air, Moonlight,
-  Gymnopédie, Seventh) and only at featured moments, except with the Vocal conductor: judicious, never mechanical, so
+  Gymnopédie, Seventh) and only at featured moments, except with the Vocal conductor, where he takes every other phrase: judicious, never mechanical, so
   his part is written by hand. He is silent below intensity -2. The user removed the soprano because she didn't sound good.
 - The celesta leads the Sugar Plum Fairy and visits Für Elise, Moonlight, and Gymnopédie for a few notes, like
   the singer. Elsewhere it rests.
@@ -65,6 +68,7 @@ in the user's chat with a friend.
 - Pieces never end early unless the listener chooses to.
 - Each player's looks and dance represent their instrument. Everyone has a chair, and a
   music stand they could really read.
+- If the recordings take a moment to load, a progress bar says so.
 - The page is compact: little scrolling.
 - No bar or note views: nobody will look at MIDI sequences.
 - Woodwinds are preferred in general: when choosing who carries a tune, pick them over

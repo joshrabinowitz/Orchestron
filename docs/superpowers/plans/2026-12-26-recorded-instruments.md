@@ -1,5 +1,7 @@
 # Recorded instruments: build plan
 
+> Written at the time, so some details have changed since. Current decisions: `CONCEPT.md`.
+
 **Goal:** nine more players use recordings, built the way the trial was.
 **Design:** `docs/superpowers/specs/2026-12-26-recorded-instruments-design.md`
 **How:** in one session on branch `recorded-instruments`. No test-driven development.

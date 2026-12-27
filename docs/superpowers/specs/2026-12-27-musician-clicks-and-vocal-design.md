@@ -1,5 +1,7 @@
 # Design: click a musician, and a Vocal conductor
 
+> Written at the time, so some details have changed since. Current decisions: `CONCEPT.md`.
+
 Status: the clicks were approved by the user on 2026-12-27. The user asked for "a conductor that favors the human voice"
 the same day; its details are Claude's proposal.
 

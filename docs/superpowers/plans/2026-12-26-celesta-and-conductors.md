@@ -1,5 +1,7 @@
 # Celesta, Sugar Plum Fairy, and Conductors: Implementation Plan
 
+> Written at the time, so some details have changed since. Current decisions: `CONCEPT.md`.
+
 > **For agentic workers:** use superpowers:executing-plans, one task at a time. No test-driven development (`AGENTS.md`).
 
 **Goal:** a celesta player, an eleventh piece, and four conductors to choose from.

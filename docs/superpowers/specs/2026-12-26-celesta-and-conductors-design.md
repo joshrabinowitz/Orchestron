@@ -1,5 +1,7 @@
 # Design: a celesta, Sugar Plum Fairy, and a choice of conductors
 
+> Written at the time, so some details have changed since. Current decisions: `CONCEPT.md`.
+
 Status: approved by the user on 2026-12-26. Changed at their request after listening: Sugar Plum is 40% slower, and
 Minimal replaces Precise.
 

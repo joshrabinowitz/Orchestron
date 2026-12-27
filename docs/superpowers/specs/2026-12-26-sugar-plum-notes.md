@@ -1,5 +1,7 @@
 # Dance of the Sugar Plum Fairy: preparation notes
 
+> Written at the time, so some details have changed since. Current decisions: `CONCEPT.md`.
+
 Status: built. The design is `2026-12-26-celesta-and-conductors-design.md`; this file records the sources.
 
 ## Notes: done

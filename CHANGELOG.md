@@ -3,6 +3,12 @@
 What changed in each version of [Orrrchestra](https://joshrabinowitz.github.io/Orchestron/), newest first.
 Versions before 0.2.7 were filled in later, from the commit history.
 
+## 0.2.11 (2026-12-27)
+
+- New seats for everyone: strings and the singer in front, woodwinds behind them, brass along the back. The sound moves with them.
+- A progress bar shows when the recorded instruments are still loading.
+- Links to the page show a description and a picture.
+
 ## 0.2.10 (2026-12-27)
 
 - A new bassoon player: a sleepy bear in striped pajamas and a nightcap, who wants five more minutes. The jester is gone.

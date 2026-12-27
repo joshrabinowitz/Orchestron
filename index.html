@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orrrchestra</title>
+<meta name="description" content="An art piece: sixteen AI players, a singer, and a conductor you choose perform eleven classical pieces in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orrrchestra">
+<meta property="og:description" content="An art piece: sixteen AI players, a singer, and a conductor you choose perform eleven classical pieces in your browser.">
+<meta property="og:url" content="https://joshrabinowitz.github.io/Orchestron/">
+<meta property="og:image" content="https://joshrabinowitz.github.io/Orchestron/docs/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face {
   font-family: 'Alegreya Sans';
@@ -61,7 +68,8 @@ nav a{color:inherit;text-decoration:none;padding:3px 0}nav a:hover{text-decorati
 #play{flex:none;width:54px;height:54px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
 #play svg{width:23px;fill:var(--ink)}
 .seek{flex:1;min-width:0}
-.now{display:flex;justify-content:space-between;gap:16px;font-size:18px;line-height:1.25;margin-bottom:4px}#time{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}#says{color:var(--sun);text-align:right}
+.now{display:flex;justify-content:space-between;gap:16px;font-size:18px;line-height:1.25;margin-bottom:4px}#loading{position:absolute;left:0;right:0;bottom:100%;background:var(--ink);color:#eee;font-size:14px;line-height:1;padding:7px 0 0;text-align:center;pointer-events:none;transition:opacity .5s}#loading[hidden]{display:block;opacity:0}#loading div{height:5px;margin-top:6px;background:#4a4f4e}#loading i{display:block;height:100%;width:0;background:var(--sun);transition:width .25s}
+#time{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}#says{color:var(--sun);text-align:right}
 #line{height:22px;display:flex;align-items:center;cursor:pointer;touch-action:none;background:linear-gradient(#7d8583,#7d8583) center/100% 6px no-repeat}#line i{height:6px;width:0;background:var(--sun);position:relative}#line i:after{content:"";position:absolute;right:-8px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--sun)}
 #arc{position:relative}.scale{position:absolute;right:100%;margin-right:8px;height:120px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:14px;line-height:1;color:var(--grey)}
 #wave{display:flex;align-items:flex-end;gap:3px;height:120px;cursor:crosshair;touch-action:none;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;margin-bottom:14px}#wave i{flex:1;position:relative;background:#9aa19f;min-width:1px;border-radius:2px}#wave i.p{background:var(--sun)}
@@ -92,12 +100,12 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">Orrrchestra <small id="version">v0.2.10</small></div><nav><a href="#stage">Tonight</a><a href="#leader">Conductor</a><a href="#arc">Intensity</a><a href="#room">Room</a><a href="#style">Style</a></nav></header>
+<header><div class="logo">Orrrchestra <small id="version">v0.2.11</small></div><nav><a href="#stage">Tonight</a><a href="#leader">Conductor</a><a href="#arc">Intensity</a><a href="#room">Room</a><a href="#style">Style</a></nav></header>
 <div class="pieces" id="pieces" role="group" aria-label="Choose a piece"></div>
 <div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Sixteen players, a singer, and a conductor, who decides who performs. Tap a player to have them sit out, tap again to make them a lead, and once more to bring them back. Tap the conductor to change the pace.</p></div>
 </div>
 <div id="stage"><svg id="pit" role="group" aria-label="The orchestra pit"></svg></div>
-<div id="bar"><div class="wrap">
+<div id="bar"><div id="loading" role="progressbar" aria-label="Loading the instruments" aria-valuemin="0" aria-valuemax="100" hidden><span></span><div><i></i></div></div><div class="wrap">
 <button id="play" aria-label="Play"></button>
 <div class="seek"><div class="now"><span id="time">0:00 / 0:00</span><span id="says"></span></div><div id="line" role="slider" tabindex="0" aria-label="Position in the piece" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="cap"><span id="c1"></span><span id="c2"></span></div></div>
 <label class="sl pace"><span><b>Pace</b><output></output></span><input id="pace" type="range" min="50" max="125" step="5" value="100" aria-label="Pace"></label>
@@ -139,26 +147,26 @@ const P=SONGS.map(s=>{const parts=s.parts.map(([tier,a])=>{const seg=Array.from(
 
 /* id, colour, register, wide x,y, tall x,y */
 const PL=[
-['Violin',R,76,300,640,60,815],
-['Viola',R,64,425,505,128,692],
-['Cello',R,52,905,432,365,645],
-['Bass',R,40,1145,640,540,815],
-['Flute',B,84,95,575,62,545],
-['Oboe',B,74,345,300,300,405],
-['Clarinet',B,67,500,232,428,440],
-['Bassoon',B,48,660,200,538,545],
-['Horn',O,58,820,204,85,265],
-['Trumpet',O,70,970,228,185,195],
-['Trombone',O,50,1112,290,297,185],
-['Timpani',G,43,1345,592,525,300],
+['Violin',R,76,300,645,60,815],
+['Viola',R,64,512,682,150,958],
+['Cello',R,52,1134,650,540,815],
+['Bass',R,40,1345,582,536,545],
+['Flute',B,84,570,430,242,648],
+['Oboe',B,74,322,312,300,405],
+['Clarinet',B,67,872,430,360,650],
+['Bassoon',B,48,472,238,424,440],
+['Horn',O,58,718,198,88,268],
+['Trumpet',O,70,962,236,228,196],
+['Trombone',O,50,1122,312,372,196],
+['Timpani',G,43,1240,424,508,272],
 /* seconds: they share an instrument's sound, but have their own part, looks, and character */
-['Viola 2',R,60,572,432,235,645],
-['Cello 2',R,48,1040,505,472,692],
-['Flute 2',B,75,205,415,172,440],
+['Viola 2',R,60,418,508,128,692],
+['Cello 2',R,48,1026,508,472,692],
+['Flute 2',B,75,198,428,170,440],
 /* a singer, beside the conductor. His part is written by hand, in tools/songs.py */
-['Baritone','#b02a5b',57,926,682,446,958],
+['Baritone','#b02a5b',57,936,684,450,958],
 /* leads the Sugar Plum Fairy, and visits a few other pieces */
-['Celesta',G,84,1262,425,410,205]
+['Celesta',G,84,98,578,66,548]
 ].map((a,i)=>({i,id:a[0],kin:a[0].replace(' 2',''),name:(a[0].endsWith('2')?'second ':'')+a[0].replace(' 2','').toLowerCase(),c:a[1],reg:a[2],voice:a[1]=='#b02a5b',w:[a[3],a[4]],t:[a[5],a[6]],hit:0}));
 let PASS=8,arrs=[];
 /* guests join for chosen moments, and are not counted among the players: the singer, and the celesta outside its own piece */
@@ -484,15 +492,20 @@ function build(){WAYS.clear();
  if(off.size)ev=ev.filter(e=>!off.has(e.p));ev.sort((a,b)=>a.t-b.t);PL.forEach(plan);total=Math.max(off.size?T:0,ev.reduce((m,e)=>Math.max(m,e.t+e.d),1))+2.5 /* let the last note ring */}
 /* recorded instruments: sounds/*.js, loaded after the page; the synth plays until they are ready */
 const BANK={};let real=true;
+/* loading the recordings: each instrument counts once when its file arrives, and again when it is ready to play. The bar shows only if this takes a moment */
+const KINS=[...new Set(PL.map(p=>p.kin))],arrived=new Set,missing=new Set;let slow=false;
+function loading(){const ready=KINS.filter(k=>BANK[k]).length,done=ready+missing.size>=KINS.length,x=Math.round(100*(ready+KINS.filter(k=>BANK[k]||arrived.has(k)).length+2*missing.size)/(2*KINS.length)),b=$('#loading');
+ b.hidden=done||!slow;b.querySelector('span').textContent=done?'':`Loading the instruments: ${ready} of ${KINS.length}`;b.querySelector('i').style.width=x+'%';b.setAttribute('aria-valuenow',x)}
+setTimeout(()=>{slow=true;loading()},400);
 async function gotSound(id){
  const dec=new OfflineAudioContext(1,1,44100),out={};
  try{for(const[k,l]of Object.entries(SND[id]))out[k]=await Promise.all(l.map(async([m,b])=>{const a=await dec.decodeAudioData(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer),x=a.getChannelData(0);
   let s=0;while(s<x.length&&Math.abs(x[s])<.008)s++;/* start where the note really speaks, so notes written together sound together however slowly an instrument starts */
   const w=a.sampleRate*.01|0,E=[];for(let i=0;i<50&&s+(i+1)*w<x.length;i++){let q=0;for(let z=0;z<w;z++)q+=x[s+i*w+z]**2;E.push(Math.sqrt(q/w))}const top=Math.max(...E),on=E.findIndex(v=>v>=.45*top)*.01;
   return{m,a,s:Math.max(0,s/a.sampleRate-.002+Math.max(0,on-.015))}}));
- BANK[id]=out;delete SND[id]}catch(e){console.warn('Using the synth for '+id,e)}sayReal()}
-function sayReal(){const n=Object.keys(BANK);$('#real').textContent=real?'Sound: recorded':'Sound: synth';$('#real').setAttribute('aria-pressed',real);
- $('#realnote').textContent=!real?'Everyone is synthesized.':n.length==14?'Everyone is recorded.':n.length?`Recorded so far: ${n.map(x=>x.toLowerCase()).sort().join(', ')}. The rest are synthesized.`:'Recordings are loading. The synth plays until then.'}
+ BANK[id]=out;delete SND[id]}catch(e){missing.add(id);console.warn('Using the synth for '+id,e)}sayReal()}
+function sayReal(){loading();const n=Object.keys(BANK);$('#real').textContent=real?'Sound: recorded':'Sound: synth';$('#real').setAttribute('aria-pressed',real);
+ $('#realnote').textContent=!real?'Everyone is synthesized.':n.length==KINS.length?'Everyone is recorded.':n.length?`Recorded so far: ${n.map(x=>x.toLowerCase()).sort().join(', ')}. The rest are synthesized.`:'Recordings are loading. The synth plays until then.'}
 /* a note more than 5 semitones past the recordings moves by octaves; the first three were approved without this */
 function reach(n,id,B){if(id=='Violin'||id=='Cello'||id=='Horn')return n;const m=Object.values(B).flat().map(z=>z.m),lo=Math.min(...m)-5,hi=Math.max(...m)+5;while(n<lo)n+=12;while(n>hi)n-=12;return n}
 /* one volume control per player, so a held note can stop when they are asked to sit out */
@@ -719,7 +732,7 @@ function smile(p,t,w){const F=FEAT[p.id],when=off.has(p.i)?'off':ended?'end':p.t
 /* a music stand in front of its player, on the conductor's side. It faces the player, so we see its back and the tops of the pages */
 const stand=(x,h=0)=>{const d=x<0?1:-1;return`<g transform="translate(${x} 12)"><ellipse cy="-1" rx="17" ry="4" fill="url(#gS)"/><path d="M0 ${-44-h}V-12M0 -14L-13 0M0 -14L13 0M0 -14V2" stroke="${K}" stroke-width="3" stroke-linecap="round" fill="none"/><g transform="translate(0 ${-h}) skewY(${8*d})"><path d="M-19 -74L-1 -72V-50H-19zM19 -74L1 -72V-50H19z" fill="#fffdf5" stroke="#b9b2a2"/><path d="M-22 -67H22L20 -41H-20z" fill="#2f2f35" stroke="#111" stroke-width="1.500"/><path d="M-15 -61H15M-14 -47H14" stroke="#5b5b65" stroke-width="2"/><path d="M-22 -41H22" stroke="#111" stroke-width="4" stroke-linecap="round"/></g></g>`};
 const LOW={Celesta:6,Baritone:-12,Cello:-15,'Cello 2':-15,Bass:-13,Timpani:14}; /* stand heights, so bow hands stay in view */
-const STANDS={Celesta:-66,Baritone:50,'Viola 2':44,'Cello 2':-58,'Flute 2':42,Violin:44,Viola:44,Cello:-58,Bass:-60,Flute:44,Oboe:42,Clarinet:42,Bassoon:46,Horn:46,Trumpet:-42,Trombone:-42,Timpani:-90};
+const STANDS={Celesta:66,Baritone:-50,'Viola 2':44,'Cello 2':-58,'Flute 2':42,Violin:44,Viola:44,Cello:-58,Bass:-60,Flute:44,Oboe:42,Clarinet:-42,Bassoon:46,Horn:46,Trumpet:-42,Trombone:-42,Timpani:-90};
 const lg=(id,a,b,x=0,y=1)=>`<linearGradient id="${id}" x2="${x}" y2="${y}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`,rg=(id,a,b,o='')=>`<radialGradient id="${id}" cx=".38" cy=".3" r=".8"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"${o}/></radialGradient>`;
 const DEFS='<defs>'+Object.entries(LOOK).map(([k,v])=>lg('c'+k.replace(' ',''),...v.coat,.5)).join('')+lg('gO','#ffd467','#b97a08',.5)+rg('gW','#ffffff','#e4dccb')+rg('gY','#ffd467','#dd9510')+rg('gK','#4a4a4f','#0d0d0f')+rg('gB','#c08a52','#94602f')+lg('gV','#c0702f','#5f2a10',1)+lg('gC','#f39a5c','#8f3512',1)+lg('gF','#f6deb2','#d9ab6b')+lg('gM','#e2b878','#b98243')+rg('gP','#fff0cf','#e0b878')
 +`<radialGradient id="gS"><stop stop-color="#3b1d05" stop-opacity=".5"/><stop offset="1" stop-color="#3b1d05" stop-opacity="0"/></radialGradient><linearGradient id="gL" x2="0" y2="1"><stop stop-color="#ffd76a" stop-opacity="0"/><stop offset="1" stop-color="#ffdf8a" stop-opacity=".75"/></linearGradient></defs>`;
@@ -767,7 +780,7 @@ Baritone:{want:'to purr in public',rest:[['humming, silently',.3],['minding the 
 'Flute 2':{want:'to be the moon',rest:[['only up at night',.3],['watching everyone',.7],['blinking slowly',.2]],play:[['casting moonlight',.8],['very low, very soft',.5]],front:'full moon',told:'who?',end:'off to hunt'},
 Violin:{want:'to be adored',rest:[['ready for the tune',1],['practicing a bow',.3],['admiring the flute',.6]],play:[['showing off',1],['wants more light',.7]],front:'adored at last',told:'sitting up straight',end:'expecting roses'},
 Viola:{want:'to be noticed',rest:[['ready to help',.4],['humming along',.8],['quite happy here',.1]],play:[['filling gaps',.6],['quietly proud',.9]],front:'noticed!',told:'so grateful',end:'waving to Mum'},
-Cello:{want:'to be understood',rest:[['thinking of a friend',.2],['daydreaming',.5],['enjoying the view',.3]],play:[['deep in feeling',1],['nearly floating',.6]],front:'telling the truth',told:'feels seen',end:'still in the music'},
+Cello:{want:'to be understood',rest:[['thinking of you',.2],['daydreaming',.5],['enjoying the view',.3]],play:[['deep in feeling',1],['nearly floating',.6]],front:'telling the truth',told:'feels seen',end:'still in the music'},
 Bass:{want:'to keep it easy',rest:[['perfectly content',.3],['in no hurry',.1],['in a private groove',1]],play:[['holding it all up',.7],['cool about it',.4]],front:'with pleasure',told:'one slow nod',end:'nods, once'},
 Flute:{want:'to leave the ground',rest:[['eyeing the window',.7],['preening',.4],['light-headed',1]],play:[['almost airborne',1],['chasing a breeze',.8]],front:'flying',told:'a flutter',end:'landing'},
 Oboe:{want:'to be correct',rest:[['checking the score',.4],['choosing a reed',1],['counting properly',.6]],play:[['being correct',.6],['every note in place',.4]],front:'correct, out loud',told:'making a note',end:'not one mistake'},
@@ -1116,7 +1129,7 @@ function frame(ms){
  const tm=clock(n/rate)+' / '+clock(total/rate);if($('#time').textContent!=tm)$('#time').textContent=tm;
  requestAnimationFrame(frame)}
 addEventListener('resize',()=>{if((innerWidth<700)!=tall)scene()});
-$('#real').onclick=()=>{real=!real;sayReal()};sayReal();[...new Set(PL.map(p=>p.kin))].forEach(k=>{const n=k.toLowerCase(),s=document.createElement('script');s.async=true;s.src='sounds/'+n+'.js';document.head.append(s)});
+$('#real').onclick=()=>{real=!real;sayReal()};sayReal();KINS.forEach(k=>{const n=k.toLowerCase(),s=document.createElement('script');s.async=true;s.onload=()=>{arrived.add(k);loading()};s.onerror=()=>{missing.add(k);sayReal()};s.src='sounds/'+n+'.js';document.head.append(s)});
 sliders();roomControls();showConductor();scene();load(P.findIndex(p=>p.id=='gymnopedie'));requestAnimationFrame(frame);
 </script>
 </body>
