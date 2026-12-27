@@ -3,8 +3,10 @@
 What changed in each version of [Orrrchestra](https://joshrabinowitz.github.io/Orchestron/), newest first.
 Versions before 0.2.7 were filled in later, from the commit history.
 
-## Unreleased
+## 0.2.10 (2026-12-27)
 
+- A new bassoon player: a sleepy bear in striped pajamas and a nightcap, who wants five more minutes. The jester is gone.
+- The players' captions are more cheerful.
 - The musicians and the conductor change their expressions: happy, dreamy, curious, amazed, laughing, winking. Nobody looks sad, grumpy, or angry.
 - With several leads, someone always plays the whole tune.
 - Choosing the same conductor again, or moving along the piece, keeps you there when a piece ends.
