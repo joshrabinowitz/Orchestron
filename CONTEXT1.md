@@ -32,6 +32,8 @@ conductor.
   bar or note views, because nobody will look at MIDI sequences. The Grieg sounds good.
 - Then: a slower Toccata with a natural swing, and intensity cut to half, so the styles
   and world sliders do more of the work.
+- Players play the written notes by default, with no Traditional slider. The shape's force
+  was halved again. The Players and Rehearsals sections were removed.
 - Clicking a player in the pit urges them to change their style.
 - Pieces never end early unless the listener chooses to, so they are complete scores or
   movements, not excerpts. Exception: the Bumblebee, whose form is ours.
@@ -42,8 +44,8 @@ conductor.
   intensity controls, style sliders, two zooms, and ten pieces.
 - Recorded instruments: all twelve players, after the user called the violin, cello,
   and horn trial a win. The synth remains as a fallback and a comparison.
-- Only illustrated, not real: the rehearsals, the arguments, and the wrong notes.
-  Players do not yet listen to each other or change between performances.
+- Not real yet: rehearsals, arguments, and wrong notes. Players do not listen to each
+  other or change between performances.
 - Not started: a human conductor, 3D, and projections.
 
 ## Pieces (hand-picked by the user)

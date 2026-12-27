@@ -56,7 +56,8 @@ user rather than quietly diverging from it.
   dependencies, build step, linter, or automated tests.
 - Run: `open index.html`. It must keep working from a folder, without a server,
   so load data with `<script>` tags, not `fetch`.
-- Rebuild the music: `python3 tools/songs.py`
+- Rebuild the music: `python3 tools/songs.py`, then raise `?v=` on the song scripts in
+  `index.html`, or browsers may pair old songs with the new page and break
 - Rebuild the recordings (Mac only): `python3 tools/sounds.py`. The files change
   slightly on every run because they contain timestamps.
 - Deploy: push to `main`. GitHub Pages publishes it within a few minutes.
@@ -66,4 +67,4 @@ user rather than quietly diverging from it.
 
 - Use only music and recordings we may publish, and credit them in the folder's
   README. `songs/moonlight.js` and `songs/air.js` must stay CC BY-SA 4.0.
-- Label made-up content, such as the rehearsal numbers, as made up.
+- Label made-up content as made up.

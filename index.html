@@ -51,7 +51,7 @@ nav a{color:inherit;text-decoration:none;padding:6px 0}nav a:hover{text-decorati
 #pit text{font:400 17px "Alegreya Sans",sans-serif;text-anchor:middle;fill:var(--ink)}
 #pit .nm{font-weight:700;font-size:18px}
 #pit.tall text{font-size:19px}#pit.tall .nm{font-size:21px}
-.pl{cursor:pointer;transition:opacity .4s}.pl.dim{opacity:.28}.pl:focus{outline:none}.pl:focus .spot{stroke:var(--ink);stroke-width:4}
+.pl{cursor:pointer}.pl:focus{outline:none}.pl:focus .spot{stroke:var(--ink);stroke-width:4}
 .spot{fill:#fff;opacity:.6;transition:fill .15s,opacity .15s}.beam{opacity:0;transition:opacity .25s;pointer-events:none}.pl.on .beam{opacity:.8}.pl.on .spot{fill:#ffe9a8;opacity:1}
 .eyes{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
@@ -70,36 +70,26 @@ nav a{color:inherit;text-decoration:none;padding:6px 0}nav a:hover{text-decorati
 .zoom i{border:2px solid;display:block}.zoom [aria-pressed=true]{color:var(--sun);font-weight:700}
 section{padding-top:88px;scroll-margin-top:0}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:34px}.sh p{margin:0;max-width:560px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 40px}
-.card{display:block;width:100%}.card .top{display:flex;justify-content:space-between;align-items:baseline}
-.card h3{font-size:22px}.card small{color:var(--grey);font-size:15px}
-.card svg{width:100%;height:110px;display:block;margin:6px 0}.card.solo{box-shadow:0 0 0 10px #fff,0 0 0 12px currentColor}
-.card p{margin:0;color:var(--ink)}
-.two{display:grid;grid-template-columns:2.2fr 1fr;gap:72px}
-table{width:100%;border-collapse:collapse;margin-top:18px}th{font-weight:400;color:var(--grey);font-size:16px}
-th,td{text-align:left;padding:12px 16px 12px 0;vertical-align:top;border-bottom:1px solid var(--line)}tr:last-child td{border:0}
-.two h3{font-size:25px;line-height:1.2}.two svg{width:100%;margin-top:18px}.two svg text{font:15px "Alegreya Sans",sans-serif;fill:var(--grey)}
 .pieces{display:flex;flex-wrap:wrap;gap:4px 26px;padding-top:22px}.pieces button{padding:5px 0;border-bottom:3px solid transparent}
 .pieces button[aria-pressed=true]{color:var(--red);border-color:var(--red);font-weight:700}.pieces button:hover{color:var(--red)}
 section[id]{scroll-margin-top:-40px}.acts{align-items:center;flex-wrap:wrap}#realnote{font-size:16px;color:var(--grey)}.acts{display:flex;gap:14px;margin:-8px 0 30px}.acts button{border:2px solid var(--ink);border-radius:99px;padding:7px 20px}.acts button:hover{background:var(--ink);color:#fff}
-.sls{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px}.four{grid-template-columns:repeat(4,1fr)}.rh{font-size:26px;margin:44px 0 20px}
+.sls{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px}.rh{font-size:26px;margin:44px 0 20px}
 .sl{display:flex;flex-direction:column}.sl span{display:flex;justify-content:space-between;gap:10px;line-height:1.2}.sl output{color:var(--grey);font-variant-numeric:tabular-nums lining-nums}.sl small{font-size:16px;line-height:1.3;color:var(--grey)}
 .sl input{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:2px 0;background:linear-gradient(90deg,var(--red) var(--v),var(--line) var(--v)) center/100% 4px no-repeat;cursor:pointer;touch-action:pan-y}
 .sl input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--ink);border:0}.sl input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ink);border:0}
 footer a{color:inherit}footer{color:var(--grey);padding-top:80px;padding-bottom:60px;font-size:17px}
-@media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr;gap:48px}.sls,.four{grid-template-columns:1fr 1fr}.sh{display:block}.sh p{margin-top:14px}}
+@media(max-width:1000px){.sls{grid-template-columns:1fr 1fr}.sh{display:block}.sh p{margin-top:14px}}
 @media(max-width:700px){body{font-size:18px}.wrap{padding:0 20px}header{padding-top:18px}nav{gap:20px;font-size:17px}
 .hero{display:block;padding-top:28px;min-height:0}.hero .intro{font-size:18px}section{padding-top:60px}
 #bar .wrap{gap:10px 14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}#play{width:52px;height:52px}#play svg{width:22px}#wave{height:38px;gap:1px}.cap{font-size:13px;margin-top:2px}
 .zoom{width:100%;justify-content:space-between}.zoom button{height:30px;width:auto;flex-direction:row;align-items:center}.zoom i{transform:scale(.8)}
-.cards{gap:30px 20px}.card small{display:block}.card .top{display:block}.card svg{height:80px}.card p{font-size:16px;line-height:1.3}
-.pieces{gap:2px 18px;padding-top:12px;font-size:17px}.sls{grid-template-columns:1fr;gap:20px}nav{gap:14px}td,th{padding-right:10px;font-size:16px}}
+.pieces{gap:2px 18px;padding-top:12px;font-size:17px}.sls{grid-template-columns:1fr;gap:20px}nav{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.eyes{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">Orrrchestra</div><nav><a href="#stage">Tonight</a><a href="#style">Style</a><a href="#players">Players</a><a href="#rehearsals">Rehearsals</a></nav></header>
+<header><div class="logo">Orrrchestra</div><nav><a href="#stage">Tonight</a><a href="#style">Style</a></nav></header>
 <div class="pieces" id="pieces" role="group" aria-label="Choose a piece"></div>
 <div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Twelve players and one conductor. Tap a player to urge them into a new style. Tap the conductor to argue about the tempo.</p></div>
 </div>
@@ -111,31 +101,29 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:80px;padding-bottom:
 <div class="zoom" id="zoom" role="group" aria-label="Zoom"></div>
 </div></div>
 <main class="wrap">
-<section id="style"><div class="sh"><h2>Change the style</h2><p>Slide while it plays, and mix as many as you like. Tap a player in the pit to change just one. “Set all to zero” sends everyone back to their own way.</p></div>
+<section id="style"><div class="sh"><h2>Change the style</h2><p>Slide while it plays, and mix as many as you like. Tap a player in the pit to change just one. “Set all to zero” brings everyone back to the written notes.</p></div>
 <div class="acts"><button id="dice">Surprise me</button><button id="zero">Set all to zero</button><button id="real" aria-pressed="true">Sound: recorded</button><small id="realnote"></small></div>
-<div class="sls four" id="sty"></div><h3 class="rh">Around the world</h3><div class="sls" id="reg"></div></section>
-<section id="players"><div class="sh"><h2>Twelve parts, twelve ways</h2><p><b id="where"></b>, following the music. <b style="color:#666">Grey</b> is the written part. <b>Outlines</b> are notes a player left out. <b><span style="color:var(--red)">Co</span><span style="color:var(--blue)">lo</span><span style="color:var(--ochre)">u</span><span style="color:var(--green)">r</span></b> is what they played instead. Tap one to hear it alone.</p></div><div class="cards" id="cards"></div></section>
-<section id="rehearsals" class="two"><div><h2>What they argued about</h2><table><thead><tr><th>Bar<th>Player<th>What happened<th>Conductor said</thead><tbody id="args"></tbody></table></div>
-<div><h3>Six rehearsals: fewer ideas, more of them good</h3><svg id="chart" viewBox="0 0 380 250" role="img" aria-label="New ideas fell from 41 to 9 over six rehearsals while ideas kept rose from 6 to 18"></svg></div></section>
-<footer>The players follow rules, not a script: change the piece and they rearrange it their own way. The music is <span class="cmp"></span>’s own notes, orchestrated for these twelve where needed, from free editions by the <a href="https://www.mutopiaproject.org/">Mutopia Project</a> (<a href="https://github.com/joshrabinowitz/Orchestron/blob/main/songs/README.md">sources and licenses</a>). The rehearsal numbers and arguments are made up. Each world slider borrows a few traits from a large and varied region; it is a sketch, not the real tradition.</footer>
+<div class="sls" id="sty"></div><h3 class="rh">Around the world</h3><div class="sls" id="reg"></div></section>
+<footer>The players start from the written notes. Urge one, or move a slider, and they rearrange their part by rule, not from a script. The music is <span class="cmp"></span>’s own notes, orchestrated for these twelve where needed, from free editions by the <a href="https://www.mutopiaproject.org/">Mutopia Project</a> (<a href="https://github.com/joshrabinowitz/Orchestron/blob/main/songs/README.md">sources and licenses</a>). Each world slider borrows a few traits from a large and varied region; it is a sketch, not the real tradition.</footer>
 </main>
-<script src="songs/grieg.js"></script>
-<script src="songs/toccata.js"></script>
-<script src="songs/elise.js"></script>
-<script src="songs/fifth.js"></script>
-<script src="songs/moonlight.js"></script>
-<script src="songs/gymnopedie.js"></script>
-<script src="songs/nachtmusik.js"></script>
-<script src="songs/air.js"></script>
-<script src="songs/bumblebee.js"></script>
-<script src="songs/seventh.js"></script>
+<!-- raise v whenever the song files change, so browsers do not mix old songs with a new page -->
+<script src="songs/grieg.js?v=2"></script>
+<script src="songs/toccata.js?v=2"></script>
+<script src="songs/elise.js?v=2"></script>
+<script src="songs/fifth.js?v=2"></script>
+<script src="songs/moonlight.js?v=2"></script>
+<script src="songs/gymnopedie.js?v=2"></script>
+<script src="songs/nachtmusik.js?v=2"></script>
+<script src="songs/air.js?v=2"></script>
+<script src="songs/bumblebee.js?v=2"></script>
+<script src="songs/seventh.js?v=2"></script>
 <script>
 const $=s=>document.querySelector(s),R='#d4351c',B='#1e5c9b',O='#c98200',G='#2e7d57',K='#1a1a1a',Y='#f4b223',W='#fff';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* songs/*.js: times in quarter notes, stored as 48ths [gap, pitch, length]; one real part per player, split into segments */
 const unpack=a=>{const o=[];let t=0;for(let i=0;i<a.length;i+=3){t+=a[i];o.push({t:t/48,n:a[i+1],d:a[i+2]/48})}return o};
 const P=SONGS.map(s=>{const parts=s.parts.map(([tier,a])=>{const seg=Array.from({length:s.segs},()=>[]);unpack(a).forEach(x=>{const k=Math.min(s.segs-1,Math.floor(x.t/s.len+1e-6));seg[k].push({...x,t:x.t-k*s.len})});return{tier,seg}});
- return{...s,parts,notes:unpack(s.mel),cmp:s.by.split(',')[0].split(' ').pop()}});
+ return{...s,parts,cmp:s.by.split(',')[0].split(' ').pop()}});
 
 /* id, colour, register, entry pass, verb, motto, wide x,y, tall x,y */
 const PL=[
@@ -152,9 +140,9 @@ const PL=[
 ['Trombone',O,50,5,'sliding','Lives between the notes.',1170,349,372,200],
 ['Timpani',G,43,5,'rolling','Two notes, many opinions.',1332,558,515,265]
 ].map((a,i)=>({i,id:a[0],c:a[1],reg:a[2],ent:a[3],verb:a[4],motto:a[5],w:[a[6],a[7]],t:[a[8],a[9]],hit:0}));
-let PASS=8,arrs=[],shown=-1;
+let PASS=8,arrs=[];
 
-/* each player's habits, applied to their own part, one segment at a time */
+/* each player's habits, used when a player is urged to play their own way */
 function arrange(id,pc,N){
  const out=[];if(!N.length)return out;
  const pcs=new Set(N.map(x=>x.n%12)),last=N.length-1;let L=0;N.forEach((x,i)=>{if(x.d>=N[L].d-.01)L=i});
@@ -178,8 +166,8 @@ function arrange(id,pc,N){
  default:keep(x)}});
  return out}
 
-/* ---------- style sliders: every value 0..1, all zero = the players' own arrangement ---------- */
-const STY=[['jazz','Jazzy','Rich chords, a walking bass, notes approached from next door'],['trad','Traditional','Player by player, back to exactly what was written'],['swing','Swing','Long-short, long-short, with a ride cymbal'],['avant','Avant-garde','Leaps, clusters, slides, sudden silence']];
+/* ---------- style sliders: every value 0..1, all zero = the notes as written ---------- */
+const STY=[['jazz','Jazzy','Rich chords, a walking bass, notes approached from next door'],['swing','Swing','Long-short, long-short, with a ride cymbal'],['avant','Avant-garde','Leaps, clusters, slides, sudden silence']];
 const REG=[ /* key, label, traits, scale in cents above the tonic */
 ['waf','West Africa','Twelve-beat bell pattern, seven even steps to the octave',[0,171,343,514,686,857,1029]],
 ['saf','Southern Africa','Interlocking mbira-style plucking and a shaker'],
@@ -194,7 +182,7 @@ const REG=[ /* key, label, traits, scale in cents above the tonic */
 ['nam','North America','Blues scale, scooped notes, backbeat',[0,300,500,600,700,1000]],
 ['pac','Pacific Islands','Fast slit-drum patterns, voices moving in parallel']];
 /* tapping a player in the pit urges them into one of these, for them alone: [label, strengths added to the sliders] */
-const URGE=[['jazzy',{jazz:1,swing:.8}],['as written',{trad:1}],['swinging',{swing:1}],['avant-garde',{avant:.8}],['West African',{waf:1}],['Middle Eastern',{mena:1}],['South Asian',{sas:1}],['East Asian',{eas:1}],['Southeast Asian',{sea:1}],['Eastern European',{eeu:1}],['Western European',{weu:1}],['Latin',{lat:1}],['North American',{nam:1}],['Pacific',{pac:1}]];
+const URGE=[['jazzy',{jazz:1,swing:.8}],['their own way',{habit:1}],['swinging',{swing:1}],['avant-garde',{avant:.8}],['West African',{waf:1}],['Middle Eastern',{mena:1}],['South Asian',{sas:1}],['East Asian',{eas:1}],['Southeast Asian',{sea:1}],['Eastern European',{eeu:1}],['Western European',{weu:1}],['Latin',{lat:1}],['North American',{nam:1}],['Pacific',{pac:1}]];
 const urge=p=>{
  const tune=()=>ev.filter(e=>e.p==p.i&&!e.x).map(e=>[e.t.toFixed(2),e.n.toFixed(1),e.gl||0].join()),was=tune(),old=new Set(was),f=frac(now());
  /* skip a style that would leave this player sounding the same in this piece */
@@ -206,7 +194,7 @@ let curI=0,shaping=false;
 /* intensity across the performance, 78 steps of 0..1: louder, faster, more players */
 let drawn=false;
 const RN=78,SHAPES={Original:null,Arch:x=>.3+.6*Math.sin(Math.PI*x),Build:x=>x,Waves:x=>.5-.45*Math.cos(x*6*Math.PI),Fade:x=>1-x,'Full blast':()=>1};
-const FORCE=.5; /* how far the shape pushes loudness and speed; 1 is full. Who joins in still uses the whole shape. */
+const FORCE=.25; /* how far the shape pushes loudness and speed; 1 is full. Who joins in still uses the whole shape. */
 let ramp=Array(RN).fill(0);
 /* a piece's own shape: one arch per phrase, [end beat, peak, where the peak falls, speed], tallest where the music peaks */
 function own({arc:A,len,segs}){
@@ -217,7 +205,7 @@ const level=f=>{const x=Math.max(0,Math.min(1,f))*(RN-1),a=Math.floor(x);return 
 const frac=x=>{const w=where(x);return(w.k+Math.min(1,w.beat/cur.len))/PASS},unfrac=f=>{const y=Math.max(0,Math.min(.9999,f))*PASS,k=Math.floor(y);return spans[k][0]+(y-k)*cur.len*spans[k][1]};
 function build(){
  const pc=cur,i=curI,{ton,minor,pair}=pc;PASS=pc.segs;
- arrs=Array.from({length:PASS},(_,k)=>PL.map((p,j)=>{const N=pc.parts[j].seg[k];return(j*5%12+.5)/12<Z.trad||p.own?.[1].trad||(p.id=='Oboe')?N.map(x=>({...x,k:'keep'})):arrange(p.id,pc,N)}));
+ arrs=Array.from({length:PASS},(_,k)=>PL.map((p,j)=>{const N=pc.parts[j].seg[k];return p.own?.[1].habit?arrange(p.id,pc,N):N}));
  /* each scale degree moves to one region's tuning, so all players agree on pitch */
  const tune=V=>{const sc=REG.filter(r=>r[3]&&V[r[0]]>0),tot=sc.reduce((q,r)=>q+V[r[0]],0);
  return n=>{const c=((n-ton)%12+12)%12;let u=hash(c,91)*Math.max(1,tot);for(const r of sc){u-=V[r[0]];if(u<0){const l=typeof r[3]=='function'?r[3](minor):r[3];let b=0,bd=99;[...l,1200].forEach(v=>{const d=Math.abs(v/100-c);if(d<bd){bd=d;b=v/100}});return n-c+b}}return n};},bend=tune(Z);
@@ -232,9 +220,9 @@ function build(){
  for(let k=0;k<PASS;k++){
   let I=0;for(let z=0;z<8;z++)I+=level((k+(z+.5)/8)/PASS)/8;K0=k*pc.len;const st=I*8,s=pc.u/pace(pc,K0+pc.len/2)/(1+(Math.max(pc.acc,1.15)-1)*I*FORCE),loud=1,lay=1;spans.push([T,s]);
   /* loudness follows the shape one bar at a time; the style sliders' own sounds (o.x) keep their full strength */
-  const put=(f,t,d,n,p,v,o)=>{const a=f(t);ev.push({t:T+a*s,d:Math.max(.03,(f(t+d)-a)*s),n,p,v:v*(.34+.66*(o.x?1:FORCE)*level((k+(Math.floor(t/pc.bar+1e-6)+.5)*pc.bar/pc.len)/PASS)),...o})};
+  const put=(f,t,d,n,p,v,o)=>{const a=f(t);ev.push({t:T+a*s,d:Math.max(.03,(f(t+d)-a)*s),n,p,v:v*(.34+(o.x?0:.08)+.66*(o.x?1:FORCE)*level((k+(Math.floor(t/pc.bar+1e-6)+.5)*pc.bar/pc.len)/PASS)),...o})};
   const walk=t=>hash(slot(t),k,5)<Z.jazz;
-  PL.forEach((p,j)=>{if(solo!==j&&!p.own&&st<pc.parts[j].tier)return;
+  PL.forEach((p,j)=>{if(!p.own&&st<pc.parts[j].tier)return;
    const own=p.own?.[1],W=own?{...Z,...own}:Z,bend_=own?tune(REG.some(r=>r[3]&&own[r[0]])?own:Z):bend,both_=own?.swing?t=>lop(swing(t,Math.max(Z.swing,own.swing))):both;
    arrs[k][j].forEach((x,q)=>{if(x.k=='drop'||(j==3&&walk(x.t)))return;const r=z=>hash(j,q,k,z),o={pz:st<2&&i==0};let n=bend_(x.n),t=x.t,v=loud;if((j==3||own?.lat)&&t>=.25&&r(20)<W.lat*.7)t-=.25;
     if(r(1)<W.avant*.22)return;
@@ -264,7 +252,7 @@ function build(){
   pat(Z.nam,'x.......x.x.....','drum',38,.22);pat(Z.nam,'....x.......x...','noise',70,.16);
   pat(Z.pac,'x.xxx.x.X.XXX.X.','slit',67,.1);
   T+=pc.len*s}
- arr=arrs[Math.max(0,Math.min(PASS-1,shown))];ev.sort((a,b)=>a.t-b.t);total=ev.reduce((m,e)=>Math.max(m,e.t+e.d),1)+2.5 /* let the last note ring */}
+ ev.sort((a,b)=>a.t-b.t);total=ev.reduce((m,e)=>Math.max(m,e.t+e.d),1)+2.5 /* let the last note ring */}
 /* recorded instruments: sounds/*.js, loaded after the page; the synth plays until they are ready */
 const BANK={};let real=true;
 async function gotSound(id){
@@ -304,7 +292,7 @@ function extra(e,at){
  else if(e.x=='metal'){vol*=.9;fade(.45);osc('sine',f,.45);osc('sine',f*2.76,.45)}
  else if(e.x=='pluck'){vol*=1.2;fade(.4);osc('triangle',f,.4)}
  else{const w=e.x=='whistle',a=Math.min(w?.02:.05,D/3),q=AC.createBiquadFilter();q.type='lowpass';q.frequency.value=w?6000:Math.min(1800,f*5);q.connect(g);vol*=.6;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+a);g.gain.setValueAtTime(vol,at+D-a/2);g.gain.linearRampToValueAtTime(0,at+D+.05);osc(w?'sine':'sawtooth',f,D+.05,q)}}
-function restyle(){const f=frac(now());build();wave();cards();const x=unfrac(f);pos=x;if(playing){p0=x;t0=AC.currentTime;next=ev.findIndex(e=>e.t>=x+.18*rate);if(next<0)next=ev.length}labels()}
+function restyle(){const f=frac(now());build();wave();const x=unfrac(f);pos=x;if(playing){p0=x;t0=AC.currentTime;next=ev.findIndex(e=>e.t>=x+.18*rate);if(next<0)next=ev.length}labels()}
 let rsT;
 function sliders(){
  const row=r=>`<label class="sl"><span><b>${r[1]}</b><output>0</output></span><input type="range" min="0" max="100" value="0" data-k="${r[0]}" aria-label="${r[1]}"><small>${r[2]}</small></label>`;
@@ -313,16 +301,16 @@ function sliders(){
  const later=()=>{clearTimeout(rsT);rsT=setTimeout(restyle,90)};
  all.forEach(x=>{show(x);x.oninput=()=>{show(x);later()}});
  $('#zero').onclick=()=>{PL.forEach(p=>p.own=null);all.forEach(x=>{x.value=0;show(x)});later()};
- $('#dice').onclick=()=>{all.forEach(x=>{x.value=0});const pick=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);[...pick(all.slice(0,4),1),...pick(all.slice(4),2)].forEach(x=>x.value=40+Math.floor(Math.random()*61));all.forEach(show);later();if(!playing)play()}}
+ $('#dice').onclick=()=>{all.forEach(x=>{x.value=0});const pick=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);[...pick(all.slice(0,3),1),...pick(all.slice(3),2)].forEach(x=>x.value=40+Math.floor(Math.random()*61));all.forEach(show);later();if(!playing)play()}}
 
 /* ---------- state and score ---------- */
-let cur,arr,ev=[],spans=[],total=1,pos=0,playing=false,solo=null,view='Pit',rate=1,t0=0,p0=0,next=0,focus=3,ended=false,vq=[],AC,master,noiseBuf;
+let cur,ev=[],spans=[],total=1,pos=0,playing=false,view='Pit',rate=1,t0=0,p0=0,next=0,focus=3,ended=false,vq=[],AC,master,noiseBuf;
 function load(i){
  const was=playing;pause();cur=P[i];pos=0;ended=false;
- curI=i;shown=0;PASS=cur.segs;if(!drawn)ramp=own(cur);build();next=0;
+ curI=i;PASS=cur.segs;if(!drawn)ramp=own(cur);build();next=0;
  $('#title').textContent=cur.title;$('#by').textContent=cur.by;$('#c1').textContent=cur.c1;$('#c2').textContent=cur.c2;
  document.querySelectorAll('.cmp').forEach(e=>e.textContent=cur.cmp);
- cards();argue();[...$('#pieces').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));wave();labels();
+ [...$('#pieces').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));wave();labels();
  if(was)play()}
 const now=()=>playing?p0+(AC.currentTime-t0)*rate:pos;
 function where(x){let k=0;while(k<PASS-1&&spans[k+1][0]<=x)k++;return{k,beat:(x-spans[k][0])/spans[k][1]}}
@@ -347,7 +335,7 @@ function sound(e,at){
  if(e.gl&&p.id!='Timpani'){o.frequency.setValueAtTime(f*2**(e.gl/12),at);o.frequency.exponentialRampToValueAtTime(f,at+Math.min(.18,d*.6))}
  o.connect(l);l.connect(g);g.connect(pan);pan.connect(master);o.start(at);o.stop(end+.02)}
 function tick(){if(!playing)return;const n=now();
- while(next<ev.length&&ev[next].t<n+.18*rate){const e=ev[next++],at=Math.max(AC.currentTime,t0+(e.t-p0)/rate);if(solo==null||solo==e.p){sound(e,at);vq.push({e,at})}}
+ while(next<ev.length&&ev[next].t<n+.18*rate){const e=ev[next++],at=Math.max(AC.currentTime,t0+(e.t-p0)/rate);sound(e,at);vq.push({e,at})}
  if(n>=total){pause();pos=0;ended=true;labels()}}
 setInterval(tick,40);
 function anchor(x){p0=x;t0=AC.currentTime;next=ev.findIndex(e=>e.t>=x-.001);if(next<0)next=ev.length;vq=[]}
@@ -355,7 +343,6 @@ function play(){if(!AC)audio();AC.resume();ended=false;playing=true;master.gain.
 function pause(){if(playing){pos=Math.min(now(),total);playing=false;master.gain.setTargetAtTime(0,AC.currentTime,.03)}icon();labels()}
 function seek(x){pos=Math.max(0,Math.min(total-.1,x));ended=false;if(playing)anchor(pos);labels()}
 function icon(){$('#play').innerHTML=playing?'<svg viewBox="0 0 30 30"><path d="M5 3h7v24H5zM18 3h7v24h-7z"/></svg>':'<svg viewBox="0 0 30 30"><path d="M7 2l21 13L7 28z"/></svg>';$('#play').setAttribute('aria-label',playing?'Pause':'Play')}
-function setSolo(i){solo=solo===i?null:i;if(solo!=null)focus=i;[...$('#cards').children].forEach((c,j)=>{c.classList.toggle('solo',j===solo);c.setAttribute('aria-pressed',j===solo)});restyle();if(!playing&&solo!=null)play()}
 
 /* ---------- drawing the players: feet at 0,0 ---------- */
 const eye=(y=-157,c=K,d=9)=>`<g class="eyes" fill="${c}"><circle cx="${-d}" cy="${y}" r="3.4"/><circle cx="${d}" cy="${y}" r="3.4"/></g>`;
@@ -409,22 +396,12 @@ function scene(){
  +`<g class="pl" data-i="c" tabindex="0" role="button" aria-label="Conductor: change the tempo" transform="translate(${c})"><g transform="scale(${s})"><path d="M-14 -50L-22 -6M14 -50L22 -6" stroke="${K}" stroke-width="5"/><g class="bob"><path d="M-22 -118Q0 -126 22 -118L37 -40Q20 -50 3 -34L0 -70L-3 -34Q-20 -50 -37 -40z" fill="url(#gK)"/><path d="M0 -114V-72M-13 -112Q-16 -84 -22 -56M13 -112Q16 -84 22 -56" stroke="#77777d" stroke-opacity=".6" stroke-width="1.500" fill="none"/><circle cx="-5" cy="-74" r="2" fill="#f4b223"/><circle cx="5" cy="-74" r="2" fill="#f4b223"/><path d="M-11 -122h22v5h-22z" fill="#fffaf0"/><circle cy="-146" r="25" fill="url(#gK)"/><path d="M-24 -150Q-36 -160 -29 -172Q-22 -166 -16 -167Q-10 -182 2 -177Q10 -184 16 -169Q30 -174 29 -160Q34 -150 24 -146z" fill="#1a1a1c"/><path d="M-13 -148q13 -13 26 0" stroke="#fff" stroke-width="2.5" fill="none"/><g id="la"><path d="M-18 -108L-66 -134" stroke="${K}" stroke-width="10" stroke-linecap="round"/><circle cx="-66" cy="-134" r="6.500" fill="url(#gW)"/></g><g id="ra"><path d="M18 -108L62 -134" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M62 -134L92 -176" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><circle cx="62" cy="-134" r="6.500" fill="url(#gW)"/><circle cx="92" cy="-176" r="9" fill="#ffe28a" opacity=".55"/></g></g></g><path id="trail" fill="none" stroke="${R}" stroke-width="2.5"/><text class="nm" y="${tall?20:26}">Conductor</text><text class="st" y="${tall?40:46}"></text></g>`;
  PL.forEach(p=>{p.el=$(`.pl[data-i="${p.i}"]`);p.bob=p.el.querySelector('.bob');p.arm=p.el.querySelector('.arm,.slide')});if(cur)labels()}
 function labels(){if(!spans.length||!PL[0].el)return;const k=where(now()).k;
- PL.forEach(p=>{const inn=ev.some(e=>e.p==p.i&&e.t>=spans[k][0]&&e.t<(spans[k+1]?.[0]??1e9));p.inn=inn;p.el.querySelector('.st').textContent=ended?'taking a bow':solo===p.i?'all alone':solo!=null?'listening':p.own?p.own[0]:inn||!playing&&pos==0?p.verb:'counting rests';p.el.classList.toggle('dim',solo!=null&&solo!==p.i)});
+ PL.forEach(p=>{const inn=ev.some(e=>e.p==p.i&&e.t>=spans[k][0]&&e.t<(spans[k+1]?.[0]??1e9));p.inn=inn;p.el.querySelector('.st').textContent=ended?'taking a bow':p.own?p.own[1].habit?p.verb:p.own[0]:inn||!playing&&pos==0?'as written':'counting rests'});
  $('.pl[data-i="c"] .st').textContent=ended?'finally smiling':rate>1?'pushing the tempo':rate<1?'savouring it':'keeping time'}
 $('#pit').onclick=e=>{const g=e.target.closest('.pl');if(!g)return;const i=g.dataset.i;if(i=='c'){const x=now();rate=rate==1?1.3:rate>1?.75:1;if(playing)anchor(x);labels()}else urge(PL[i])};
 $('#pit').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
 
 /* ---------- page parts ---------- */
-function cards(){const H=100,X=t=>t/cur.len*300,b0=Math.max(0,shown)*Math.round(cur.len/cur.bar);
- $('#where').textContent=`Bars ${b0+1} to ${b0+Math.round(cur.len/cur.bar)}`;
- $('#cards').innerHTML=PL.map((p,j)=>{const A=arr[j],all=A.filter(x=>x.k!='add').length,kept=A.filter(x=>x.k=='keep').length;let s='';for(let t=0;t<=cur.len+.01;t+=cur.bar)s+=`<path d="M${X(t)} 0V${H}" stroke="#ccc" vector-effect="non-scaling-stroke"/>`;
- let a=Math.min(...A.map(x=>x.n)),b=Math.max(...A.map(x=>x.n));if(!A.length){a=0;b=1}const pad=Math.max(1,(16-(b-a))/2);a-=pad;b+=pad;const h=Math.max(3,Math.min(6,H/(b-a)));
- A.forEach(x=>{const y=H-(x.n-a)/(b-a)*H-h/2;s+=`<rect x="${X(x.t)+.5}" y="${y}" width="${Math.max(1.5,X(x.d)-1.5)}" height="${h}" rx="1.500" ${x.k=='drop'?'fill="none" stroke="#999" vector-effect="non-scaling-stroke"':`fill="${x.k=='add'?p.c:'#8b918f'}"`}/>`});
- return`<button class="card${solo===j?' solo':''}" aria-pressed="${solo===j}" style="color:${p.c==O?'#a86c00':p.c}"><span class="top"><h3>${p.id}</h3><small>${all?`${kept} of ${all} notes kept`:'resting here'}</small></span><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">${s}<path class="ph" d="M0 0V100" stroke="${K}" stroke-width="2" vector-effect="non-scaling-stroke" opacity="0"/></svg><p>${p.motto}</p></button>`}).join('');
- [...$('#cards').children].forEach((c,j)=>c.onclick=()=>setSolo(j))}
-const NN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
-function argue(){const x=cur.notes[Math.min(7,cur.notes.length-2)],br=t=>Math.floor(t/cur.bar)+1,L=cur.notes.reduce((a,b)=>b.d>=a.d?b:a),bars=cur.len/cur.bar;
- $('#args').innerHTML=[[1,'Trombone','Slid up to the tune instead of stepping.','<b>Keep it</b>'],[br(x.t),'Oboe',`Heard a wrong note in the MIDI file: ${NN[(x.n+2)%12]}, where ${cur.cmp} has ${NN[x.n%12]}.`,'<b>Fix the file</b>'],[br(cur.notes[(cur.notes.length>>1)-1].t),'Bassoon','Repeated the last three notes, as a joke.','<b>Keep it</b>, once'],[Math.max(1,bars-1),'Trumpet','Wanted to come in early.',`<b>Drop it.</b> Wait for bar ${bars}`],[br(L.t),'Clarinet','Filled the long note with a run.','<b>Keep it</b>, softer']].map(r=>'<tr><td>'+r.join('<td>')).join('')}
 function wave(){const w=$('#wave');if(w.children.length!=RN)w.innerHTML='<i></i>'.repeat(RN);ramp.forEach((v,i)=>w.children[i].style.height=5+v*95+'%')}
 let lastI=null;
 const later=()=>{clearTimeout(rsT);rsT=setTimeout(restyle,90)};
@@ -438,9 +415,7 @@ $('#wave').onkeydown=e=>{const d={ArrowRight:3,ArrowLeft:-3}[e.key];const u={Arr
 $('#play').onclick=()=>playing?pause():play();
 addEventListener('keydown',e=>{if(e.key==' '&&!e.target.closest('button,a,.pl')){e.preventDefault();$('#play').click()}});
 $('#pieces').innerHTML=P.map(p=>`<button>${p.title}</button>`).join('');
-[...$('#pieces').children].forEach((b,i)=>b.onclick=()=>{solo=null;load(i);if(!playing)play()});
-{const a=[41,38,29,20,14,9],b=[6,11,15,17,18,18],X=i=>30+i*48,Yy=v=>190-v*4.2,l=(d,c)=>`<path d="M${d.map((v,i)=>X(i)+' '+Yy(v)).join('L')}" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${X(0)}" cy="${Yy(d[0])}" r="4.5" fill="${c}"/><circle cx="${X(5)}" cy="${Yy(d[5])}" r="4.5" fill="${c}"/>`;
-$('#chart').innerHTML=[10,20,30,40].map(v=>`<path d="M30 ${Yy(v)}H270" stroke="#ddd"/>`).join('')+`<path d="M${b.map((v,i)=>X(i)+' '+Yy(v)).join('L')}L270 190H30z" fill="${R}" opacity=".1"/>`+l(a,'#8b918f')+l(b,R)+`<text x="6" y="${Yy(41)+5}">41</text><text x="12" y="${Yy(6)+5}" style="fill:${R}">6</text><text x="${X(5)+10}" y="${Yy(18)+5}" style="fill:${R};font-weight:700">18 kept</text><text x="${X(5)+10}" y="${Yy(9)+5}">9 new ideas</text>`+a.map((_,i)=>`<text x="${X(i)}" y="216" text-anchor="middle">${i+1}</text>`).join('')+`<text x="${X(2.5)}" y="238" text-anchor="middle">rehearsal</text>`}
+[...$('#pieces').children].forEach((b,i)=>b.onclick=()=>{load(i);if(!playing)play()});
 
 /* ---------- the two zooms ---------- */
 $('#zoom').innerHTML=[['Pit',28],['Player',18]].map(([n,s])=>`<button aria-pressed="${n=='Pit'}"><i style="width:${s}px;height:${s}px"></i>${n}</button>`).join('');
@@ -449,7 +424,7 @@ let pk=-1,lt=0,trail=[];
 function frame(ms){
  const dt=Math.min(.05,(ms-lt)/1000);lt=ms;const n=now(),w=where(n);
  if(playing){while(vq.length&&vq[0].at<=AC.currentTime){const{e}=vq.shift();PL[e.p].hit=1;}
-  if(w.k!=pk){pk=w.k;if(shown!=w.k){shown=w.k;arr=arrs[w.k];cards()}labels();if(solo==null){const a=PL.filter(p=>p.inn);focus=a[(w.k*5+2)%a.length].i}}}
+  if(w.k!=pk){pk=w.k;labels();const a=PL.filter(p=>p.inn);if(a.length)focus=a[(w.k*5+2)%a.length].i}}
  PL.forEach(p=>{p.hit=Math.max(0,p.hit-dt*5);p.el.classList.toggle('on',p.hit>.35);
   if(still)return;const sw=Math.sin(ms/900+p.i)*1.2;p.bob.setAttribute('transform',ended?`rotate(${14*Math.sin(Math.min(1,1)*ms/500)**2} 0 -60)`:`translate(0 ${-p.hit*7}) rotate(${sw+(playing&&p.inn?Math.sin(w.beat*Math.PI+p.i)*3:0)} 0 -60)`);
   if(p.arm&&p.arm.classList)p.arm.setAttribute('transform',p.id=='Timpani'?`translate(0 ${-p.hit*10})`:`translate(${(p.i%2?1:-1)*p.hit*12} 0)`)});
@@ -458,7 +433,6 @@ function frame(ms){
  let tg=VB;if(view=='Player'){const p=PL[focus],[x,y]=tall?p.t:p.w,W2=tall?300:560,H2=W2*VB[3]/VB[2];tg=[x-W2/2,y-H2*.68,W2,H2]}
  if(box.some((v,i)=>Math.abs(v-tg[i])>.2)){box=box.map((v,i)=>v+(tg[i]-v)*(still?1:.09));$('#pit').setAttribute('viewBox',box.map(v=>v.toFixed(1)).join(' '))}
  const f=frac(n);[...$('#wave').children].forEach((b,i)=>b.classList.toggle('p',f>0&&i/78<=f));$('#wave').setAttribute('aria-valuenow',Math.round(f*100));
- document.querySelectorAll('.ph').forEach((l,j)=>{l.setAttribute('opacity',playing&&PL[j].inn?1:0);l.setAttribute('transform',`translate(${w.beat/cur.len*300} 0)`)});
  requestAnimationFrame(frame)}
 addEventListener('resize',()=>{if((innerWidth<700)!=tall)scene()});
 $('#real').onclick=()=>{real=!real;sayReal()};sayReal();PL.forEach(p=>{const n=p.id.toLowerCase(),s=document.createElement('script');s.async=true;s.src='sounds/'+n+'.js';document.head.append(s)});
