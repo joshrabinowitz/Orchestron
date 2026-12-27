@@ -34,6 +34,11 @@ in the user's chat with a friend.
 - World styles change rhythm, timing, and which notes are played, more than they add
   instruments.
 - Intensity -5 is very minimal: the bare melody with a single sparse accompaniment.
+- Intensity 0 is thinned out too: about seven players, without needless doubling.
+- About 10% of the musicians are left-handed: the trombone and the second viola.
+- Visitors control the room: which hall, how much echo, where they sit, and the tone.
+- The conductor beats real patterns with the baton in the right hand; the left hand cues
+  entrances on time and shapes phrases. Bows never touch the other hand.
 - Hands move realistically, from physical models of how each instrument plays its part.
 - Each piece has its own arc, which decides who plays when, and its own intensity presets.
 - Fifteen players: twelve instruments, with a second viola, cello, and flute. A second is

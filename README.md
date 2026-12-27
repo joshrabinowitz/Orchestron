@@ -13,6 +13,7 @@ The players start by playing what is written. Move a style slider and they chang
 - **Players:** each looks and dances like their instrument, moves their hands as the notes would really be played (strings, fingerings, valves, slide, bow, and sticks), and has a motivation and changing moods, shown under their name. Tap one to ask the conductor to pay attention to them.
 - **Conductor:** turns to a player, points, and says exactly what they want, always calmly and kindly: "Grow louder over 2 bars, toward the high G." By default they are traditional: phrasing, balance, and emphasis, with every note as written. Move a style slider and they ask for more, like fewer notes or swing. Tap to change the tempo.
 - **Intensity:** runs from -5 to 5 and starts at 0. Draw on the bars, or pick a shape made for the piece: higher is louder, faster, and fuller. At -5 only the melody and one sparse accompaniment are left.
+- **Room:** move the players to a studio, chamber room, recital hall, concert hall, cathedral, or outdoors. Set the echo, your seat, and the tone, or add applause and an old-record sound.
 - **Style:** mix in jazz, swing, avant-garde, or rhythms and scales from twelve world regions.
 - **Zoom:** see the whole pit or one player.
 - **Pieces:** choose from ten at the top of the page, from Bach to Rimsky-Korsakov, oldest first.

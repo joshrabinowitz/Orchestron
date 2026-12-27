@@ -65,7 +65,7 @@ nav a{color:inherit;text-decoration:none;padding:3px 0}nav a:hover{text-decorati
 #line{height:22px;display:flex;align-items:center;cursor:pointer;touch-action:none;background:linear-gradient(#7d8583,#7d8583) center/100% 6px no-repeat}#line i{height:6px;width:0;background:var(--sun);position:relative}#line i:after{content:"";position:absolute;right:-8px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--sun)}
 #arc{position:relative}.scale{position:absolute;right:100%;margin-right:8px;height:120px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:14px;line-height:1;color:var(--grey)}
 #wave{display:flex;align-items:flex-end;gap:3px;height:120px;cursor:crosshair;touch-action:none;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;margin-bottom:14px}#wave i{flex:1;position:relative;background:#9aa19f;min-width:1px;border-radius:2px}#wave i.p{background:var(--sun)}
-#shapes{margin:0}#shapes [aria-pressed=true]{background:var(--ink);color:#fff}
+#room .sls{margin-bottom:16px}#rooms [aria-pressed=true],#clap[aria-pressed=true],#old[aria-pressed=true]{background:var(--ink);color:#fff}#shapes{margin:0}#shapes [aria-pressed=true]{background:var(--ink);color:#fff}
 .cap{display:none!important}#shapes{display:flex;gap:10px;flex-wrap:wrap}
 #pieces small{display:block;font-size:13px;font-weight:400;line-height:1.2;color:#5c5c5c}
 .cap{display:flex;justify-content:space-between;gap:16px;font-size:16px;color:#ccc;margin-top:6px}
@@ -92,7 +92,7 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">Orrrchestra <small id="version">v0.2.4</small></div><nav><a href="#stage">Tonight</a><a href="#arc">Intensity</a><a href="#style">Style</a></nav></header>
+<header><div class="logo">Orrrchestra <small id="version">v0.2.5</small></div><nav><a href="#stage">Tonight</a><a href="#arc">Intensity</a><a href="#room">Room</a><a href="#style">Style</a></nav></header>
 <div class="pieces" id="pieces" role="group" aria-label="Choose a piece"></div>
 <div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Fifteen players and one conductor, who decides who plays. Tap a player to ask the conductor to notice them. Tap the conductor to change the tempo.</p></div>
 </div>
@@ -105,6 +105,9 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 <main class="wrap">
 <section id="arc"><div class="sh"><h2>Shape the intensity</h2><p>Draw on the bars, or pick a shape made for this piece. Up is louder and faster, with more players; down is softer, slower, and thinner. At −5, only the melody and one sparse accompaniment are left.</p></div>
 <div class="scale"><span>5</span><span>0</span><span>−5</span></div><div id="wave" role="slider" tabindex="0" aria-label="Intensity where the music is now" aria-valuemin="-5" aria-valuemax="5" aria-valuenow="0"></div><div class="acts" id="shapes"></div></section>
+<section id="room"><div class="sh"><h2>Choose the room</h2><p>Hear the same performance somewhere else. The echo changes; the notes don’t.</p></div>
+<div class="acts" id="rooms" role="group" aria-label="Room"></div><div class="sls" id="fx"></div>
+<div class="acts"><button id="clap" aria-pressed="false">Applause at the end</button><button id="old" aria-pressed="false">Old record</button></div></section>
 <section id="style"><div class="sh"><h2>Change the style</h2><p>Slide while it plays, and mix as many as you like. “Set all to zero” brings everyone back to the written notes.</p></div>
 <div class="acts"><button id="dice">Surprise me</button><button id="zero">Set all to zero</button><button id="real" aria-pressed="true">Sound: recorded</button><small id="realnote"></small></div>
 <div class="sls" id="sty"></div><h3 class="rh">Around the world</h3><div class="sls" id="reg"></div></section>
@@ -231,14 +234,16 @@ bumblebee:[['One bee, then the hive'],['Fly-by',[0,.05],[.5,1],[1,.05]],['Angrie
 seventh:[['The procession arrives'],['Passing by',[0,.05],[.5,.9],[1,.05]],['Slow march',[0,.1],[1,.9]]]};
 const flat=()=>Array(RN).fill(BASE);let shape='Steady, 0',score=flat(); /* score: the piece's own arc, which the conductor follows */
 const through=pts=>flat().map((_,i)=>{const x=i/(RN-1),b=Math.max(1,pts.findIndex(p=>x<=p[0])),[p,q]=[pts[b-1],pts[b]];return p[1]+(q[1]-p[1])*(1-Math.cos(Math.PI*(x-p[0])/(q[0]-p[0])))/2});
-/* what the conductor asks for: [what it means, face, gesture]. Most requests change that player's notes or style for a few bars */
-const ASK={cue:['come in','clear','point'],front:['lead this phrase','clear','open'],cut:['rest','calm','fist'],watch:['keep this level','calm','point'],crisp:['shorter notes','calm','pinch'],long:['longer notes','calm','open'],own:['add an ornament','clear','wave'],fewer:['fewer notes','calm','flat'],up:['up an octave','clear','up'],down:['down an octave','calm','flat'],swing:['swing the offbeats','clear','wave'],jazz:['approach from below','clear','wave'],slide:['slide into the notes','clear','wave'],sing:['bring out this line','clear','open'],swell:['grow louder','clear','up'],fade:['grow softer','calm','flat'],accent:['stress beat 1','calm','pinch'],under:['play softer','calm','flat'],notice:['you have my attention','clear','open'],tempo:['new tempo','clear','open'],wait:['','calm','rest'],end:['','calm','open']};
+/* what the conductor asks for: [what it means, face]. Most requests change that player's notes or style for a few bars */
+const ASK={cue:['come in','clear'],front:['lead this phrase','clear'],cut:['rest','calm'],watch:['keep this level','calm'],crisp:['shorter notes','calm'],long:['longer notes','calm'],own:['add an ornament','clear'],fewer:['fewer notes','calm'],up:['up an octave','clear'],down:['down an octave','calm'],swing:['swing the offbeats','clear'],jazz:['approach from below','clear'],slide:['slide into the notes','clear'],sing:['bring out this line','clear'],swell:['grow louder','clear'],fade:['grow softer','calm'],accent:['stress beat 1','calm'],under:['play softer','calm'],notice:['you have my attention','clear'],tempo:['new tempo','clear'],wait:['','calm'],end:['','calm']};
 /* the conductor is kind, calm, and exact: what to do, for how long, and to which note. No jokes, praise, or scolding.
-   c: bars (like "2 bars"), top and last (notes in this stretch), lead (who has the line) */
-const TELL={front:c=>'You lead this phrase. Please play a little louder.',watch:c=>`Please keep this level and tempo for ${c.bars}.`,
-sing:c=>`Please bring out this line for ${c.bars}.`,swell:c=>`Grow louder over ${c.bars}, toward the ${c.top}.`,fade:c=>`Grow softer over ${c.bars}, to the ${c.last}.`,accent:c=>c.bars=='1 bar'?'Please stress beat 1 of this bar.':`Please stress beat 1 of each bar for ${c.bars}.`,under:c=>`Softer for ${c.bars}, please, so we hear the ${c.lead}.`,
-crisp:c=>`Half-length notes for ${c.bars}, please.`,long:c=>`Hold each note until the next for ${c.bars}.`,fewer:c=>`Play only the notes on the beat for ${c.bars}.`,up:c=>`Up one octave for ${c.bars}, please.`,down:c=>`Down one octave for ${c.bars}, please.`,
-swing:c=>`Swing the offbeats, long then short, for ${c.bars}.`,jazz:c=>`Start longer notes a half step below for ${c.bars}.`,slide:c=>`Slide up into each note for ${c.bars}.`,own:c=>`${ORNAMENT[c.id]}, for ${c.bars}.`};
+   c: bars and over (how long), top, beat, and last (notes in this stretch), lead (who has the tune), mate (who plays the same line) */
+const TELL={front:c=>c.tune?'You have the tune from here. A little fuller, please.':'You lead this phrase. A little fuller, please.',
+watch:c=>c.mate?`You and the ${c.mate} share this line. Please match each other’s note lengths.`:c.bass?`You have the bass line. Please keep the beat steady for ${c.bars}.`:`Please keep this level and tempo for ${c.bars}.`,
+sing:c=>`Please bring out ${c.tune?'the tune':'this line'} for ${c.bars}. It peaks on the ${c.top}, ${c.beat}.`,swell:c=>`Please grow louder ${c.over}, toward the ${c.top}.`,fade:c=>`Please grow softer ${c.over}, and end gently on the ${c.last}.`,
+accent:c=>`Lean on beat 1 and keep the other beats lighter for ${c.bars}, please.`,under:c=>`Softer for ${c.bars}, please. ${c.tune?`The ${c.lead} has the tune.`:`We need to hear the ${c.lead}.`}`,
+crisp:c=>`Play each note half as long for ${c.bars}, please.`,long:c=>`Hold each note until the next one for ${c.bars}, please.`,fewer:c=>`Play only the notes on the beat for ${c.bars}, please.`,up:c=>`Up one octave for ${c.bars}, please.`,down:c=>`Down one octave for ${c.bars}, please.`,
+swing:c=>`Swing the offbeats, long then short, for ${c.bars}, please.`,jazz:c=>`Start the longer notes a half step below for ${c.bars}, please.`,slide:c=>`Slide up into each note for ${c.bars}, please.`,own:c=>`${ORNAMENT[c.id]} for ${c.bars}, please.`};
 const ORNAMENT={Violin:'Trill the longest note',Viola:'Add a lower third to some notes',Cello:'Start some notes a little late',Bass:'Leave out some repeated notes',Flute:'Take a few notes up an octave',Oboe:'Play as written',Clarinet:'Fill the longest note with a run',Bassoon:'Echo three notes at the midpoint',Horn:'Join the repeated notes',Trumpet:'Leave out the opening notes',Trombone:'Slide between close notes',Timpani:'Roll the longest note','Viola 2':'Split some notes into two strokes','Cello 2':'Start some notes a little early','Flute 2':'Take a few notes down an octave'};
 const KEYS=['crisp','long','own','fewer','up','down','swing','jazz','slide'],nbars=n=>n==1?'1 bar':n+' bars';
 /* note names in the piece's key */
@@ -264,6 +269,15 @@ function bareParts(pc,k,s){const M=pc.tune[k].map(x=>x.n).sort((a,b)=>a-b),m=M[M
  let step=pc.bar;while(step*s<1.6&&step<pc.len)step*=2;while(step*s>3.4)step/=2;
  const low=[];for(let b=0;b<pc.len-.01;b+=step){const x=pc.parts[3].seg[k].find(x=>x.t>=b-.01&&x.t<b+step-.01);if(x){let n=x.n;while(n<36)n+=12;while(n>55)n-=12;low.push({t:x.t,n,d:(b+step-x.t)*.95})}}
  const out=PL.map((_,j)=>j==singer?pc.tune[k].map(x=>{let n=x.n;while(n<R[singer][0]-3)n+=12;while(n>R[singer][1])n-=12;return{...x,n}}):j==2?low:[]);out.forEach(a=>a.bare='bare');return out}
+/* who to keep when not everyone plays: first whoever has the tune, then the bass line, then whoever adds the most notes nobody else has.
+   Woodwinds are preferred, and the choice shifts a little from phrase to phrase so everyone gets a turn */
+const NOTES=new Map(),notesOf=(pc,k,j)=>{const id=pc.id+k+'/'+j;if(!NOTES.has(id))NOTES.set(id,new Set((j<0?pc.tune[k]:pc.parts[j].seg[k]).map(x=>Math.round(x.t*12)*12+(x.n%12+12)%12)));return NOTES.get(id)};
+function choose(pc,k,on,max,before){const tune=notesOf(pc,k,-1),phrase=pc.arc.findIndex(a=>k*pc.len<a[0]),like=j=>([4,5,6,7,14].includes(j)?.12:0)+(pc.mellow?.[PL[j].id]?-.1:0)+(before[j]?.1:0)+.22*hash(j,phrase,pc.len),best=(a,f)=>a.reduce((m,j)=>f(j)>f(m)?j:m),got=new Set,keep=[],take=j=>{keep.push(j);notesOf(pc,k,j).forEach(x=>got.add(x))};
+ const all=new Set;on.forEach(j=>notesOf(pc,k,j).forEach(x=>all.add(x)));
+ take(best(on,j=>[...tune].filter(x=>notesOf(pc,k,j).has(x)).length/(tune.size||1)+like(j)*.4));
+ const low=[2,3,7,13].filter(j=>on.includes(j)&&!keep.includes(j));if(low.length&&max>1)take(best(low,j=>notesOf(pc,k,3).size?[...notesOf(pc,k,3)].filter(x=>notesOf(pc,k,j).has(x)).length/notesOf(pc,k,3).size+like(j):like(j)));
+ while(keep.length<max)take(best(on.filter(j=>!keep.includes(j)),j=>[...notesOf(pc,k,j)].filter(x=>!got.has(x)).length/(all.size||1)*2+like(j)));
+ return keep}
 function build(){
  const pc=cur,i=curI,{ton,minor,pair}=pc;PASS=pc.segs;
  arrs=Array.from({length:PASS},(_,k)=>PL.map((p,j)=>{const N=pc.parts[j].seg[k];return N}));
@@ -286,19 +300,22 @@ function build(){
   const walk=t=>hash(slot(t),k,5)<Z.jazz;
   /* the conductor picks who plays, and brings one of the busiest players forward for each phrase */
   const here=PL.map((p,j)=>(bare||st>=pc.parts[j].tier)&&arrs[k][j].length?arrs[k][j].length:0);
-  /* below 0, fewer and fewer players: woodwinds and the cello stay longest */
-  if(I<.49&&!bare){const max=2+Math.round(26*I),stay=[4,2,6,5,1,7,3];PL.map((_,j)=>j).filter(j=>here[j]).sort((a,b)=>(stay.indexOf(a)+1||20+a)-(stay.indexOf(b)+1||20+b)).slice(max).forEach(j=>here[j]=0)}
+  /* how many play: 2 near -5, about 7 at 0, everyone at 5, and more where the piece itself is fullest */
+  if(!bare){const few=2+Math.min(1,2*I)*(3.5+2.5*J),max=Math.round(I<=.5?few:few+(15-few)*(2*I-1)),on=PL.map((_,j)=>j).filter(j=>here[j]);if(on.length>max){const keep=choose(pc,k,on,max,k?cast[k-1]:[]);if(J>.85&&here[11]&&!keep.includes(11))keep.push(11);on.forEach(j=>{if(!keep.includes(j))here[j]=0})}}
   const ph=pc.arc.findIndex(a=>K0<a[0]),was=k&&ph==pc.arc.findIndex(a=>K0-pc.len<a[0])?lead[k-1]:-1,top=Math.max(...here.map((n,j)=>j==11?0:n)),pick=here.map((n,j)=>n>=top*.7&&n&&j!=11&&!pc.mellow?.[PL[j].id]?j:-1).filter(j=>j>=0);
-  cast.push(here.map(n=>n>0));lead.push(bare?here[singer]?singer:-1:here[was]?was:pick.length?pick[(ph*5+1)%pick.length]:-1);
+  cast.push(here.map(n=>n>0));const has=j=>[...notesOf(pc,k,-1)].filter(x=>notesOf(pc,k,j).has(x)).length/(notesOf(pc,k,-1).size||1),tuneful=here.map((n,j)=>n&&j!=11&&!pc.mellow?.[PL[j].id]&&has(j)>=.5?j:-1).filter(j=>j>=0);
+  lead.push(bare?here[singer]?singer:-1:here[was]&&(!tuneful.length||tuneful.includes(was))?was:tuneful.length?tuneful[(ph*5+1)%tuneful.length]:pick.length?pick[(ph*5+1)%pick.length]:-1);
   /* requests: about one every five seconds, starting on a barline; entrances are cued just before they happen */
   /* with every style at zero the conductor is a traditionalist: phrasing, balance, and emphasis, never different notes */
   const trad=!Object.values(Z).some(v=>v>0),bn=Math.max(1,Math.round(5/(pc.bar*s)))*pc.bar,mine=[];
-  /* where an entrance falls: bars from now, beat, and note */
-  const entry=who=>{const E=who.map(j=>({j,x:arrs[k][j].filter(x=>x.k!='drop').reduce((a,x)=>x.t<a.t?x:a)})).sort((a,b)=>a.x.t-b.x.t),F=E.map(e=>e.x),t=F[0].t,first=E.filter(e=>e.x.t-t<=.02).map(e=>e.j),u=pc.bar==1.5?.5:1,bar=Math.floor(t/pc.bar+1e-6),q=(t-bar*pc.bar)/u,beat=Math.floor(q+1e-6)+1,on=(bar?`after ${nbars(bar)}, `:'')+(q-beat+1>.02?'just past ':'on ')+'beat '+beat;
-   return!trad?'Please come in now.':first.length<who.length?`${first.length<3?whom(first).replace(/^t/,'T')+' first':'First entries'} ${on}. Others as marked, please.`:who.length>1?`Please come in together ${on}.`:`Please come in ${on}, with ${pitch(F[0].n,pc)}.`};
+  /* where entrances fall: bars from now, beat, and note, in the order players come in */
+  const groups=who=>{const E=who.map(j=>({j,x:arrs[k][j].filter(x=>x.k!='drop').reduce((a,x)=>x.t<a.t?x:a)})).sort((a,b)=>a.x.t-b.x.t),G=[];for(const{j,x}of E){const g=G.at(-1);if(g&&x.t-g.b<=.02)g.who.push(j);else G.push({b:x.t,n:x.n,who:[j]})}return G};
+  const when=t=>{const u=pc.bar==1.5?.5:1,bar=Math.floor(t/pc.bar+1e-6),q=(t-bar*pc.bar)/u,beat=Math.floor(q+1e-6)+1;return(bar?`after ${nbars(bar)}, `:'')+(q-beat+1>.02?'just past ':'on ')+'beat '+beat};
+  const entry=G=>{if(!trad)return'Please come in now.';const f=G[0],how=J<.4?', quietly':J>.8?', with a full tone':'';if(G.length==1)return f.who.length>1?`Please come in together ${when(f.b)}${how}.`:`Please come in ${when(f.b)}, starting on ${pitch(f.n,pc)}${how}.`;
+   const all=G.map((g,z)=>(z?'then ':'')+whom(g.who)+' '+when(g.b)).join(', ')+', please.';return G.length<4&&G.every(g=>g.who.length<3)&&all.length<96?all[0].toUpperCase()+all.slice(1):`First entry ${when(f.b)}, last entry ${when(G.at(-1).b)}. I will cue each of you.`};
   for(let b=0;b<pc.len-.01;b+=bn){if(b&&pc.len-b<bn*.5){mine.at(-1).e=pc.len;break}
-   const e=Math.min(pc.len,b+bn),on=PL.map((_,j)=>j).filter(j=>here[j]),inn=b?[]:on.filter(j=>!k||!cast[k-1][j]),out=b||!k?[]:PL.map((_,j)=>j).filter(j=>!here[j]&&cast[k-1][j]),seed=k*97+b,last=orders.slice(-2).flatMap(o=>o.who);let o;
-   if(inn.length)o={kind:'cue',who:inn,say:entry(inn)};
+   const e=Math.min(pc.len,b+bn),on=PL.map((_,j)=>j).filter(j=>here[j]),inn=b?[]:on.filter(j=>!k||!cast[k-1][j]),out=b||!k?[]:PL.map((_,j)=>j).filter(j=>!here[j]&&cast[k-1][j]),seed=k*97+b,last=orders.slice(-2).filter(o=>o.who.length<3).flatMap(o=>o.who);let o;
+   if(inn.length){const G=groups(inn);o={kind:'cue',who:inn,say:entry(G),hits:G.map(g=>({t:T+g.b*s,who:g.who}))}}
    else if(!b&&k&&lead[k]>=0&&lead[k]!=lead[k-1])o={kind:'front',who:[lead[k]]};
    else if(out.length)o={kind:'cut',who:out,k};
    else if(on.length){const change=hash(seed,3,17)<.7,pool=[];
@@ -310,11 +327,13 @@ function build(){
     if(trad){pool.length=0;const steady=hash(seed,5,23)<.12;for(const j of on){const N=arrs[k][j].filter(x=>x.t>=b&&x.t<e&&x.k!='drop');if(!N.length||(last.includes(j)&&on.length>2))continue;
      const mid=(b+e)/2,avg=a=>a.reduce((q,x)=>q+x.n,0)/a.length,A1=N.filter(x=>x.t<mid),B1=N.filter(x=>x.t>=mid),up=A1.length&&B1.length?avg(B1)-avg(A1):0,name=lead[k]>=0;
      const kind=steady?'watch':up>1.5?'swell':up<-1.5||K0+e>=pc.arc[ph][0]-.01?'fade':j==lead[k]?'sing':N.length>=4*(e-b)/pc.bar&&hash(seed,j,9)<.5?'accent':name?'under':'accent';
-     pool.push({kind,who:[j]})}}
+     pool.push({kind,who:kind=='under'?on.filter(i=>i!=lead[k]):[j]})}}
     if(!pool.length)on.forEach(j=>pool.push({kind:'watch',who:[j]}));
     o={...least(pool,seed)}}
-   if(o&&TELL[o.kind]){const N=arrs[k][o.who[0]].filter(x=>x.t>=b&&x.t<e&&x.k!='drop'),top=Math.max(...N.map(x=>x.n)),end=N.at(-1);o.say=TELL[o.kind]({bars:nbars(Math.max(1,Math.round((e-b)/pc.bar))),top:N.length?'high '+pitch(top,pc):'top',last:end?pitch(end.n,pc):'end',lead:lead[k]>=0?PL[lead[k]].name:'melody',id:PL[o.who[0]].id})}
-   if(o){Object.assign(o,{b,e,at:Math.max(orders.length?orders.at(-1).at+.9:0,b?T+b*s:o.kind=='cue'&&k?T-Math.min(1.6,pc.len*s/4):T)});orders.push(o);mine.push(o)}}
+   if(o&&TELL[o.kind]){const N=arrs[k][o.who[0]].filter(x=>x.t>=b&&x.t<e&&x.k!='drop'),top=Math.max(...N.map(x=>x.n)),end=N.at(-1);const j=o.who[0],z=Math.max(1,Math.round((e-b)/pc.bar)),peak=N.find(x=>x.n==top),same=(a,b)=>{const A=notesOf(pc,k,a),B=notesOf(pc,k,b);return[...A].filter(x=>B.has(x)).length/(Math.max(A.size,B.size)||1)},mate=bare?null:on.find(i=>i!=j&&same(i,j)>=.6);
+    o.say=TELL[o.kind]({tune:lead[k]>=0&&(bare||has(lead[k])>=.5),mate:mate==null?'':PL[mate].name,bass:[2,3,7,13].includes(j)&&j!=lead[k],over:z==1?'across this bar':`over ${z} bars`,bars:z==1?'this bar':z+' bars',beat:peak?when((peak.t-b)%pc.bar).replace('on ',''):'',top:N.length?'high '+pitch(top,pc):'top',last:end?pitch(end.n,pc):'end',lead:lead[k]>=0?PL[lead[k]].name:'melody',id:PL[o.who[0]].id})}
+   if(o){Object.assign(o,{b,e,at:Math.max(orders.length?orders.at(-1).at+.9:0,b?T+b*s:(o.kind=='cue'||o.kind=='cut')&&k?T-Math.min(1.6,pc.len*s/4):T),hit:o.hits?.[0].t??T+b*s});orders.push(o);mine.push(o)}}
+  mine.forEach(o=>o.end=T+o.e*s);
   /* emphasis: the downbeat, then the middle of the bar, then the other beats; louder toward the top of each phrase */
   const stress=t=>{const q=((t+1e-6)%pc.bar)/pc.bar,beat=Math.abs(t-Math.round(t))<.02;return(q<.01?1.12:pc.bar%2==0&&Math.abs(q-.5)<.01?1.05:beat?1:.93)*(.88+.26*level((K0+t)/(pc.len*PASS),score))};
   const shade=(a,t)=>{if(!a)return 1;const o=mine.find(o=>t>=o.b&&t<o.e),x=o?(t-o.b)/(o.e-o.b):0;return a=='swell'?.95+.27*x:a=='fade'?1.1-.25*x:a=='sing'?1.12:a=='under'?.82:a=='accent'?(t%pc.bar<.02?1.2:.97):1};
@@ -362,7 +381,7 @@ function sample(e,at,p,d){
  const B=BANK[p.kin],kind=B.hit?'hit':e.pz&&B.pz?'pz':d<.24?'sp':'sus',n=reach(e.n,p.kin,B),near=[...B[kind]].sort((a,b)=>Math.abs(a.m-n)-Math.abs(b.m-n)),z=p.id!=p.kin&&near[1]&&Math.abs(near[1].m-n)<5?near[1]:near[0] /* seconds use the next recording, so a pair sounds like two people */,gl=kind=='hit'?0:e.gl;
  const g=AC.createGain(),l=AC.createBiquadFilter(),pan=AC.createStereoPanner(),q=2**((n-z.m)/12);
  l.type='lowpass';l.frequency.value=p.id=='Horn'?900+5200*e.v*e.v:(2500+9500*e.v)*(cur.mellow?.[p.id]?.42:p.id=='Clarinet'?.55:1); /* softer notes are darker */
- pan.pan.value=(p.w[0]-720)/900;const vol=LOUD[p.kin]*PAIR(p)*(p.room>performance.now()?1.25:1)*e.v,ring=kind=='hit'?(d<.24?.5:2):kind=='pz'?.7:kind=='sp'?Math.max(d,.16):d,rel=kind=='sus'?.14:.1;
+ pan.pan.value=(p.w[0]-720)/900*width();const vol=LOUD[p.kin]*PAIR(p)*(p.room>performance.now()?1.25:1)*e.v,ring=kind=='hit'?(d<.24?.5:2):kind=='pz'?.7:kind=='sp'?Math.max(d,.16):d,rel=kind=='sus'?.14:.1;
  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+(kind=='sus'?.02:kind=='hit'?.003:.007));g.gain.setValueAtTime(vol,at+Math.max(.021,ring-.02));g.gain.linearRampToValueAtTime(0,at+Math.max(.021,ring-.02)+rel);
  l.connect(g);g.connect(pan);pan.connect(master);
  /* a held note longer than its recording crossfades back into the steady part, as often as needed */
@@ -392,7 +411,7 @@ let rsT;
 function sliders(){
  const row=r=>`<label class="sl"><span><b>${r[1]}</b><output>0</output></span><input type="range" min="0" max="100" value="0" data-k="${r[0]}" aria-label="${r[1]}"><small>${r[2]}</small></label>`;
  $('#sty').innerHTML=STY.map(row).join('');$('#reg').innerHTML=REG.map(row).join('');
- const all=[...document.querySelectorAll('.sl input')],show=x=>{Z[x.dataset.k]=x.value/100;x.previousElementSibling.lastChild.textContent=x.value;x.style.setProperty('--v',x.value+'%')};
+ const all=[...document.querySelectorAll('#sty input,#reg input')],show=x=>{Z[x.dataset.k]=x.value/100;x.previousElementSibling.lastChild.textContent=x.value;x.style.setProperty('--v',x.value+'%')};
  const later=()=>{clearTimeout(rsT);rsT=setTimeout(restyle,90)};
  all.forEach(x=>{show(x);x.oninput=()=>{show(x);later()}});
  $('#zero').onclick=()=>{all.forEach(x=>{x.value=0;show(x)});later()};
@@ -411,16 +430,50 @@ const now=()=>playing?p0+(AC.currentTime-t0)*rate:pos;
 function where(x){let k=0;while(k<PASS-1&&spans[k+1][0]<=x)k++;return{k,beat:(x-spans[k][0])/spans[k][1]}}
 
 /* ---------- sound ---------- */
+/* the room. Each: [name, seconds to fade away, delay before the first echo, how fast the high notes fade (0 to 1), echo level] */
+const ROOMS={studio:['Studio',.25,.003,.5,.12],chamber:['Chamber room',.8,.008,.35,.3],recital:['Recital hall',1.8,0,0,.35],hall:['Concert hall',2.2,.026,.45,.42],cathedral:['Cathedral',5.5,.045,.6,.55],outdoors:['Outdoors',.5,.11,.75,.12]};
+const ROOM={id:'recital',echo:50,seat:0,tone:50,old:false,clap:false};let FX=null;
+/* how a room answers a single clap: a few early reflections, then a dense tail that loses its high notes first */
+function reply(id){const[,rt,pre,damp]=ROOMS[id],sr=AC.sampleRate;
+ if(id=='recital'){const n=sr*1.8,b=AC.createBuffer(2,n,sr);for(let h=0;h<2;h++){const d=b.getChannelData(h);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}return b}
+ const n=Math.ceil(sr*(pre+rt*1.1)),b=AC.createBuffer(2,n,sr),out=id=='outdoors';
+ for(let h=0;h<2;h++){const d=b.getChannelData(h),p=Math.floor(pre*sr);let y=0;
+  for(let i=p;i<n;i++){const t=(i-p)/sr,a=Math.min(.96,damp*(.5+.9*t/rt));y+=(1-a)*((Math.random()*2-1)-y);d[i]=y/Math.sqrt((1-a)/(1+a))*Math.pow(10,-3*t/rt)*(out?.25:Math.min(1,.35+t/.04))}
+  for(let z=0;z<(out?3:7);z++){const i=Math.floor((pre+(z+hash(z,h,8))*(out?.085:Math.min(.012,rt*.012)))*sr);for(let q=0;q<30&&i+q<n;q++)d[i+q]+=(1-z*.12)*(out?1.6:2.4)*Math.exp(-q/6)*(hash(z,h,9)<.5?-1:1)}}
+ return b}
+function setRoom(){if(!FX)return;const t=AC.currentTime,s=ROOM.seat/100,to=(p,v)=>p.setTargetAtTime(v,t,.06);
+ if(FX.id!=ROOM.id){const old=FX.wet,v=AC.createConvolver(),g=AC.createGain();v.buffer=reply(ROOM.id);g.gain.value=0;FX.send.connect(v);v.connect(g);g.connect(FX.low);if(old){old.g.gain.setTargetAtTime(0,t,.12);setTimeout(()=>{FX.send.disconnect(old.v);old.g.disconnect()},900)}FX.wet={v,g};FX.id=ROOM.id;if(!old)g.gain.value=ROOMS[ROOM.id][4]*ROOM.echo/50*(1+.6*s)}
+ to(FX.wet.g.gain,ROOMS[ROOM.id][4]*ROOM.echo/50*(1+.6*s));
+ /* farther back: less direct sound, duller, and less spread out from left to right */
+ to(FX.dry.gain,1-.62*s);to(FX.air.frequency,20000*(.22**s));to(FX.low.gain,(50-ROOM.tone)*.14);to(FX.high.gain,(ROOM.tone-50)*.16);
+ to(FX.clean.gain,ROOM.old?0:1);to(FX.worn.gain,ROOM.old?1.5:0);to(FX.crackle.gain,ROOM.old&&playing?.05:0)}
+const width=()=>1-.75*ROOM.seat/100;
+/* made-up applause: sixty people clapping, each at their own pace, dying away */
+function applause(){if(!ROOM.clap||!FX)return;const sr=AC.sampleRate,n=sr*6,b=AC.createBuffer(2,n,sr),L=b.getChannelData(0),Q=b.getChannelData(1);
+ for(let z=0;z<60;z++){const gap=.2+.12*Math.random(),stop=2.5+3*Math.random(),pan=Math.random(),loud=.3+.7*Math.random();for(let t=.7*Math.random();t<stop;t+=gap*(.9+.2*Math.random())){const i=Math.floor(t*sr),a=loud*Math.min(1,t*1.5)*Math.min(1,(stop-t));let y=0;for(let q=0;q<sr*.018&&i+q<n;q++){y+=.45*((Math.random()*2-1)-y);const v=y*a*Math.exp(-q/(sr*.0035));L[i+q]+=v*(1-pan);Q[i+q]+=v*pan}}}
+ const o=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();o.buffer=b;f.type='highpass';f.frequency.value=500;g.gain.value=.11;o.connect(f);f.connect(g);g.connect(FX.send);g.connect(FX.air);o.start(AC.currentTime+.4);FX.claps=g}
+function roomControls(){
+ const show=()=>[...$('#rooms').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==ROOM.id));
+ $('#rooms').innerHTML=Object.entries(ROOMS).map(([k,r])=>`<button data-r="${k}">${r[0]}</button>`).join('');[...$('#rooms').children].forEach(b=>b.onclick=()=>{ROOM.id=b.dataset.r;show();setRoom()});show();
+ const S=[['echo','Echo','How much the room answers back',v=>v],['seat','Seat','From the front row to the back row',v=>v<10?'front':v>90?'back':v],['tone','Tone','From warm to bright',v=>v<45?'warm':v>55?'bright':'even']];
+ $('#fx').innerHTML=S.map(([k,a,b])=>`<label class="sl"><span><b>${a}</b><output></output></span><input type="range" min="0" max="100" value="${ROOM[k]}" data-f="${k}" aria-label="${a}"><small>${b}</small></label>`).join('');
+ [...$('#fx').querySelectorAll('input')].forEach((x,i)=>{const f=()=>{ROOM[x.dataset.f]=+x.value;const v=S[i][3](+x.value);x.previousElementSibling.lastChild.textContent=v;x.setAttribute('aria-valuetext',v);x.style.setProperty('--v',x.value+'%')};f();x.oninput=()=>{f();setRoom()}});
+ for(const[id,k]of[['#clap','clap'],['#old','old']])$(id).onclick=()=>{ROOM[k]=!ROOM[k];$(id).setAttribute('aria-pressed',ROOM[k]);setRoom()}}
 function audio(ctx){
  AC=ctx||new(window.AudioContext||webkitAudioContext)();master=AC.createGain();master.gain.value=.5;
- const c=AC.createDynamicsCompressor();c.threshold.value=-20;master.connect(c);c.connect(AC.destination);
- const n=AC.sampleRate*1.8,b=AC.createBuffer(2,n,AC.sampleRate);for(let h=0;h<2;h++){const d=b.getChannelData(h);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}
+ const c=AC.createDynamicsCompressor();c.threshold.value=-20;c.connect(AC.destination);
  noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);{const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
- const v=AC.createConvolver(),g=AC.createGain();v.buffer=b;g.gain.value=.35;master.connect(v);v.connect(g);g.connect(c)}
+ /* master splits into direct sound and the room's echo; both pass the tone control, then an optional old-record filter */
+ const G=()=>AC.createGain(),F=(type,f)=>{const q=AC.createBiquadFilter();q.type=type;q.frequency.value=f;return q};
+ FX={send:G(),dry:G(),air:F('lowpass',20000),low:F('lowshelf',260),high:F('highshelf',3200),clean:G(),worn:G(),crackle:G()};
+ master.connect(FX.send);master.connect(FX.air);FX.air.connect(FX.dry);FX.dry.connect(FX.low);FX.low.connect(FX.high);FX.high.connect(FX.clean);FX.clean.connect(c);
+ const a=F('highpass',260),z=F('lowpass',3600),m=G();m.channelCount=1;m.channelCountMode='explicit';FX.high.connect(a);a.connect(z);z.connect(m);m.connect(FX.worn);FX.worn.gain.value=0;FX.worn.connect(c);
+ const n=AC.sampleRate*4,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*.06;for(let k=0;k<70;k++){const i=Math.floor(Math.random()*(n-60)),v=Math.random()**3;for(let q=0;q<50;q++)d[i+q]+=v*(Math.random()*2-1)*Math.exp(-q/9)}
+ const o=AC.createBufferSource();o.buffer=b;o.loop=true;o.connect(FX.crackle);FX.crackle.gain.value=0;FX.crackle.connect(c);o.start();setRoom()}
 function sound(e,at){
  if(e.x)return extra(e,at);
  const p=PL[e.p],f=440*2**((e.n-69)/12),d=Math.max(.06,e.d/rate);if(real&&BANK[p.kin])return sample(e,at,p,d);const o=AC.createOscillator(),g=AC.createGain(),l=AC.createBiquadFilter(),pan=AC.createStereoPanner();
- pan.pan.value=(p.w[0]-720)/900;l.type='lowpass';o.frequency.value=f;let vol=.13*e.v,end=at+d;
+ pan.pan.value=(p.w[0]-720)/900*width();l.type='lowpass';o.frequency.value=f;let vol=.13*e.v,end=at+d;
  if(p.id=='Timpani'){o.type='sine';o.frequency.setValueAtTime(f*1.5,at);o.frequency.exponentialRampToValueAtTime(f,at+.06);l.frequency.value=900;vol*=2.4;end=at+.4;g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.001,end)}
  else if(e.pz&&(p.c==R)){o.type='triangle';l.frequency.value=f*5;vol*=2;end=at+.35;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.006);g.gain.exponentialRampToValueAtTime(.001,end)}
  else{const brass=p.c==O,str=p.c==R;o.type=str||brass?'sawtooth':p.kin=='Flute'?'sine':p.id=='Clarinet'?'square':p.id=='Oboe'||p.id=='Bassoon'?'sawtooth':'triangle';
@@ -431,11 +484,11 @@ function sound(e,at){
  o.connect(l);l.connect(g);g.connect(pan);pan.connect(master);o.start(at);o.stop(end+.02)}
 function tick(){if(!playing)return;const n=now();
  while(next<ev.length&&ev[next].t<n+.18*rate){const e=ev[next++],at=Math.max(AC.currentTime,t0+(e.t-p0)/rate);sound(e,at);vq.push({e,at})}
- if(n>=total){pause();pos=0;ended=true;labels()}}
+ if(n>=total){pause();pos=0;ended=true;labels();applause()}}
 setInterval(tick,40);
 function anchor(x){p0=x;t0=AC.currentTime;next=ev.findIndex(e=>e.t>=x-.001);if(next<0)next=ev.length;vq=[]}
-function play(){if(!AC)audio();AC.resume();ended=false;playing=true;master.gain.cancelScheduledValues(0);master.gain.setValueAtTime(.5,AC.currentTime);anchor(pos);icon();labels()}
-function pause(){if(playing){pos=Math.min(now(),total);playing=false;master.gain.setTargetAtTime(0,AC.currentTime,.03)}icon();labels()}
+function play(){if(!AC)audio();AC.resume();ended=false;playing=true;master.gain.cancelScheduledValues(0);master.gain.setValueAtTime(.5,AC.currentTime);anchor(pos);setRoom();FX.claps?.gain.setTargetAtTime(0,AC.currentTime,.15);icon();labels()}
+function pause(){if(playing){pos=Math.min(now(),total);playing=false;master.gain.setTargetAtTime(0,AC.currentTime,.03);setRoom()}icon();labels()}
 function seek(x){pos=Math.max(0,Math.min(total-.1,x));ended=false;if(playing)anchor(pos);labels()}
 function icon(){$('#play').innerHTML=playing?'<svg viewBox="0 0 30 30"><path d="M5 3h7v24H5zM18 3h7v24h-7z"/></svg>':'<svg viewBox="0 0 30 30"><path d="M7 2l21 13L7 28z"/></svg>';$('#play').setAttribute('aria-label',playing?'Pause':'Play')}
 
@@ -516,6 +569,8 @@ const DEFS='<defs>'+Object.entries(LOOK).map(([k,v])=>lg('c'+k.replace(' ',''),.
 +`<radialGradient id="gS"><stop stop-color="#3b1d05" stop-opacity=".5"/><stop offset="1" stop-color="#3b1d05" stop-opacity="0"/></radialGradient><linearGradient id="gL" x2="0" y2="1"><stop stop-color="#ffd76a" stop-opacity="0"/><stop offset="1" stop-color="#ffdf8a" stop-opacity=".75"/></linearGradient></defs>`;
 /* shoulders: the player's left arm, then their right. They face us, so their left is on our right */
 const ARMS={'Viola 2':[[18,-112],[-20,-108]],'Cello 2':[[22,-108],[-22,-108]],'Flute 2':[[18,-112],[-18,-112]],Violin:[[18,-112],[-20,-110]],Viola:[[20,-112],[-22,-106]],Cello:[[22,-108],[-22,-108]],Bass:[[18,-112],[-20,-112]],Flute:[[14,-112],[-13,-112]],Oboe:[[17,-112],[-17,-112]],Clarinet:[[17,-114],[-17,-114]],Bassoon:[[18,-110],[-20,-110]],Horn:[[26,-110],[-28,-108]],Trumpet:[[29,-114],[-29,-114]],Trombone:[[20,-114],[-20,-114]],Timpani:[[26,-114],[-26,-114]]};
+/* left-handed players hold and play everything the other way round */
+const LEFTY=['Trombone','Viola 2'];
 const SKIN={Viola:'gY',Clarinet:'gY',Bass:'gK',Trumpet:'gK'};
 const legs=c=>`<path d="M-10 -62Q-20 -61 -19 -48L-17 -18M10 -62Q20 -61 19 -48L17 -18" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -10h-18q0 -9 12 -9q6 0 6 9zM10 -10h18q0 -9 -12 -9q-6 0 -6 9z" fill="#111"/>`;
 /* a chair with a seat and back in the player's colours; the back's shape varies */
@@ -523,7 +578,7 @@ const BACK={round:'M-37 -58V-92Q-37 -124 0 -124T37 -92V-58z',square:'M-37 -58V-1
 const chair=id=>{const[a,b]=LOOK[id].coat,k=BACK[{Violin:'crest',Horn:'round',Viola:'round',Cello:'round',Flute:'crest',Bassoon:'crest',Trumpet:'crest',Clarinet:'round'}[id]||'square'];return`<path d="M-31 -54L-29 -14M31 -54L29 -14" stroke="#4a2a12" stroke-width="5" stroke-linecap="round"/><path d="${k}" fill="${b}" stroke="#7a4a22" stroke-width="6" stroke-linejoin="round"/><path d="M-37 -64H37L41 -50H-41z" fill="${a}" stroke="#7a4a22" stroke-width="3" stroke-linejoin="round"/><path d="M-41 -50H41V-44H-41z" fill="#7a4a22"/><path d="M-37 -45L-38 -2M37 -45L38 -2" stroke="#6b3d1a" stroke-width="6" stroke-linecap="round"/>`};
 function dress(p){const L=LOOK[p.id],dark=L.coat[1],skin=SKIN[p.id]||'gW',[line,fill]={gW:[K,'#f6f1e6'],gY:['#5a3a00','#f6b93a'],gK:['#9a9aa4','#26262b']}[skin],
   arm=()=>`<g class="hand"><path fill="none" stroke="${dark}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>${p.id=='Timpani'?`<g><path d="M-5 0H25" stroke="#d9b36a" stroke-width="3" stroke-linecap="round"/><circle cx="26" r="6" fill="#fffaf0" stroke="${K}" stroke-width="1.5"/></g>`:'<g></g>'}<circle r="5.600" fill="url(#${skin})" stroke="${line}" stroke-width="1.2"/><path fill="none" stroke="${line}" stroke-width="4.800" stroke-linecap="round"/><path fill="none" stroke="${fill}" stroke-width="3.400" stroke-linecap="round"/></g>`;
- return(L.body+`<g class="head">${L.head}</g>`+L.tool+arm()+arm()).replaceAll('"@"',`"url(#c${p.id.replace(' ','')})"`).replaceAll('"~"',`"${dark}"`)}
+ return(L.body+`<g class="head">${L.head}</g>`+(LEFTY.includes(p.id)?`<g transform="scale(-1 1)">${L.tool+arm()+arm()}</g>`:L.tool+arm()+arm())).replaceAll('"@"',`"url(#c${p.id.replace(' ','')})"`).replaceAll('"~"',`"${dark}"`)}
 /* dances. q: beats so far; p.hit: 1 on a note, then fades; p.hold: 1 while a note lasts; p.high: pitch, in octaves from home; p.bow: -1 to 1, turning on each note.
    all moves everything, top the body above the seat, head the head. Hands are separate: see plan() and hands() */
 /* go: how much of the dance shows, 0 while resting */
@@ -666,15 +721,17 @@ function strings(p,t,a,b,go){
  a??={P:2,i:1,k:0,f:-1,t:1e9,e:1e9,b0:.3,b1:.3};
  /* left hand: slides to its place, then a finger comes down; long notes get vibrato */
  const w=toward(a,b,t,.14),P=mix(a.P,b?b.P:a.P,w),x=w>.7?b:a,on=x.f>=0&&go>.3&&(x==b||t<a.e+.08),
-  vib=a.k&&t<a.e&&a.e-a.t>.4?clamp((t-a.t-.12)/.25)*(big?2:1.3)*sin(2*PI*5.6*t)*go:0,y0=stop(P+(F.length-1)/2),H=pt(9,y0+vib/s);
+  vib=a.k&&t<a.e&&a.e-a.t>.4?clamp((t-a.t-.12)/.25)*(big?2:1.3)*sin(2*PI*5.6*t)*go:0,
+  /* the bow and the left hand must never meet: as the hand climbs, the bow moves toward the bridge, and the palm stays back while the fingers reach */
+  reachY=stop(P+F.length-1),bowY=clamp(reachY+13/s,5,11),y0=Math.min(stop(P+(F.length-1)/2),bowY-15.5/s),H=pt(9,y0+vib/s);
  p.stop=on?x:null;
  armTo(p,0,H,[0,1,2,3].map(k=>{const down=on&&x.f==k,z=stop(down?x.k:P+F.indexOf(k<0?0:F.includes(k)?k:3)-(F.includes(k)?0:.6)),A=pt(7,y0+(vib+(k-1.5)*2.6)/s),T=pt(down?0:4.5,z+vib*(down?.6:1)/s);return[...A,...T]}));
  /* right hand: the bow stays square to the string and tilts to change strings; it lifts for rests */
  const q=b?mix(a.i,b.i,toward(a,b,t,.07)):a.i,gap=b?b.t-a.e:0,v=b&&t>a.e&&gap>.001?clamp((t-a.e)/gap):0,sp=t<a.t?a.b0:t<=a.e?mix(a.b0,a.b1,clamp((t-a.t)/Math.max(.01,a.e-a.t))):b?mix(a.b1,b.b0,ease3(v)):a.b1,
-  lift=Math.max(1-go,gap>.3?sin(PI*v):0),an=r+(big?PI:0)+(big?q-1.5:1.5-q)*.1+lift*(big?-.2:.2),C=pt((q-1.5)*1.3,5),ux=Math.cos(an),uy=sin(an);
+  lift=Math.max(1-go,gap>.3?sin(PI*v):0),an=r+(big?PI:0)+(big?q-1.5:1.5-q)*.1+lift*(big?-.2:.2),C=pt((q-1.5)*1.3,bowY),ux=Math.cos(an),uy=sin(an);
  let h=[C[0]+ux*sp*len,C[1]+uy*sp*len-3*lift],turn_=an+PI;p.bowAt=sp;
  const z=mix(a.pz?1:0,b?(b.pz?1:0):a.pz?1:0,w); /* plucked: the hand comes to the strings and pulls away on each note */
- if(z){const g=t>=a.t?7*Math.exp(-(t-a.t)*7)*(1-w):0,k=pt((big?-1:1)*7,-14);h=[mix(h[0],k[0]+ux*g,z),mix(h[1],k[1]+uy*g,z)];turn_+=z*(big?-.9:.9)}
+ if(z){const g=t>=a.t?7*Math.exp(-(t-a.t)*7)*(1-w):0,k=pt((big?-1:1)*7,Math.max(-14,y0+17/s));h=[mix(h[0],k[0]+ux*g,z),mix(h[1],k[1]+uy*g,z)];turn_+=z*(big?.7:-.4)}
  p.tool.setAttribute('transform',`translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${(turn_*180/PI).toFixed(1)})`);
  armTo(p,1,h,[0,1,2].map(k=>{const cx=Math.cos(turn_),cy=sin(turn_),q=k*2.8-1;return[h[0]+cx*q*.6,h[1]+cy*q*.6,h[0]+cx*(q+3),h[1]+cy*(q+3)]}))}
 function timpani(p,t,go){
@@ -702,51 +759,86 @@ function scene(){
 <path d="M-20 -119Q0 -126 20 -119Q27 -92 25 -70Q33 -44 45 -18Q27 -22 12 -46L0 -62L-12 -46Q-27 -22 -45 -18Q-33 -44 -25 -70Q-27 -92 -20 -119z" fill="url(#gK)" stroke="#0b0b0c"/><path d="M-10 -121L-12 -66L0 -58L12 -66L10 -121z" fill="#fffaf0"/><path d="M-13 -80h26l-1 15l-12 8l-12 -8z" fill="#c1272d"/><path d="M-20 -119L-8 -84L-15 -92L-24 -97zM20 -119L8 -84L15 -92L24 -97z" fill="#3a3a41"/><path d="M0 -116l-11 -6v12zM0 -116l11 -6v12z" fill="#c1272d"/><circle cx="17" cy="-101" r="4.500" fill="#e4573d"/><circle cx="17" cy="-101" r="1.800" fill="#ffd96b"/>${dots('#f4b223',[0,-104,1.8],[0,-94,1.8])}
 <g id="chead"><g id="mane"><path d="M-22 -138Q-42 -142 -41 -160Q-46 -178 -28 -182Q-20 -200 -2 -190Q12 -204 24 -188Q42 -188 38 -168Q48 -152 23 -138Q30 -160 14 -168Q-6 -176 -18 -164Q-26 -154 -22 -138z" fill="#ece8df" stroke="#8d887d" stroke-width="1.500"/><path d="M-32 -152Q-36 -168 -22 -176M30 -150Q38 -166 24 -178M-6 -182Q4 -190 14 -182" stroke="#b5afa2" stroke-width="2" fill="none"/></g><ellipse cy="-146" rx="23" ry="25" fill="url(#gW)" stroke="#8d887d" stroke-width="2"/>${cheeks(4.5,15,-138)}<path d="M-22 -160Q-12 -178 4 -172Q18 -174 22 -158Q8 -168 -4 -165Q-14 -166 -22 -160z" fill="#ece8df"/>
 <g id="face"><g fill="#fff" stroke="#1a1a1a" stroke-width="1.300"><ellipse class="ce" cx="-9" cy="-149" rx="6" ry="5"/><ellipse class="ce" cx="9" cy="-149" rx="6" ry="5"/></g><g id="pup"><circle cx="-9" cy="-149" r="2.600"/><circle cx="9" cy="-149" r="2.600"/></g><path id="brow" stroke="#5a554c" stroke-width="4" stroke-linecap="round" fill="none"/><path id="cm" stroke="#1a1a1a" stroke-width="2.500" stroke-linecap="round" fill="#7a1512"/></g></g>
-<g id="la"><path d="" fill="none" stroke="#2b2b30" stroke-width="11" stroke-linecap="round"/><g id="hand"><path d="M-6 9h12v6h-12z" fill="#fffaf0"/><g class="h point"><path d="M2 0V-19" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round"/><path d="M2 0V-19" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></g><g class="h open"><path d="M-6 -2L-11 -15M-2 -4L-4 -19M2 -4L4 -19M6 -2L11 -14M-6 4L-15 -2" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><path d="M-6 -2L-11 -15M-2 -4L-4 -19M2 -4L4 -19M6 -2L11 -14M-6 4L-15 -2" stroke="#fff" stroke-width="3.800" stroke-linecap="round"/></g><circle r="8.500" fill="url(#gW)" stroke="#1a1a1a" stroke-width="1.500"/><path class="h fist" d="M-5 -4v5M-1.500 -5v5M2 -5v5M5.500 -4v5" stroke="#1a1a1a" stroke-width="1.300"/></g></g>
-<g id="ra"><path d="" fill="none" stroke="#2b2b30" stroke-width="11" stroke-linecap="round"/><path d="" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle r="7.500" fill="url(#gW)" stroke="#1a1a1a" stroke-width="1.500"/><circle r="8" fill="#ffe28a" opacity=".6"/></g></g></g></g><path id="trail" fill="none" stroke="${R}" stroke-width="2.5"/><text class="nm" y="${tall?24:30}">Conductor</text><text class="st" y="${tall?44:50}"></text></g>${PL.map(p=>{const[x,y]=tall?p.t:p.w;return`<g class="lb" transform="translate(${x} ${y})"><text class="nm" y="${tall?34:40}">${p.id}</text><text class="st" y="${tall?53:59}"></text></g>`}).join('')}<g id="bub"><rect rx="12"/><path/><text class="to"></text><text class="q"></text><text class="q"></text></g>`;
+<g id="la"><path d="" fill="none" stroke="#2b2b30" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g id="hand"><path d="M-6 9h12v6h-12z" fill="#fffaf0"/><g class="h point"><path d="M2 0V-19" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round"/><path d="M2 0V-19" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></g><g class="h open"><path d="M-6 -2L-11 -15M-2 -4L-4 -19M2 -4L4 -19M6 -2L11 -14M-6 4L-15 -2" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><path d="M-6 -2L-11 -15M-2 -4L-4 -19M2 -4L4 -19M6 -2L11 -14M-6 4L-15 -2" stroke="#fff" stroke-width="3.800" stroke-linecap="round"/></g><circle r="8.500" fill="url(#gW)" stroke="#1a1a1a" stroke-width="1.500"/><g class="h flat"><path d="M-5 -3L-4 -17Q0 -21 4 -17L5 -3zM5 1L10 -7" fill="#fff" stroke="#1a1a1a" stroke-width="1.500" stroke-linejoin="round"/></g><g class="h pinch"><path d="M-4 -5Q-9 -14 -1 -17M4 -5Q8 -12 -1 -17" fill="none" stroke="#1a1a1a" stroke-width="5.500" stroke-linecap="round"/><path d="M-4 -5Q-9 -14 -1 -17M4 -5Q8 -12 -1 -17" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round"/></g><path class="h fist" d="M-5 -4v5M-1.500 -5v5M2 -5v5M5.500 -4v5" stroke="#1a1a1a" stroke-width="1.300"/></g></g>
+<g id="ra"><path d="" fill="none" stroke="#2b2b30" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle r="7.500" fill="url(#gW)" stroke="#1a1a1a" stroke-width="1.500"/><circle r="8" fill="#ffe28a" opacity=".6"/></g></g></g></g><path id="trail" fill="none" stroke="${R}" stroke-width="2.5"/><text class="nm" y="${tall?24:30}">Conductor</text><text class="st" y="${tall?44:50}"></text></g>${PL.map(p=>{const[x,y]=tall?p.t:p.w;return`<g class="lb" transform="translate(${x} ${y})"><text class="nm" y="${tall?34:40}">${p.id}</text><text class="st" y="${tall?53:59}"></text></g>`}).join('')}<g id="bub"><rect rx="12"/><path/><text class="to"></text><text class="q"></text><text class="q"></text><text class="q"></text></g>`;
  PL.forEach(p=>{p.el=$(`.pl[data-i="${p.i}"]`);['all','bob','head'].forEach(k=>p[k]=p.el.querySelector('.'+k));p.tool=p.el.querySelector('.move');p.hands=[...p.el.querySelectorAll('.hand')];p.saying='';p.sg=[];p.lb=document.querySelectorAll('.lb')[p.i];p.st=p.lb.querySelector('.st');hands(p,now())});if(cur)labels()}
 const names=a=>a.length>3?a.length+' players':a.map((j,i)=>(i?i==a.length-1?' and ':', ':'')+'the '+PL[j].name).join('');
 function labels(){if(!cast.length||!PL[0].el)return;const k=where(now()).k;
  PL.forEach((p,j)=>{p.inn=cast[k][j];p.front=p.inn&&lead[k]==j&&playing;p.el.classList.toggle('lead',p.front)})}
 /* the conductor: turns to whoever they are talking to, points them out, and says what they want */
-const BEATS={1:[[4,30]],2:[[10,30],[0,-20]],3:[[0,30],[32,8],[4,-22]],4:[[0,30],[-24,12],[34,6],[6,-24]]};
+/* standard beat patterns, right hand: where each beat clicks, and how high the hand bounces after it. The last bounce prepares the next beat 1 */
+const BEATS={1:[[0,30,40]],2:[[-2,30,16],[-14,22,42]],3:[[0,30,14],[-30,22,18],[-12,20,44]],4:[[0,30,14],[20,22,16],[-32,20,20],[-12,18,46]]};
 /* eyebrows, mouth, how open the eyes are */
 const FACE={calm:['M-17 -159q7 -3 13 0M4 -159q6 -3 13 0','M-7 -132q7 2.500 14 0',4.6],clear:['M-17 -161q7 -4 13 0M4 -161q6 -4 13 0','M-6 -133q6 5 12 0z',5]};
 const whom=a=>a.length>=PL.length?'everyone':FAM.find(f=>f.length-1==a.length&&a.every(j=>f.slice(1).includes(j)))?.[0]||names(a);
 let react=null;const ready=()=>pos?'We continue from here. Please stay ready.':`Please be ready. First to play: ${names(cast[0].map((v,j)=>v?j:-1).filter(j=>j>=0))}.`;
-const interrupt=(kind,who,say,ms=3800)=>react={kind,who,say,until:performance.now()+ms};
+const interrupt=(kind,who,say,ms=3800)=>react={kind,who,say,ms,until:performance.now()+ms};
+/* where the free hand goes for each request, on the player's right as we see it: [x, y, angle, shape].
+   d: the request; x: how far through it we are, 0 to 1; since: seconds from the moment it is about, negative while preparing; ux, uy: the way to the player */
+const REST_HAND=[33,-72,178,'flat'];
+function gesture(d,x,since,ux,uy,beat,mirror){
+ const click=Math.exp(-5*(beat%1)),bar=(beat%cur.bar)/cur.bar,to=(r,s)=>[21+Math.max(-.45,ux)*r,-112+uy*r*.8,Math.atan2(Math.max(-.45,ux),-uy)*180/PI,s],done=since>2.4;
+ switch(d.kind){
+ case'cue':{ /* ready, then the cue lands exactly on the entrance. A crowd gets both arms */
+  if(since>1.3)return REST_HAND;const z=ease3((since+.35)/.35);if(d.who.length>3&&!(d.hits?.length>1)||ux<-.3)return[48,mix(-148,-124,z),mix(-5,25,z),'open'];
+  const p=to(46,'point');return[mix(42,p[0],z),mix(-134,p[1],z),mix(-10,p[2],z),since<-.35?'open':'point']}
+ case'cut':{if(since>1)return REST_HAND;const z=clamp((since+.55)/.55);return[46+8*sin(2*PI*z),-134-8*Math.cos(2*PI*z)+(since>0?6:0),0,since>-.04?'fist':'open']} /* a small circle that closes as the sound stops */
+ case'front':case'notice':return done?REST_HAND:ux<-.2?[45,-128,-38,'open']:to(42,'open'); /* never across their own face */
+ case'watch':return done?REST_HAND:[46+5*sin(PI*beat/cur.bar),-114,84,'flat'];
+ case'sing':return[mix(26,64,x),-122-12*sin(PI*x),mix(-5,35,x),'open']; /* draws the line out for as long as it lasts */
+ case'long':return[mix(26,64,x),-116,84,'flat'];
+ case'swell':return[47+4*x,mix(-88,-150,x),mix(40,5,x),'open']; /* rises as the sound grows */
+ case'fade':return[50-3*x,mix(-148,-90,x),84,'flat'];
+ case'under':return[48,-124+12*ease3(since/.7)+2*click,84,'flat'];
+ case'accent':return[45,-140+24*Math.exp(-6*bar),0,'fist']; /* once a bar, on beat 1 */
+ case'crisp':return[45,-126-9*click,8,'pinch'];
+ case'fewer':return done?REST_HAND:[46,-130,0,'flat'];
+ case'up':return done?REST_HAND:[45,-130-8*ease3(since/.5),0,'point'];
+ case'down':return done?REST_HAND:[46,-108+8*ease3(since/.5),176,'point'];
+ case'swing':{const u=beat%1,q=u<.66?u/1.32:.5+(u-.66)/.68;return[46+10*Math.cos(2*PI*q),-124-5*Math.abs(sin(2*PI*q)),18*Math.cos(2*PI*q),'open']}
+ case'jazz':case'slide':{const u=(beat/2)%1;return[34+26*u,-100-34*u*u,mix(50,5,u),'open']}
+ case'own':return[46+7*Math.cos(PI*beat),-126+7*sin(PI*beat),10*sin(PI*beat),'open'];
+ case'tempo':return[-mirror[0],mirror[1],0,'fist']; /* both hands beat, so nobody misses it */
+ default:return REST_HAND}}
+/* an arm with a hanging elbow. out: 1 or -1, the side the elbow points */
+const sleeve=(sx,sy,x,y,out)=>{const D=Math.hypot(x-sx,y-sy),h=Math.sqrt(Math.max(9,30*30-D*D/4))*.72;return`M${sx} ${sy}L${((sx+x)/2+out*h*.5).toFixed(1)} ${((sy+y)/2+h*.86).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`};
 function conduct(w,n,ms){
  if(react&&ms>react.until)react=null;
- const d=ended?{kind:'end',who:[],say:'That is the end of the piece. Thank you, everyone.'}:react||(playing?orders.findLast(o=>o.at<=n)||orders[0]:{kind:'wait',who:[],say:ready()}),[means,face,pose]=ASK[d.kind],who=d.who,key=d.kind+who+d.say,fresh=key!=conduct.key,P2=who.map(j=>tall?PL[j].t:PL[j].w);
- const mx=P2.length?P2.reduce((a,q)=>a+q[0],0)/P2.length-C0[0]:0,my=P2.length?P2.reduce((a,q)=>a+q[1],0)/P2.length-C0[1]-30:-200;
- if(fresh){conduct.key=key;if(Math.abs(mx)>40)conduct.side=mx<0?1:-1;
+ const d=ended?{kind:'end',who:[],say:'That is the end of the piece. Thank you, everyone.'}:react||(playing?orders.findLast(o=>o.at<=n)||orders[0]:{kind:'wait',who:[],say:ready()}),[means,face]=ASK[d.kind],who=d.who,tn=n+.05*rate,now_=d.hits?.findLast(h=>h.t-.5<=tn)||d.hits?.[0],since=react?(d.ms-(d.until-ms))/1000:playing?(tn-(now_?.t??d.hit??0))/rate:0,x=react?1-(d.until-ms)/d.ms:d.end?clamp((tn-d.at)/(d.end-d.at)):0,at=now_?.who||who,key=d.kind+who+d.say,fresh=key!=conduct.key,P2=who.map(j=>tall?PL[j].t:PL[j].w),P3=at.map(j=>tall?PL[j].t:PL[j].w);
+ const mx=P3.length?P3.reduce((a,q)=>a+q[0],0)/P3.length-C0[0]:0,my=P3.length?P3.reduce((a,q)=>a+q[1],0)/P3.length-C0[1]-30:-200; /* toward the players in question */
+ if(fresh){conduct.key=key;
   const to=who.length?'to '+whom(who):'';$('#says').textContent='Conductor'+(to?' '+to:'')+': '+(means||d.say);$('.pl[data-i="c"] .st').textContent=to?'talking '+to:ended?'finished':'waiting';
   [...$('#cues').children].forEach((e,j)=>e.classList.toggle('show',who.includes(j)));PL.forEach((p,j)=>{p.told=who.includes(j)&&d.kind!='cut';p.el.classList.toggle('cue',who.includes(j));p.lb.classList.toggle('cue',who.includes(j));if(p.told)p.hey=1;if(still)feel(p,ms/1000)});
   $('#brow').setAttribute('d',FACE[face][0]);$('#cm').setAttribute('d',FACE[face][1]);document.querySelectorAll('.ce').forEach(e=>e.setAttribute('ry',FACE[face][2]));$('#pup').style.display=FACE[face][2]<3?'none':'';
-  const shape={point:'point',fist:'fist',pinch:'fist',rest:'fist'}[pose]||'open';document.querySelectorAll('.h').forEach(e=>e.style.display=e.classList.contains(shape)?'':'none');
   /* speech bubble over the conductor's head */
-  const T3=[...$('#bub').querySelectorAll('text')],cutAt=d.say.length<27?-1:[...d.say].reduce((a,x,i)=>x==' '&&Math.abs(i-d.say.length/2)<Math.abs(a-d.say.length/2)?i:a,-1),l=cutAt<0?[d.say,'']:[d.say.slice(0,cutAt),d.say.slice(cutAt+1)];
+  const T3=[...$('#bub').querySelectorAll('text')],rowsN=Math.min(3,Math.ceil(d.say.length/34)),l=d.say.split(' ').reduce((a,x)=>{const y=a.at(-1);if(y&&(y+' '+x).length>d.say.length/rowsN+5&&a.length<3)a.push(x);else a[a.length-1]=y?y+' '+x:x;return a},['']);while(l.length<3)l.push('');
   const lh=tall?25:21,rows=[to?to[0].toUpperCase()+to.slice(1)+':':'',...l],full=rows.filter(Boolean).length,H=full*lh+16,by=C0[1]-(tall?203:199)*CS-H;let y=by+lh+2;
   T3.forEach((t,i)=>{t.textContent=rows[i];t.setAttribute('x',C0[0]);t.setAttribute('y',y);if(rows[i])y+=lh});const W=Math.max(...T3.map(t=>t.textContent?t.getComputedTextLength():0))+30,q=$('#bub rect');
   Object.entries({x:C0[0]-W/2,y:by,width:W,height:H}).forEach(([a,v])=>q.setAttribute(a,v));$('#bub path').setAttribute('d',`M${C0[0]-9} ${by+H-1.5}l9 13l9 -13`)}
  if(still&&!fresh)return;
- const side=conduct.side||1,ez=still?1:.14;conduct.f=(conduct.f??side)+(side-(conduct.f??side))*(still?1:.2);const f=Math.abs(conduct.f)<.12?.12*side:conduct.f;$('#turn').setAttribute('transform',`scale(${f.toFixed(3)} 1)`);
- const len=Math.hypot(mx,my)||1,ux=-Math.abs(mx/len),uy=my/len,on=cast[w.k].filter(Boolean).length,hop=playing?Math.abs(sin(PI*w.beat)):0;
- const lift=pose=='up'?-6:pose=='flat'?6:0;conduct.l=(conduct.l||0)+(lift-(conduct.l||0))*ez;conduct.r=(conduct.r||0)+((who.length?9*ux:pose=='rest'?3:0)-(conduct.r||0))*ez;
- $('#lean').setAttribute('transform',`translate(0 ${(conduct.l-2*hop).toFixed(2)}) rotate(${(conduct.r+(playing?1.5*sin(PI*w.beat/2):(playing?1:.25)*sin(ms/900))).toFixed(2)} 0 -55)`);$('#chead').setAttribute('transform',`rotate(${(conduct.r*.9+(d.kind=='cut'?0:(playing?2:.6)*sin(ms/1100))).toFixed(2)} 0 -124)`);
- $('#mane').setAttribute('transform',`rotate(${(playing?4*sin(PI*w.beat-.8):.3*sin(ms/800)).toFixed(2)} 0 -140) scale(1 ${(1+.05*hop).toFixed(3)})`);
- $('#face').setAttribute('transform',`translate(${(6*ux).toFixed(2)} ${who.length?-3:0})`);$('#pup').setAttribute('transform',`translate(${(3*ux).toFixed(2)} ${(who.length?2.5*uy:0).toFixed(2)})`);
- /* baton hand: the bar's real beat pattern, wider when more players are in */
- const fast=cur.u<.5?2:cur.bar==1.5?.5:1,B=BEATS[Math.round(cur.bar/fast)]||BEATS[1],b=playing?w.beat/fast:ms/2500,i=Math.floor(b+1e-6),g=b-i,p=B[i%B.length],q=B[(i+1)%B.length],e=g*g*(3-2*g),big=playing?.55+.048*on:.2;
- const X=58+(p[0]+(q[0]-p[0])*e)*big,Y=-124+(p[1]+(q[1]-p[1])*e-20*sin(PI*g))*big,tx=X+28,ty=Y-40,[r0,r1,r2,r3]=$('#ra').children;
- r0.setAttribute('d',`M19 -110Q${40+(X-58)*.3} ${-92+(Y+124)*.3} ${X} ${Y}`);r1.setAttribute('d',`M${X-4} ${Y+6}L${tx} ${ty}`);r2.setAttribute('cx',X);r2.setAttribute('cy',Y);r3.setAttribute('cx',tx);r3.setAttribute('cy',ty);
- /* free hand: a different gesture for each request */
- const cy=(ms/1100)%1,ph=playing?w.beat:ms/900,[gx,gy,ga]={point:[-19+60*ux,-110+60*uy,Math.atan2(ux,-uy)*180/PI],open:[-56+8*ux,-128+4*sin(ms/420),-28],up:[-52,-112-44*cy,-10],flat:[-56,-128+36*cy,-95],fist:[-46,-134+5*sin(ms/260),0],pinch:[-50,-126+12*Math.abs(sin(PI*ph)),-20],wave:[-54+12*sin(ms/330),-126+9*sin(ms/165),-20+24*sin(ms/330)],rest:[-35,-68,180]}[pose];
- conduct.x=(conduct.x??gx)+(gx-(conduct.x??gx))*ez*1.4;conduct.y=(conduct.y??gy)+(gy-(conduct.y??gy))*ez*1.4;conduct.a=(conduct.a??ga)+(ga-(conduct.a??ga))*ez;const hx=conduct.x,hy=conduct.y,hip=pose=='rest';
- $('#la path').setAttribute('d',`M-19 -110Q${hip?-40:(hx-19)/2-8} ${hip?-90:(hy-110)/2+14} ${hx.toFixed(1)} ${hy.toFixed(1)}`);$('#hand').setAttribute('transform',`translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${conduct.a.toFixed(1)})`);
+ const ez=still?1:.14,len=Math.hypot(mx,my)||1,ux=who.length?mx/len:0,uy=my/len,on=cast[w.k].filter(Boolean).length,beat=playing?w.beat:0;
+ conduct.on=(conduct.on||0)+((playing?1:0)-(conduct.on||0))*(still?1:.08);
+ /* a breath before a cue, and a nod as it lands */
+ const cueing=playing&&d.kind=='cue',breath=cueing&&since<0?ease3((since+.7)/.5):0,nod_=cueing&&since>=0?Math.exp(-5*since):0;
+ conduct.r=(conduct.r||0)+(8*ux-(conduct.r||0))*ez;
+ $('#lean').setAttribute('transform',`translate(0 ${(-3*breath+2*nod_).toFixed(2)}) rotate(${(conduct.r+(playing?.8*sin(PI*beat/cur.bar):.25*sin(ms/900))).toFixed(2)} 0 -55)`);$('#chead').setAttribute('transform',`translate(0 ${(3*nod_-1.5*breath).toFixed(2)}) rotate(${(conduct.r*.8).toFixed(2)} 0 -124)`);
+ $('#mane').setAttribute('transform',`rotate(${(playing?2.5*sin(PI*beat-.8):.3*sin(ms/800)).toFixed(2)} 0 -140)`);
+ conduct.u=(conduct.u||0)+(ux-(conduct.u||0))*ez*1.5;$('#face').setAttribute('transform',`translate(${(7*conduct.u).toFixed(2)} ${who.length?-3:0})`);$('#pup').setAttribute('transform',`translate(${(3*ux).toFixed(2)} ${(who.length?2.5*uy:0).toFixed(2)})`);
+ /* baton, always in the right hand: falls faster and faster into each beat, clicks, and bounces. Bigger when the music is louder; the wrist lags a little */
+ const fast=cur.u<.5?2:cur.bar==1.5?.5:1,B=BEATS[Math.round(cur.bar/fast)]||BEATS[1],b=beat/fast,i=Math.floor(b+1e-6),g=clamp(b-i),p=B[i%B.length],q=B[(i+1)%B.length],e=ease3(g),v=PI*g**.85,f=playing?frac(n):0,big=.2+.5*level(f,score)+.35*level(f)+.02*on;
+ let X=mix(-36,-50+mix(p[0],q[0],e)*big,conduct.on),Y=mix(-82,-128+(mix(p[1],q[1],e)-p[2]*sin(v))*big,conduct.on),tilt=(-94+conduct.on*15*Math.cos(v))*PI/180;
+ conduct.click=g;
+ /* players on the baton's side are cued with the baton */
+ const byBaton=cueing&&ux<-.3,z=byBaton?ease3((since+.3)/.3)*(1-ease3((since-.35)/.4)):0;if(z){X+=z*8*ux;Y=mix(Y,-126+uy*8,z);tilt=mix(tilt,Math.atan2(uy,ux),z)}
+ const tx=X+46*Math.cos(tilt),ty=Y+46*sin(tilt),[r0,r1,r2,r3]=$('#ra').children;
+ r0.setAttribute('d',sleeve(-19,-110,X,Y,-1));r1.setAttribute('d',`M${(X-5*Math.cos(tilt)).toFixed(1)} ${(Y-5*sin(tilt)).toFixed(1)}L${tx.toFixed(1)} ${ty.toFixed(1)}`);r2.setAttribute('cx',X);r2.setAttribute('cy',Y);r3.setAttribute('cx',tx);r3.setAttribute('cy',ty);
+ const[gx,gy,ga,shape]=playing||react?gesture(d,x,since,ux,uy,beat,[X,Y]):REST_HAND,k=still?1:d.kind=='accent'||d.kind=='crisp'||d.kind=='tempo'||cueing?.42:.2;
+ if(conduct.shape!=shape||fresh){conduct.shape=shape;document.querySelectorAll('.h').forEach(e=>e.style.display=e.classList.contains(shape)?'':'none')}
+ conduct.x=(conduct.x??gx)+(gx-(conduct.x??gx))*k;conduct.y=(conduct.y??gy)+(gy-(conduct.y??gy))*k;conduct.a=(conduct.a??ga)+(ga-(conduct.a??ga))*k;const hx=conduct.x,hy=conduct.y;
+ $('#la path').setAttribute('d',sleeve(19,-110,hx,hy,1));$('#hand').setAttribute('transform',`translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${conduct.a.toFixed(1)})`);
  /* a line from that hand to each player addressed */
- const ox=C0[0]+f*hx*CS,oy=C0[1]+hy*CS;who.forEach((j,z)=>{const[x,y]=P2[z],ex=x-Math.sign(x-ox)*26,ey=y-70;$('#cues').children[j].setAttribute('d',`M${ox.toFixed(1)} ${oy.toFixed(1)}Q${((ox+ex)/2).toFixed(1)} ${(Math.min(oy,ey)-30).toFixed(1)} ${ex.toFixed(1)} ${ey}`)});
- if(Math.abs(f-side)>.3)trail=[];trail.push([tx*CS*f,ty*CS]);if(trail.length>30)trail.shift();$('#trail').setAttribute('d',playing&&trail.length>1?'M'+trail.map(v=>v.map(x=>x.toFixed(1)).join(' ')).join('L'):'')}
+ const ox=C0[0]+(byBaton?tx:hx)*CS,oy=C0[1]+(byBaton?ty:hy)*CS;who.forEach((j,z)=>{const[x,y]=P2[z],ex=x-Math.sign(x-ox)*26,ey=y-70;$('#cues').children[j].setAttribute('d',`M${ox.toFixed(1)} ${oy.toFixed(1)}Q${((ox+ex)/2).toFixed(1)} ${(Math.min(oy,ey)-30).toFixed(1)} ${ex.toFixed(1)} ${ey}`)});
+ trail.push([tx*CS,ty*CS]);if(trail.length>30)trail.shift();$('#trail').setAttribute('d',playing&&trail.length>1?'M'+trail.map(v=>v.map(x=>x.toFixed(1)).join(' ')).join('L'):'')}
 /* tapping a player gets them the conductor's attention: a look, a word, and for a few seconds a little more room in the sound. Their notes stay the same */
 function notice(p){const busy=playing&&p.inn,n=busy?0:rests(p.i,where(now()).k),bars=n?Math.ceil(n-where(now()).beat/cur.bar):0;
  interrupt('notice',[p.i],ended?'The piece is finished. Thank you.':busy?'Please play a little louder for the next six seconds.':!playing?'Please be ready. We are about to play.':n?`Please keep resting. You come in after ${nbars(Math.max(1,bars))}.`:'You have no more entries. Please rest.',6000);if(busy)p.room=performance.now()+6000}
@@ -795,7 +887,7 @@ function frame(ms){
  requestAnimationFrame(frame)}
 addEventListener('resize',()=>{if((innerWidth<700)!=tall)scene()});
 $('#real').onclick=()=>{real=!real;sayReal()};sayReal();[...new Set(PL.map(p=>p.kin))].forEach(k=>{const n=k.toLowerCase(),s=document.createElement('script');s.async=true;s.src='sounds/'+n+'.js';document.head.append(s)});
-sliders();scene();load(P.findIndex(p=>p.id=='gymnopedie'));requestAnimationFrame(frame);
+sliders();roomControls();scene();load(P.findIndex(p=>p.id=='gymnopedie'));requestAnimationFrame(frame);
 </script>
 </body>
 </html>
