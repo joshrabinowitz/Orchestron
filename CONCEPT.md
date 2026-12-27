@@ -20,7 +20,8 @@ in the user's chat with a friend.
 - A website, with about half its visitors expected on phones.
 - Musical rules plus personality, not a generative AI model.
 - Players play the written notes until a style slider moves. Tapping a player
-  moves them from enabled, to disabled, to lead, and back. One lead at a time; the states last from piece to piece. A lead
+  moves them from enabled, to disabled, to lead, and back. There can be several leads at once: all are favored, and
+  each has their own line. The states last from piece to piece. A lead
   who would be silent for over two seconds plays the tune, and if a disabled player had the tune, someone else takes it.
 - The conductor is always respectful, kind, and even-keeled: all business, with no anger,
   insults, or compliments. Directions are very specific (how many bars, which beat, which

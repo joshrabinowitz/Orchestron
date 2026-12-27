@@ -7,6 +7,7 @@ Versions before 0.2.7 were filled in later, from the commit history.
 
 - The singers only sing long, held, single notes. With Vocal, these float above the tune, which the instruments now carry.
 - When a player who shares the tune sits out, someone takes all of the missing part.
+- Several players can lead at once. All are favored, and each has their own line.
 - At intensity -5, a lead you choose plays the melody.
 - The timpani keep to two notes at a time when they lead, one for each drum.
 - The conductor speaks to everyone you just clicked, and only if something changed.

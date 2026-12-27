@@ -18,7 +18,8 @@ conductor noticing the player.
   past "disabled" is silent. The music keeps its place.
 - **Disabled:** they never play, and a note they are holding fades out. If they had the tune, another player takes it, moved into
   that player's range. If everyone is disabled, the piece runs on in silence.
-- **Lead:** one at a time; a new lead returns the last one to enabled. They play louder, at any intensity and with any conductor.
+- **Lead:** any number at once (changed by the user after v0.2.8). They don't play the same thing: the first keeps their usual line, and
+  each of the others takes a different written line, or harmony if none is left. They play louder, at any intensity and with any conductor.
   If their written part leaves them silent for over two seconds in a section, they play the tune in their own range. The timpani
   play the bass line's rhythm instead. Where that also rests, they fill in from their own part or the low strings.
 - States last when the piece or conductor changes, but not after a reload. Singers and the celesta work the same way.
