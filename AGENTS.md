@@ -1,7 +1,7 @@
 # AGENTS.md: Orrrchestra
 
 Orrrchestra is a website: twelve AI players and one conductor perform classical
-pieces. It is an art piece. Background: `CONTEXT1.md`
+pieces. It is an art piece. Concept and decisions: `CONCEPT.md`
 
 Current phase: build. The site is live at https://joshrabinowitz.github.io/Orchestron/
 (update this line when the phase changes)
@@ -46,6 +46,8 @@ user rather than quietly diverging from it.
 - Recorded instruments: `sounds/` (source and license: `sounds/README.md`)
 - Scripts that build those two folders: `tools/`. Edit the scripts, not the
   generated `.js` files.
+- Concept and the user's decisions: `CONCEPT.md`. Replace outdated decisions; don't
+  keep a diary.
 - README image: `docs/screenshot.png` (retake it after a big visual change)
 - Design docs: `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
 - Plans: `docs/superpowers/plans/YYYY-MM-DD-<topic>.md`
@@ -62,6 +64,15 @@ user rather than quietly diverging from it.
   slightly on every run because they contain timestamps.
 - Deploy: push to `main`. GitHub Pages publishes it within a few minutes.
 - Check changes at desktop and phone widths, and play at least one piece.
+
+## Versions
+
+- Use [semantic versioning](https://semver.org/): MAJOR.MINOR.PATCH. The only copy is
+  `<small id="version">` in `index.html`, shown beside the name.
+- Raise it once per publish: PATCH for fixes and small adjustments, MINOR for new
+  features, pieces, or a new look or sound, MAJOR when the piece becomes something else.
+  1.0.0 is for when the user calls it finished.
+- Commit and PR titles: put the version before the slug, like `Add chairs v0.1.0 (slug)`.
 
 ## Content rules
 

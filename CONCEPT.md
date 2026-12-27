@@ -1,0 +1,50 @@
+# Orrrchestra: the concept
+
+An art piece about an orchestra of AI musicians in a pit, led by a conductor. It began
+in the user's chat with a friend.
+
+## The idea
+
+- **Musicians:** each instrument is its own entity, with its own style, training, and
+  skills. They embellish, subtract, and improvise, guided by the piece, the composer,
+  and their own desires. They might create their own look.
+- **Conductor:** an advanced entity, involved in any aspect of changing the music.
+- **Rehearsals:** the orchestra refines a piece, then performs it.
+- **Wrong notes:** players notice off notes, sometimes play them, and decide whether to
+  keep them.
+- **Music:** well-known public domain classics, hand-picked by the user. Star Wars and
+  Talking Heads came up, but need licenses.
+
+## Decisions
+
+- A website, with about half its visitors expected on phones.
+- Musical rules plus personality, not a generative AI model.
+- Players play the written notes until the conductor asks for something, a visitor urges
+  them, or a style slider moves.
+- The conductor has attitude, and it is always clear who they are talking to. Their
+  requests change notes and style more than volume.
+- Each player has a personality, a motivation, and a current mood, even at rest. They
+  never all sway together.
+- Styles and world sliders matter more than intensity, which runs from -5
+  to 5 and starts at 0.
+- World styles change rhythm, timing, and which notes are played, more than they add
+  instruments.
+- Each piece has its own arc, which decides who plays when, and its own intensity presets.
+- Pieces never end early unless the listener chooses to.
+- Each player's looks and dance represent their instrument. Everyone has a chair, and a
+  music stand they could really read.
+- The page is compact: little scrolling.
+- No bar or note views: nobody will look at MIDI sequences.
+- Toccata: straight time, with swing saved for a few key moments. Less is more.
+- Gymnopédie: opens the page; woodwinds play slightly ahead of the beat.
+- Bumblebee: mellow; starts with one or two players and builds in number and speed, led
+  by woodwinds and low strings, with little violin.
+
+## Not built yet
+
+- Rehearsals, arguments, and wrong notes. Players don't listen to each other or change
+  between performances.
+- A human conductor.
+- A 3D pit, or players as projections at their seats. Other ideas: TV screens (Nam June
+  Paik), a mannequin with a projected face (Laurie Anderson), or small multiples like a
+  huge video call (Tufte).
