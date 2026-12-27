@@ -32,8 +32,8 @@ conductor.
 
 - Built: the pit, twelve players with their own parts and habits, tempo and
   intensity controls, style sliders, four zooms, and ten pieces.
-- Recorded instruments: violin, cello, and horn, as a trial. The other nine are
-  synthesized, awaiting the user's verdict on the trial.
+- Recorded instruments: all twelve players, after the user called the violin, cello,
+  and horn trial a win. The synth remains as a fallback and a comparison.
 - Only illustrated, not real: the rehearsals, the arguments, and the wrong notes.
   Players do not yet listen to each other or change between performances.
 - Not started: a human conductor, 3D, and projections.

@@ -264,16 +264,24 @@ async function gotSound(id){
   let s=0;while(s<x.length&&Math.abs(x[s])<.008)s++;return{m,a,s:Math.max(0,s/a.sampleRate-.002)}}));
  BANK[id]=out;delete SND[id]}catch(e){console.warn('Using the synth for '+id,e)}sayReal()}
 function sayReal(){const n=Object.keys(BANK);$('#real').textContent=real?'Sound: recorded':'Sound: synth';$('#real').setAttribute('aria-pressed',real);
- $('#realnote').textContent=!real?'All twelve players are synthesized.':n.length?`Recorded so far: ${n.map(x=>x.toLowerCase()).sort().join(', ')}. The rest are synthesized.`:'Recordings are loading. The synth plays until then.'}
+ $('#realnote').textContent=!real?'All twelve players are synthesized.':n.length==12?'All twelve players are recorded.':n.length?`Recorded so far: ${n.map(x=>x.toLowerCase()).sort().join(', ')}. The rest are synthesized.`:'Recordings are loading. The synth plays until then.'}
+/* a note more than 5 semitones past the recordings moves by octaves; the first three were approved without this */
+function reach(n,id,B){if(id=='Violin'||id=='Cello'||id=='Horn')return n;const m=Object.values(B).flat().map(z=>z.m),lo=Math.min(...m)-5,hi=Math.max(...m)+5;while(n<lo)n+=12;while(n>hi)n-=12;return n}
 function sample(e,at,p,d){
- const B=BANK[p.id],kind=e.pz&&B.pz?'pz':d<.24?'sp':'sus',z=B[kind].reduce((a,b)=>Math.abs(b.m-e.n)<Math.abs(a.m-e.n)?b:a);
- const o=AC.createBufferSource(),g=AC.createGain(),l=AC.createBiquadFilter(),pan=AC.createStereoPanner(),q=2**((e.n-z.m)/12);
- o.buffer=z.a;o.playbackRate.setValueAtTime(e.gl?q*2**(e.gl/12):q,at);if(e.gl)o.playbackRate.exponentialRampToValueAtTime(q,at+Math.min(.18,d*.6));
+ const B=BANK[p.id],kind=B.hit?'hit':e.pz&&B.pz?'pz':d<.24?'sp':'sus',n=reach(e.n,p.id,B),z=B[kind].reduce((a,b)=>Math.abs(b.m-n)<Math.abs(a.m-n)?b:a),gl=kind=='hit'?0:e.gl;
+ const g=AC.createGain(),l=AC.createBiquadFilter(),pan=AC.createStereoPanner(),q=2**((n-z.m)/12);
  l.type='lowpass';l.frequency.value=p.id=='Horn'?900+5200*e.v*e.v:2500+9500*e.v; /* softer notes are darker */
- pan.pan.value=(p.w[0]-720)/900;const vol=LOUD[p.id]*e.v,ring=kind=='pz'?.7:kind=='sp'?Math.max(d,.16):d,rel=kind=='sus'?.14:.1;
+ pan.pan.value=(p.w[0]-720)/900;const vol=LOUD[p.id]*e.v,ring=kind=='hit'?(d<.24?.5:2):kind=='pz'?.7:kind=='sp'?Math.max(d,.16):d,rel=kind=='sus'?.14:.1;
  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+(kind=='sus'?.02:.003));g.gain.setValueAtTime(vol,at+Math.max(.021,ring-.02));g.gain.linearRampToValueAtTime(0,at+Math.max(.021,ring-.02)+rel);
- o.connect(l);l.connect(g);g.connect(pan);pan.connect(master);o.start(at,z.s);o.stop(at+ring+rel+.05)}
-const LOUD={Violin:.2,Cello:.25,Horn:.28};
+ l.connect(g);g.connect(pan);pan.connect(master);
+ /* a held note longer than its recording crossfades back into the steady part, as often as needed */
+ const end=at+ring+rel+.05,X=.4;
+ for(let t=at,from=z.s;;){const o=AC.createBufferSource(),x=AC.createGain(),out=t+(z.a.duration-.3-from)/q,more=kind=='sus'&&out<end;
+  o.buffer=z.a;o.playbackRate.setValueAtTime(q,t);if(gl&&t==at){o.playbackRate.setValueAtTime(q*2**(gl/12),t);o.playbackRate.exponentialRampToValueAtTime(q,t+Math.min(.18,d*.6))}
+  if(t>at){x.gain.setValueAtTime(0,t);x.gain.linearRampToValueAtTime(1,t+X)}
+  if(more){x.gain.setValueAtTime(1,out-X);x.gain.linearRampToValueAtTime(0,out)}
+  o.connect(x);x.connect(l);o.start(t,from);o.stop(more?out:end);if(!more)break;t=out-X;from=z.s+.8}}
+const LOUD={Violin:.2,Viola:.25,Cello:.25,Bass:.31,Flute:.28,Oboe:.23,Clarinet:.27,Bassoon:.28,Horn:.28,Trumpet:.24,Trombone:.26,Timpani:.53};
 /* drums, gongs, plucks and drones */
 function extra(e,at){
  const f=440*2**((e.n-69)/12),D=Math.max(.05,e.d/rate),g=AC.createGain();g.connect(master);let vol=.16*e.v;
@@ -453,7 +461,7 @@ function frame(ms){
  document.querySelectorAll('.ph').forEach((l,j)=>{l.setAttribute('opacity',playing&&PL[j].inn?1:0);l.setAttribute('transform',`translate(${w.beat/cur.len*300} 0)`)});
  requestAnimationFrame(frame)}
 addEventListener('resize',()=>{if((innerWidth<700)!=tall)scene()});
-$('#real').onclick=()=>{real=!real;sayReal()};sayReal();['violin','cello','horn'].forEach(n=>{const s=document.createElement('script');s.async=true;s.src='sounds/'+n+'.js';document.head.append(s)});
+$('#real').onclick=()=>{real=!real;sayReal()};sayReal();PL.forEach(p=>{const n=p.id.toLowerCase(),s=document.createElement('script');s.async=true;s.src='sounds/'+n+'.js';document.head.append(s)});
 sliders();scene();load(0);requestAnimationFrame(frame);
 </script>
 </body>

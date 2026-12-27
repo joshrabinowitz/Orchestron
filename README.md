@@ -21,7 +21,7 @@ Each player changes their own part by their own rule. The violin can't leave a l
 
 The page is `index.html`, with the music in `songs/` and recorded instruments in `sounds/`. It needs no build step, libraries, or server, so you can also download the folder and open the page in a browser.
 
-The players follow musical rules plus personality, not a generative AI model. Each starts from a written part and changes it by their own habits. The violin, cello, and horn use recordings; the rest are synthesized live with the Web Audio API. The pit is drawn in SVG.
+The players follow musical rules plus personality, not a generative AI model. Each starts from a written part and changes it by their own habits. All twelve use recorded instruments, played through the Web Audio API, with a synthesizer as a fallback and a switch to compare. The pit is drawn in SVG.
 
 The notes come from free editions, mostly by the [Mutopia Project](https://www.mutopiaproject.org/), and were orchestrated for these twelve players where needed. Two song files are CC BY-SA 4.0: see `songs/README.md`. The recordings are CC0: see `sounds/README.md`.
 

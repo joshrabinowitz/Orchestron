@@ -29,7 +29,8 @@ Throwaway spikes are fine if the user agrees to them; label them as throwaway.
 - Isolate the work: `superpowers:using-git-worktrees`
 - Execute the plan: `superpowers:subagent-driven-development` or
   `superpowers:executing-plans` (the user chooses)
-- Write any feature or fix: `superpowers:test-driven-development`
+- No test-driven development, even where a skill or plan template calls for it.
+  Check changes by running the page and listening.
 - Hit a bug or failing test: `superpowers:systematic-debugging`
 - Before saying something works: `superpowers:verification-before-completion`
 - Before merging: `superpowers:requesting-code-review`

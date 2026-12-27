@@ -2,8 +2,8 @@
 
 Run on a Mac (it uses afconvert): python3 tools/sounds.py [output folder, default sounds/]
 
-To add an instrument, add its recordings to L below. In index.html, add its name to the
-list that loads sounds/, and its volume to LOUD.
+To add an instrument, add its recordings to L below, then its volume to LOUD in index.html.
+Resolve any line marked <<<CHECK: the measured pitch disagrees with the file's label.
 """
 import sys,os,json,subprocess,urllib.parse,wave,array,math,base64,re
 HERE=os.path.dirname(os.path.abspath(__file__));S=os.path.join(HERE,'cache')
@@ -18,7 +18,30 @@ L={'Violin':{'sus':[V+f'Arco Vib/LLVln_ArcoVib_{n}_f.wav' for n in'C4 G4 C5 E5 A
  'sp':[C+f'spic/spic_{n}_v2_RR1.wav' for n in'C1 G1 D2 A2 E3'.split()]},
 'Horn':{'sus':[H+f'sus/MOHorn_sus_{n}_v2_1.wav' for n in'D#1 A#1 D2 F2 A2 C3'.split()]+[H+'sus/MOHorn_sus_F4_v1_1.wav'],
  'sp':[H+f'stac/MOHorn_stac_{n}_v2_rr1.wav' for n in'D#1 A#1 D2 F2 A2 C3 D4'.split()]}}
-NC={'C':0,'D':2,'D#':3,'E':4,'F':5,'G':7,'A':9,'A#':10,'B':11};LEN={'sus':3.2,'pz':1.0,'sp':.5}
+def add(ins,**kinds):L[ins]={k:[t.replace('*',n) for t,ns in v for n in ns.split()] for k,v in kinds.items()}
+A='Strings/Viola Section/';B='Strings/Solo Contrabass/';W='Woodwinds/';T='Brass/'
+add('Viola',sus=[(A+'susvib/ViolaEns_susvib_*_v2_1.wav','C2 G2 D3 A3 E4 B4 D5')],
+ pz=[(A+'pizz/ViolaEns_pizz_*_v2_rr1.wav','C2 G2 D3 A3 E4')],
+ sp=[(A+'spic/Violas_spic_*_v2_rr1.wav','C2 G2 D3 A3 E4 B4')])
+add('Bass',sus=[(B+'SusVib/BKCtbss_SusVib_*_v3_rr1.wav','F#0 A#0 D1 F#1 A1 C#2 G#2')],
+ pz=[(B+'Pizz/BKCtbss_Pizz_*_v3_rr1.wav','E0 A#0 E1'),(B+'Pizz/BKCtbss_Pizz_*_v1_rr1.wav','C#2 E2')],
+ sp=[(B+'Spic/BKCtbss_Spic_*_v3_rr1.wav','E0 A#0 E1'),(B+'Spic/BKCtbss_Spic_*_v1_rr1.wav','G#1 E2')])
+add('Flute',sus=[(W+'Flute/susvib/LDFlute_susvib_*_v1_1.wav','E3 A3 E4 A4 C5 E5 A5 C6')],
+ sp=[(W+'Flute/stac/LDFlute_stac_*_v2_rr1.wav','A3 E4 A4 C5 E5 A5 C6')])
+add('Oboe',sus=[(W+'Oboe/Vib/Oboe_Vib_*_v3_Main.wav','A#2 D3 F3 A#3 D4 F4 A#4 D5')],
+ sp=[(W+'Oboe/Stacc/Oboe_Stacc_*_v3_rr1_Main.wav','A#2 F3 A#3 D4 F4 A#4 D5')])
+add('Clarinet',sus=[(W+'Clarinet/susLong/DCClar_susLong_*_v2_rr1_sum.wav','F2 A#2 D3 F3 A#3 D4 A#4 D5')],
+ sp=[(W+'Clarinet/stac/DCClar_stac_*_v2_rr1_sum.wav','F2 D3 A#3 D4 A#4 D5'),(W+'Clarinet/stac/DCClar_stac_*_v3_rr1_sum.wav','A#2')])
+add('Bassoon',sus=[(W+'Bassoon/sus/PSBassoon_*_v2_1.wav','A#0 F1'),(W+'Bassoon/vib/PSBassoon_*_v2_1.wav','A1 C2 G2 C3 E3 A3 C4')],
+ sp=[(W+'Bassoon/stac/PSBassoon_*_v2_rr1.wav','A#0 F1 A1 E2 A2 E3 C4')])
+add('Trumpet',sus=[(T+'Trumpet/susvib/Sum_SHTrumpet_susvib_*_v2_rr1.wav','F2 A2 D#3 G3 A#3 D4 F4 C5')],
+ sp=[(T+'Trumpet/stac/Sum_SHTrumpet_stac_*_v2_rr1.wav','F2 C3 G3 D4 A4')])
+add('Trombone',sus=[(T+'Tenor Trombone/sus/tenortbn_sus_*_v2_1.wav','F1 A#1 D2 F2 C3 D#3 F3')],
+ sp=[(T+'Tenor Trombone/stac/tenortbn_stac_*_v3_rr1.wav','F1 A#1 F2 A#2 D3 F3')])
+add('Timpani',hit=[('Percussion/Timpani/Timpani*_Hit_v3_rr1_Sum.wav','1 2 3 4 5')])
+DRUM={'1':41.43,'2':46.79,'3':49.48,'4':52.43,'5':54.60} # measured fundamentals: drum files have no note names
+SET={'Ctbss_Pizz_E2_v1':0,'Ctbss_Pizz_C#2_v1':.05,'Ctbss_Spic_E2_v1':0,'ViolaEns_pizz_G2_v2':.05,'DCClar_stac_A#2_v3':-.05,'Ctbss_Spic_E0_v3':.05,'ViolaEns_pizz_A3_v2':0} # semitones off label, measured from overtones: the autocorrelation misreads these
+NC={'C':0,'C#':1,'D':2,'D#':3,'E':4,'F':5,'F#':6,'G':7,'G#':8,'A':9,'A#':10,'B':11};LEN={'sus':3.2,'pz':1.0,'sp':.5,'hit':2.4}
 def job(a):
     ins,kind,p=a;b=re.sub(r'\W','_',p);raw=f'{S}/vsco/{b}.wav'
     if not os.path.exists(raw):subprocess.run(['curl','-sf','-m','60','-o',raw,'https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/'+urllib.parse.quote(p)],check=True)
@@ -26,6 +49,7 @@ def job(a):
     f=wave.open(w);ch=f.getnchannels();x=array.array('h',f.readframes(f.getnframes()))
     if ch==2:x=[(x[i]+x[i+1])/2 for i in range(0,len(x)-1,2)]
     pk=max(map(abs,x));st=next(i for i,v in enumerate(x) if abs(v)>pk*(.06 if kind=='sus' else .1));x=x[max(0,st-130):][:int(44100*LEN[kind])]
+    if kind=='hit':n=re.search(r'Timpani(\d)',p)[1];return finish(x,kind,b,ins,n,DRUM[n],0)
     # pitch: autocorrelation at 22 kHz on the steady part
     import statistics
     ms=[]
@@ -36,18 +60,20 @@ def job(a):
             s=e=0
             for i in range(0,n,2):s+=y[i]*y[i+lag];e+=y[i+lag]**2
             ac[lag]=2*s/math.sqrt(2*e0*2*e+1)*1.0 if e else 0
-        m=max(ac.values());lag=next(l for l in range(10,619) if ac[l]>.88*m and ac[l]>=ac[l-1] and ac[l]>=ac[l+1])
+        m=max(ac.values());lag=next(l for q in(.88,.8,.7,.6,.5) for l in range(10,619) if ac[l]>q*m and ac[l]>=ac[l-1] and ac[l]>=ac[l+1])
         a0,a1,a2=ac[lag-1],ac[lag],ac[lag+1];lag+=(a0-a2)/(2*(a0-2*a1+a2)) if a0-2*a1+a2 else 0
         midi=69+12*math.log2(22050/lag/440)
         ms.append(midi)
     md=statistics.median(ms);midi=statistics.mean([v for v in ms if abs(v-md)<.7])
-    nm=re.search(r'_([A-G]#?)(\d)_',p);dc=(midi-NC[nm[1]]+6)%12-6
+    nm=re.search(r'_([A-G]#?)(\d)_',p);dc=next((v for k,v in SET.items() if k in p),(midi-NC[nm[1]]+6)%12-6)
+    return finish(x,kind,b,ins,nm[1]+nm[2],midi,dc)
+def finish(x,kind,b,ins,name,midi,dc):
     q=x[int(.2*44100):int(1.6*44100)] if kind=='sus' else x[:int(.25*44100)]
     r=math.sqrt(sum(v*v for v in q)/len(q));g=32767*(.14 if kind=='sus' else .16)/r;g=min(g,32000/max(map(abs,x)))
-    fade=int(44100*(.25 if kind=='sus' else .12));N=len(x);x=array.array('h',[int(v*g*min(1,(N-i)/fade)) for i,v in enumerate(x)])
+    fade=int(44100*{'sus':.25,'hit':1}.get(kind,.12));N=len(x);x=array.array('h',[int(v*g*min(1,(N-i)/fade)) for i,v in enumerate(x)])
     w2=f'{S}/work/{b}_t.wav';f=wave.open(w2,'wb');f.setnchannels(1);f.setsampwidth(2);f.setframerate(44100);f.writeframes(x.tobytes());f.close()
     m4=f'{S}/work/{b}.m4a';subprocess.run(['afconvert','-f','m4af','-d','aac','-b','72000',w2,m4],check=True)
-    return ins,kind,nm[1]+nm[2],midi,dc,base64.b64encode(open(m4,'rb').read()).decode()
+    return ins,kind,name,midi,dc,base64.b64encode(open(m4,'rb').read()).decode()
 jobs=[(i,k,p) for i,d in L.items() for k,v in d.items() for p in v]
 from concurrent.futures import ProcessPoolExecutor
 if __name__=='__main__':
@@ -56,8 +82,9 @@ if __name__=='__main__':
     import statistics
     lab=lambda n:12*int(n[-1])+12+NC[n[:-1]]
     off={}
-    for i,k,n,m,dc,b in R:off.setdefault((i,k),[]).append(round((m-lab(n))/12)*12)
-    R=[(i,k,n,lab(n)+statistics.mode(off[i,k])+dc,dc,b) for i,k,n,m,dc,b in R]
+    for i,k,n,m,dc,b in R:
+        if k!='hit':off.setdefault((i,k),[]).append(round((m-lab(n))/12)*12)
+    R=[(i,k,n,m if k=='hit' else lab(n)+statistics.mode(off[i,k])+dc,dc,b) for i,k,n,m,dc,b in R]
     for ins in L:
         o={}
         for i,k,n,m,dc,b in R:
