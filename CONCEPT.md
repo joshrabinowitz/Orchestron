@@ -33,6 +33,8 @@ in the user's chat with a friend.
   to 5 and starts at 0.
 - World styles change rhythm, timing, and which notes are played, more than they add
   instruments.
+- Intensity -5 is very minimal: the bare melody with a single sparse accompaniment.
+- Hands move realistically, from physical models of how each instrument plays its part.
 - Each piece has its own arc, which decides who plays when, and its own intensity presets.
 - Fifteen players: twelve instruments, with a second viola, cello, and flute. A second is
   a full character with their own part, not a copy.

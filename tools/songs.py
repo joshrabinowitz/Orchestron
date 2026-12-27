@@ -84,7 +84,7 @@ def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,har
         P.append([tier,flat])
     m=[];q=0
     for s,d,n in mel:
-        if s<seg:m+=[round(s*48)-q,n,max(2,round(d*48))];q=round(s*48)
+        m+=[round(s*48)-q,n,max(2,round(d*48))];q=round(s*48)
     o=dict(id=id,title=title,by=by,c1=c1,c2=c2,u=u,acc=acc,bar=bar,len=seg,segs=round(L/seg),ton=ton,minor=minor,pair=pair,arc=[[b,p,*(r+[.6,1][len(r):])] for b,p,*r in arc],w=w,roots=[x for r in rt for x in r],mel=m,parts=P)
     if swing:o['swing']=swing # built-in lilt for key passages: (first beat, last beat, 0 to 1 on the scale of the Swing slider)
     if early:o['early']=early # seconds the woodwinds play ahead of the beat
@@ -93,6 +93,9 @@ def song(i,id,title,by,c1,c2,u,acc,bar,seg,L,ton,minor,pair,arc,credit,parts,har
     open(f'{OUT}/{id}.js','w').write(f'/* {title}, {by}. {credit} */\n(window.SONGS=window.SONGS||[])[{i}]={json.dumps(o,ensure_ascii=False,separators=(",",":"))};\n')
     print(id.ljust(10),'segments wider than range:',{k:v for k,v in lone.items() if v},'jumps',sum(1 for t,x in P for a in range(3,len(x),3) if x[a] and abs(x[a+1]-x[a-2])>16),'segs',o['segs'],'~%ds'%(L*u/(1+(max(acc,1.15)-1)*.5)),'melody',len(mel),'| notes',' '.join(f'{p[:4]}:{len(x[1])//3}/t{x[0]}' for p,x in zip(ORD,P)),'|',''.join('C C# D Eb E F F# G Ab A Bb B'.split()[a]+('m ' if b==3 else ' ') for a,b in rt[:10]))
 CC='Notes converted from the Mutopia Project edition: %s'
+def cover(own,other,n=8): # where a player rests for a whole section, they take another's line
+    busy={int(q/n) for s,d,_ in own for q in(s,s+d-.01)}
+    return own+[x for x in top(other) if int(x[0]/n) not in busy]
 MU='https://www.mutopiaproject.org/ftp/'
 A='auto'
 # 1 Grieg: piano score, orchestrated here
@@ -102,7 +105,7 @@ song(0,'grieg','In the Hall of the Mountain King','Edvard Grieg, 1875','Begins a
 # 2 Toccata: organ
 a,b,p=tr('toccata',0,576);m=top(a);l=top(b)
 song(1,'toccata','Toccata and Fugue in D minor','Johann Sebastian Bach, c. 1705','Begins as a thunderclap','Ends as the whole storm',1.25,1.1,4,8,576,2,1,1,[(12,1,0),(48,.7),(88,.85),(120,1,.8),(176,.5,.6,1.4),(240,.7,.6,1.4),(304,.5,.4,1.4),(336,.35,.6,1.4),(408,.75,.6,1.4),(464,.7,.6,1.4),(504,.9,.8,1.4),(576,1,1)],CC%MU+'BachJS/BWV565/ToccataFugue/ (CC0), an organ score orchestrated for fifteen players.',
- {'Violin':(m,0,A),'Oboe':(m,0,A),'Cello':(l,0,A),'Viola':(rest(a)+l,0,A),'Bass':(p+top(b,False),0,A),'Bassoon':(top(b,False),0,A),'Flute':(m,3,A),'Flute 2':(rest(a),1.5,A),'Viola 2':(rest(a)+rest(b),1.5,A),'Cello 2':(p,1,A),'Clarinet':(rest(a)+m,3,A),'Trombone':(p,2,A),'Horn':(rest(a)+rest(b),2,A),'Trumpet':([x for x in m if x[1]>=.45],4,A),'Timpani':(p,4,12)},[a,b,p],1,m,swing=[(112,120,.25),(496,504,.25),(544,560,.3)])
+ {'Violin':(m,0,A),'Oboe':(m,0,A),'Cello':(l,0,A),'Viola':(rest(a)+l,0,A),'Bass':(p+top(b,False),0,A),'Bassoon':(top(b,False),0,A),'Flute':(m,3,A),'Flute 2':(rest(a),1.5,A),'Viola 2':(rest(a)+rest(b),1.5,A),'Cello 2':(p,1,A),'Clarinet':(rest(a)+m,3,A),'Trombone':(p,2,A),'Horn':(rest(a)+rest(b),2,A),'Trumpet':([x for x in m if x[1]>=.45],4,A),'Timpani':(p,4,12)},[a,b,p],1,cover(cover(m,l,4),p,4),swing=[(112,120,.25),(496,504,.25),(544,560,.3)])
 # 3 Für Elise: the pickup moves to the end of an empty bar
 a,b=tr('elise',0,161,1);m=top(a);l=b
 bas=[(s,1.4,n) for s,d,n in top(b,False) if abs((s/1.5)%1)<.02]
@@ -119,19 +122,16 @@ def lead(v):
             k=round(s*48)
             if k not in o or n>o[k][2]:o[k]=(s,d,n)
     return [o[k] for k in sorted(o)]
-def cover(own,other,n=8): # where a player rests for a whole section, they take another's line
-    busy={int(q/n) for s,d,_ in own for q in(s,s+d-.01)}
-    return own+[x for x in top(other) if int(x[0]/n) not in busy]
 p5=o5(t);p5['Clarinet']=(cover(t[2],t[7]),0,0);p5['Flute']=(cover(top(t[0]),t[7]),0,0);p5['Flute 2']=(cover(rest(t[0]),t[8]),0,0)
-song(3,'fifth','Symphony No. 5','Ludwig van Beethoven, 1808','Begins with a knock','Ends with the door down',.33,1.15,2,8,1016,0,1,1,[(48,.8,0),(118,.9,.7),(186,.55,.8),(248,1,.5),(340,.9,.8),(390,.7),(456,.3,.3),(496,1,.9),(536,.8,0),(606,.9,.7),(676,.6,.8),(748,1,.5),(830,.95),(940,1),(1016,1,1)],CC%MU+'BeethovenLv/O67/Symphony5_1/ (CC0), full orchestral score. The trombone borrows the second violin part; the flute and clarinet cover the first violin where they would rest.',p5,t,2,lead([t[7]]),mellow={'Violin':.6})
+song(3,'fifth','Symphony No. 5','Ludwig van Beethoven, 1808','Begins with a knock','Ends with the door down',.33,1.15,2,8,1016,0,1,1,[(48,.8,0),(118,.9,.7),(186,.55,.8),(248,1,.5),(340,.9,.8),(390,.7),(456,.3,.3),(496,1,.9),(536,.8,0),(606,.9,.7),(676,.6,.8),(748,1,.5),(830,.95),(940,1),(1016,1,1)],CC%MU+'BeethovenLv/O67/Symphony5_1/ (CC0), full orchestral score. The trombone borrows the second violin part; the flute and clarinet cover the first violin where they would rest.',p5,t,2,cover(lead([t[7]]),lead(t[:4]),2),mellow={'Violin':.6})
 # 5 Moonlight
 a,b=tr('moonlight1',0,280);ar=[x for x in a if x[1]<.34 and abs(x[0]*3-round(x[0]*3))<.02];m=[x for x in a if x not in ar];bl=top(b,False)
 song(4,'moonlight','Moonlight Sonata','Ludwig van Beethoven, 1801','Begins underwater','Ends just at the surface',1.0,1.0,4,8,280,1,1,1,[(20,.3),(60,.5),(92,.6),(112,.75),(148,1,.5),(168,.4),(216,.65),(240,.55),(280,.35,.2)],CC%MU+'BeethovenLv/O27/moonlight/ by Stewart Holmes, orchestrated for fifteen players. This file is licensed CC BY-SA 4.0.',
- {'Viola':(ar,0,0),'Clarinet':(ar,3,0),'Violin':(top(m),0,A),'Cello':(bl,0,A),'Bass':(bl,0,A),'Oboe':(top(m),2,0),'Flute':(top(m),5,12),'Flute 2':(top(m),3,A),'Viola 2':((1,2),1.6,0),'Cello 2':(top(b),1,A),'Horn':((0,2),2,0),'Bassoon':(top(b),3,A),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':('timp',6,0)},[a,b],2,ar)
+ {'Viola':(ar,0,0),'Clarinet':(ar,3,0),'Violin':(top(m),0,A),'Cello':(bl,0,A),'Bass':(bl,0,A),'Oboe':(top(m),2,0),'Flute':(top(m),5,12),'Flute 2':(top(m),3,A),'Viola 2':((1,2),1.6,0),'Cello 2':(top(b),1,A),'Horn':((0,2),2,0),'Bassoon':(top(b),3,A),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':('timp',6,0)},[a,b],2,cover(top(m),ar,4)) # the tune, and the ripples where it rests
 # 6 Gymnopedie
 a,b=tr('gym',0,144);ch=[x for x in a if abs(x[0]%3-1)<.01 and x[1]==2];m=[x for x in a if x not in ch]
 song(5,'gymnopedie','Gymnopédie No. 1','Erik Satie, 1888','Begins without hurrying','Ends without arriving',.86,1.0,3,12,144,2,0,1,[(12,.35),(39,.6),(63,.55),(84,.75),(120,1),(144,.4,.2)],CC%MU+'SatieE/gymnopedie_1/ (CC0), a piano score orchestrated for fifteen players.',
- {'Viola':(top(ch),0,0),'Clarinet':(top(rest(ch)),0,0),'Horn':(top(ch,False),0,0),'Bass':(b,0,A),'Cello':(b,0,A),'Oboe':(top(m),0,0),'Flute':(top(m),2,0),'Flute 2':(top(ch),2.4,A),'Viola 2':(top(rest(ch)),1.2,0),'Cello 2':((2,),1.8,0),'Violin':(top(m),4,0),'Bassoon':(top(ch,False),4,0),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':(b,6,A)},[a,b],3,[(s-12,d,n) for s,d,n in m],early=.03)
+ {'Viola':(top(ch),0,0),'Clarinet':(top(rest(ch)),0,0),'Horn':(top(ch,False),0,0),'Bass':(b,0,A),'Cello':(b,0,A),'Oboe':(top(m),0,0),'Flute':(top(m),2,0),'Flute 2':(top(ch),2.4,A),'Viola 2':(top(rest(ch)),1.2,0),'Cello 2':((2,),1.8,0),'Violin':(top(m),4,0),'Bassoon':(top(ch,False),4,0),'Trombone':((0,),6,0),'Trumpet':((1,),7,0),'Timpani':(b,6,A)},[a,b],3,top(m),early=.03)
 # 7 Nachtmusik: string parts, winds doubling
 q=tr('nacht1',0,768)
 def quart(q,hvy):return {'Violin':(q[0],0,0),'Clarinet':(top(q[1]),0,0),'Viola':(q[2],0,0),'Cello':(q[3],0,0),'Bass':(top(q[3],False),0,-12),'Oboe':(top(q[1]),2,0),'Flute':(top(q[0]),4,0),'Flute 2':(top(q[1]),3,A),'Viola 2':(top(q[1]),1.2,0),'Cello 2':(top(q[3]),2,A),'Bassoon':(top(q[3]),3,0),'Horn':((0,2) if hvy else top(q[2]),3,0),'Trombone':(top(q[2]),5,-12),'Trumpet':((0,2),6,0),'Timpani':('timp',5,0)}

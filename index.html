@@ -92,7 +92,7 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">Orrrchestra <small id="version">v0.2.2</small></div><nav><a href="#stage">Tonight</a><a href="#arc">Intensity</a><a href="#style">Style</a></nav></header>
+<header><div class="logo">Orrrchestra <small id="version">v0.2.3</small></div><nav><a href="#stage">Tonight</a><a href="#arc">Intensity</a><a href="#style">Style</a></nav></header>
 <div class="pieces" id="pieces" role="group" aria-label="Choose a piece"></div>
 <div class="hero"><div><h1 id="title"></h1><p class="by" id="by"></p></div><p class="intro">Fifteen players and one conductor, who decides who plays. Tap a player to ask the conductor to notice them. Tap the conductor to change the tempo.</p></div>
 </div>
@@ -103,7 +103,7 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 <div class="zoom" id="zoom" role="group" aria-label="Zoom"></div>
 </div></div>
 <main class="wrap">
-<section id="arc"><div class="sh"><h2>Shape the intensity</h2><p>Draw on the bars, or pick a shape made for this piece. Up is louder and faster, with more players; down is softer, slower, and thinner.</p></div>
+<section id="arc"><div class="sh"><h2>Shape the intensity</h2><p>Draw on the bars, or pick a shape made for this piece. Up is louder and faster, with more players; down is softer, slower, and thinner. At −5, only the melody and one sparse accompaniment are left.</p></div>
 <div class="scale"><span>5</span><span>0</span><span>−5</span></div><div id="wave" role="slider" tabindex="0" aria-label="Intensity where the music is now" aria-valuemin="-5" aria-valuemax="5" aria-valuenow="0"></div><div class="acts" id="shapes"></div></section>
 <section id="style"><div class="sh"><h2>Change the style</h2><p>Slide while it plays, and mix as many as you like. “Set all to zero” brings everyone back to the written notes.</p></div>
 <div class="acts"><button id="dice">Surprise me</button><button id="zero">Set all to zero</button><button id="real" aria-pressed="true">Sound: recorded</button><small id="realnote"></small></div>
@@ -111,23 +111,24 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 <footer>The players start from the written notes. Move a slider and they rearrange their part by rule, not from a script. The music is <span class="cmp"></span>’s own notes, orchestrated for these fifteen where needed, from free editions by the <a href="https://www.mutopiaproject.org/">Mutopia Project</a> (<a href="https://github.com/joshrabinowitz/Orchestron/blob/main/songs/README.md">sources and licenses</a>). Each world slider borrows a few traits from a large and varied region; it is a sketch, not the real tradition.</footer>
 </main>
 <!-- raise v whenever the song files change, so browsers do not mix old songs with a new page -->
-<script src="songs/grieg.js?v=4"></script>
-<script src="songs/toccata.js?v=5"></script>
-<script src="songs/elise.js?v=4"></script>
-<script src="songs/fifth.js?v=4"></script>
-<script src="songs/moonlight.js?v=4"></script>
-<script src="songs/gymnopedie.js?v=5"></script>
-<script src="songs/nachtmusik.js?v=4"></script>
-<script src="songs/air.js?v=4"></script>
-<script src="songs/bumblebee.js?v=5"></script>
-<script src="songs/seventh.js?v=4"></script>
+<script src="songs/grieg.js?v=5"></script>
+<script src="songs/toccata.js?v=6"></script>
+<script src="songs/elise.js?v=5"></script>
+<script src="songs/fifth.js?v=5"></script>
+<script src="songs/moonlight.js?v=5"></script>
+<script src="songs/gymnopedie.js?v=6"></script>
+<script src="songs/nachtmusik.js?v=5"></script>
+<script src="songs/air.js?v=5"></script>
+<script src="songs/bumblebee.js?v=6"></script>
+<script src="songs/seventh.js?v=5"></script>
 <script>
 const $=s=>document.querySelector(s),R='#d4351c',B='#1e5c9b',O='#c98200',G='#2e7d57',K='#1a1a1a',Y='#f4b223',W='#fff';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* songs/*.js: times in quarter notes, stored as 48ths [gap, pitch, length]; one real part per player, split into segments */
 const unpack=a=>{const o=[];let t=0;for(let i=0;i<a.length;i+=3){t+=a[i];o.push({t:t/48,n:a[i+1],d:a[i+2]/48})}return o};
 const P=SONGS.map(s=>{const parts=s.parts.map(([tier,a])=>{const seg=Array.from({length:s.segs},()=>[]);unpack(a).forEach(x=>{const k=Math.min(s.segs-1,Math.floor(x.t/s.len+1e-6));seg[k].push({...x,t:x.t-k*s.len})});return{tier,seg}});
- return{...s,parts,cmp:s.by.split(',')[0].split(' ').pop()}}).sort((a,b)=>a.by.match(/\d{4}/)-b.by.match(/\d{4}/)); /* oldest first */
+ const tune=Array.from({length:s.segs},()=>[]);unpack(s.mel).forEach(x=>{const k=Math.min(s.segs-1,Math.floor(x.t/s.len+1e-6));tune[k].push({...x,t:x.t-k*s.len})});
+ return{...s,parts,tune,cmp:s.by.split(',')[0].split(' ').pop()}}).sort((a,b)=>a.by.match(/\d{4}/)-b.by.match(/\d{4}/)); /* oldest first */
 
 /* id, colour, register, wide x,y, tall x,y */
 const PL=[
@@ -243,7 +244,7 @@ const KEYS=['crisp','long','own','fewer','up','down','swing','jazz','slide'],nba
 /* note names in the piece's key */
 const pitch=(n,pc)=>(pc.minor&&pc.ton==0?'C D♭ D E♭ E F F♯ G A♭ A B♭ B':pc.minor&&(pc.ton==2||pc.ton==9)?'C C♯ D E♭ E F F♯ G G♯ A B♭ B':'C C♯ D D♯ E F F♯ G G♯ A A♯ B').split(' ')[Math.round(n)%12];
 let orders=[];const FAM=[['the strings',0,1,2,3,12,13],['the woodwinds',4,5,6,7,14],['the violas',1,12],['the cellos',2,13],['the flutes',4,14],['the brass',8,9,10]];
-const WAYS=new Map(),way=(p,pc,k,N)=>{const id=pc.id+k+p.id;if(!WAYS.has(id))WAYS.set(id,arrange(p.id,pc,N));return WAYS.get(id)};
+const WAYS=new Map(),way=(p,pc,k,N)=>{const id=pc.id+k+p.id+(N.bare||'');if(!WAYS.has(id))WAYS.set(id,arrange(p.id,pc,N));return WAYS.get(id)};
 const FORCE=.25; /* how far the shape pushes loudness and speed; 1 is full. Who joins in follows the piece, through the conductor. */
 let ramp=flat();
 /* a piece's own shape: one arch per phrase, [end beat, peak, where the peak falls, speed], tallest where the music peaks */
@@ -255,6 +256,14 @@ const level=(f,A=ramp)=>{const x=Math.max(0,Math.min(1,f))*(RN-1),a=Math.floor(x
 const frac=x=>{const w=where(x);return(w.k+Math.min(1,w.beat/cur.len))/PASS},unfrac=f=>{const y=Math.max(0,Math.min(.9999,f))*PASS,k=Math.floor(y);return spans[k][0]+(y-k)*cur.len*spans[k][1]};
 /* bars until player j is needed again, from section k; 0 if never */
 const rests=(j,k)=>{const n=cast.findIndex((c,i)=>i>=k&&c[j]);return n<0?0:Math.round((n-k)*cur.len/cur.bar)};
+/* intensity -5: the bare melody on one woodwind, and a cello playing about one note a bar from the written bass line.
+   The melody moves between flute, clarinet, and bassoon only when it leaves their range */
+let singer=4;
+function bareParts(pc,k,s){const M=pc.tune[k].map(x=>x.n).sort((a,b)=>a-b),m=M[M.length>>1],R={4:[62,99],6:[52,70],7:[34,57]},far=j=>Math.max(0,R[j][0]-m,m-R[j][1]);
+ if(!k)singer=4;if(m!=null&&far(singer)>(k?3:0))singer=[4,6,7].sort((a,b)=>far(a)-far(b))[0];
+ let step=pc.bar;while(step*s<1.6&&step<pc.len)step*=2;while(step*s>3.4)step/=2;
+ const low=[];for(let b=0;b<pc.len-.01;b+=step){const x=pc.parts[3].seg[k].find(x=>x.t>=b-.01&&x.t<b+step-.01);if(x){let n=x.n;while(n<36)n+=12;while(n>55)n-=12;low.push({t:x.t,n,d:(b+step-x.t)*.95})}}
+ const out=PL.map((_,j)=>j==singer?pc.tune[k].map(x=>{let n=x.n;while(n<R[singer][0]-3)n+=12;while(n>R[singer][1])n-=12;return{...x,n}}):j==2?low:[]);out.forEach(a=>a.bare='bare');return out}
 function build(){
  const pc=cur,i=curI,{ton,minor,pair}=pc;PASS=pc.segs;
  arrs=Array.from({length:PASS},(_,k)=>PL.map((p,j)=>{const N=pc.parts[j].seg[k];return N}));
@@ -271,13 +280,16 @@ function build(){
  const root=t=>{const s=slot(t);q3=pc.roots[s*2+1];return 36+pc.roots[s*2]},third=()=>q3;
  ev=[];spans=[];cast=[];lead=[];orders=[];const said={},least=(pool,seed)=>{const id=x=>x.kind+x.who,m=Math.min(...pool.map(x=>said[id(x)]||0)),a=pool.filter(x=>(said[id(x)]||0)==m),x=a[Math.floor(hash(seed,7,31)*a.length)];said[id(x)]=(said[id(x)]||0)+1;return x}; /* whoever has been asked for this least */let T=0;
  for(let k=0;k<PASS;k++){
-  let I=0,J=0;for(let z=0;z<8;z++){I+=level((k+(z+.5)/8)/PASS)/8;J+=level((k+(z+.5)/8)/PASS,score)/8}K0=k*pc.len;const st=(I<.5?J*(.5+I):Math.max(J,2*I-1))*8,s=pc.u/pace(pc,K0+pc.len/2)/(pc.rush?pc.rush[0]+(pc.rush[1]-pc.rush[0])*k/(PASS-1):1)/(1+(Math.max(pc.acc,1.15)-1)*(2*I-1)*FORCE),loud=1,lay=1;spans.push([T,s]);
+  let I=0,J=0;for(let z=0;z<8;z++){I+=level((k+(z+.5)/8)/PASS)/8;J+=level((k+(z+.5)/8)/PASS,score)/8}K0=k*pc.len;const st=(I<.5?J*(.5+I):Math.max(J,2*I-1))*8,s=pc.u/pace(pc,K0+pc.len/2)/(pc.rush?pc.rush[0]+(pc.rush[1]-pc.rush[0])*k/(PASS-1):1)/(1+(Math.max(pc.acc,1.15)-1)*(2*I-1)*FORCE),loud=1,lay=1,bare=I<.05;spans.push([T,s]);if(bare)arrs[k]=bareParts(pc,k,s);
   /* loudness follows the shape one bar at a time; the style sliders' own sounds (o.x) do not */
   const put=(f,t,d,n,p,v,o)=>{const a=f(t),at=T+a*s,e=!o.x&&PL[p].c==B?Math.min(at,pc.early||0):0;ev.push({t:at-e,d:Math.max(.03,(f(t+d)-a)*s),n,p,v:v*(o.x?.42:.44+.11*(2*level((k+(Math.floor(t/pc.bar+1e-6)+.5)*pc.bar/pc.len)/PASS)-1)),...o})};
   const walk=t=>hash(slot(t),k,5)<Z.jazz;
   /* the conductor picks who plays, and brings one of the busiest players forward for each phrase */
-  const here=PL.map((p,j)=>st>=pc.parts[j].tier&&arrs[k][j].length?arrs[k][j].length:0),ph=pc.arc.findIndex(a=>K0<a[0]),was=k&&ph==pc.arc.findIndex(a=>K0-pc.len<a[0])?lead[k-1]:-1,top=Math.max(...here.map((n,j)=>j==11?0:n)),pick=here.map((n,j)=>n>=top*.7&&n&&j!=11&&!pc.mellow?.[PL[j].id]?j:-1).filter(j=>j>=0);
-  cast.push(here.map(n=>n>0));lead.push(here[was]?was:pick.length?pick[(ph*5+1)%pick.length]:-1);
+  const here=PL.map((p,j)=>(bare||st>=pc.parts[j].tier)&&arrs[k][j].length?arrs[k][j].length:0);
+  /* below 0, fewer and fewer players: woodwinds and the cello stay longest */
+  if(I<.49&&!bare){const max=2+Math.round(26*I),stay=[4,2,6,5,1,7,3];PL.map((_,j)=>j).filter(j=>here[j]).sort((a,b)=>(stay.indexOf(a)+1||20+a)-(stay.indexOf(b)+1||20+b)).slice(max).forEach(j=>here[j]=0)}
+  const ph=pc.arc.findIndex(a=>K0<a[0]),was=k&&ph==pc.arc.findIndex(a=>K0-pc.len<a[0])?lead[k-1]:-1,top=Math.max(...here.map((n,j)=>j==11?0:n)),pick=here.map((n,j)=>n>=top*.7&&n&&j!=11&&!pc.mellow?.[PL[j].id]?j:-1).filter(j=>j>=0);
+  cast.push(here.map(n=>n>0));lead.push(bare?here[singer]?singer:-1:here[was]?was:pick.length?pick[(ph*5+1)%pick.length]:-1);
   /* requests: about one every five seconds, starting on a barline; entrances are cued just before they happen */
   /* with every style at zero the conductor is a traditionalist: phrasing, balance, and emphasis, never different notes */
   const trad=!Object.values(Z).some(v=>v>0),bn=Math.max(1,Math.round(5/(pc.bar*s)))*pc.bar,mine=[];
@@ -317,10 +329,10 @@ function build(){
     if(r(8)<W.avant*.2){put(both_,t,x.d,n+1,j,v*.6,o);put(both_,t,x.d,n+6,j,v*.5,o)}
     if(o.gl==null){if(r(9)<W.sas*.7)o.gl=r(10)<.5?-1:1;else if(r(11)<W.eas*.6)o.gl=-.8;else if(r(12)<W.nam*.6)o.gl=-.6}
     if(ask=='jazz'&&x.d>=.5){const g=Math.min(.25,x.d/3);put(both_,t,g,n-1,j,v*.85,o);put(both_,t+g,x.d-g,n,j,v,o)}else if(r(13)<W.jazz*.35&&x.d>=1){put(both_,t,x.d*.25,n-1,j,v*.8,o);put(both_,t+x.d*.25,x.d*.75,n,j,v,o)}else put(both_,t,x.d,n,j,v,o);
-    if(W.pac&&(j==1||j==8))put(both_,t,x.d,n+(j==1?-5:7),j,v*W.pac*.8,{})})});
+    if(W.pac&&!bare&&(j==1||j==8))put(both_,t,x.d,n+(j==1?-5:7),j,v*W.pac*.8,{})})});
   /* jazzy: the bass walks, one note a beat, toward the next chord */
-  if(Z.jazz)for(let t=0;t<pc.len-.01;t+=pc.w)if(walk(t)){const nx=root(t+pc.w),n=root(t),c=Math.max(1,Math.round(pc.w*(pc.u>.7?2:1)));for(let z=0;z<c;z++)put(both,t+z*pc.w/c,pc.w/c*.9,n+(z&&z==c-1?nx-n+(nx>n?-1:1):[0,q3,7,12][z%4]),3,.9,{pz:1})}
-  const each=(a,f)=>{if(a>0)for(let c=0;c<pc.len-.01;c+=cyc)f(c)};
+  if(Z.jazz&&!bare)for(let t=0;t<pc.len-.01;t+=pc.w)if(walk(t)){const nx=root(t+pc.w),n=root(t),c=Math.max(1,Math.round(pc.w*(pc.u>.7?2:1)));for(let z=0;z<c;z++)put(both,t+z*pc.w/c,pc.w/c*.9,n+(z&&z==c-1?nx-n+(nx>n?-1:1):[0,q3,7,12][z%4]),3,.9,{pz:1})}
+  const each=(a,f)=>{if(a>0&&!bare)for(let c=0;c<pc.len-.01;c+=cyc)f(c)};
   const pat=(a,str,x,n,d=.3,f=both)=>each(a,c=>[...str].forEach((ch,z)=>{if(ch!='.')put(f,c+z*cyc/str.length,cyc/str.length,ch=='X'?n-7:n,11,a*lay*(ch=='o'?.5:1),{x,dd:d})}));
   const hold=(a,x,ns,p,v)=>each(a,c=>ns.forEach(n=>put(lop,c,cyc,n,p,a*lay*v,{x})));
   pat(Z.swing,'x..x.xx..x.x','noise',96,.09,lop);
@@ -332,7 +344,7 @@ function build(){
   T+=pc.len*s}
  /* tell resting players how long they have */
  orders.filter(o=>o.kind=='cut').forEach(o=>{const R=o.who.map(j=>rests(j,o.k));o.say=R.some(x=>x!=R[0])?'Please rest. I will cue you back in.':R[0]?`Please rest for ${nbars(R[0])}.`:'Please rest until the end. Thank you.'});
- ev.sort((a,b)=>a.t-b.t);total=ev.reduce((m,e)=>Math.max(m,e.t+e.d),1)+2.5 /* let the last note ring */}
+ ev.sort((a,b)=>a.t-b.t);PL.forEach(plan);total=ev.reduce((m,e)=>Math.max(m,e.t+e.d),1)+2.5 /* let the last note ring */}
 /* recorded instruments: sounds/*.js, loaded after the page; the synth plays until they are ready */
 const BANK={};let real=true;
 async function gotSound(id){
@@ -436,35 +448,37 @@ const cheeks=(r=4.5,x=16,y=-147,o=.32)=>`<g fill="#ee6a50" opacity="${o}"><circl
 const face=(rx,ry,f,s)=>`<ellipse cy="-154" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="4"/>`;
 const shirt=`<path d="M-10 -127L0 -98L10 -127z" fill="#fffaf0"/>`,tie=(c='#1a1a1a')=>`<path d="M0 -121l-10 -6v12zM0 -121l10 -6v12z" fill="${c}"/>`;
 const dots=(c,...a)=>`<g fill="${c}">${a.map(([x,y,r=2.2])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
-const fiddle=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 -26C16 -28 17 -8 9 0C24 10 20 36 0 36S-24 10 -9 0C-17 -8 -16 -28 0 -26z" fill="url(#gV)" stroke="${K}" stroke-width="2"/><path d="M-9 8q3 6 0 12M9 8q-3 6 0 12" stroke="${K}" stroke-width="1.6" fill="none"/><path d="M0 -72V34" stroke="${K}" stroke-width="5"/><circle cy="-74" r="4.5"/><path class="move" d="M-40 14L42 4" stroke="${K}" stroke-width="3"/></g>`;
+const fiddle=(x,y,s,r,n)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 -26C16 -28 17 -8 9 0C24 10 20 36 0 36S-24 10 -9 0C-17 -8 -16 -28 0 -26z" fill="url(#gV)" stroke="${K}" stroke-width="2"/><path d="M-9 8q3 6 0 12M9 8q-3 6 0 12" stroke="${K}" stroke-width="1.6" fill="none"/><path d="M0 -72V34" stroke="${K}" stroke-width="5"/><circle cy="-74" r="4.5"/><path d="M-6 14H6" stroke="#e8c48a" stroke-width="2.500"/></g><g class="move"><path d="M0 2.500H${n}" stroke="#fffaf0" stroke-width="1.500"/><path d="M-4 0H${n}l2 3" stroke="#3a1a0a" stroke-width="2.200" fill="none"/><path d="M0 0h7v4h-7z"/></g>`;
+/* where each string instrument sits: x, y, scale, angle, then the length of its bow */
+const FID={Violin:[40,-128,.62,78,60],Viola:[42,-122,.72,78,64],'Viola 2':[42,-122,.72,78,64],Cello:[5,-52,1.06,7,80],'Cello 2':[5,-52,1.06,7,80],Bass:[36,-62,1.5,4,78]};
 /* coat: two colours, legs: colour, size: width and height, stands: no stool; body, head, tool (the instrument); @ is the coat, ~ its dark side */
 const LOOK={
 'Viola 2':{coat:['#9a86d8','#3d2d72'],legs:'#2a2150',size:[.95,1.05],
  body:`<path d="M-17 -127Q0 -132 17 -127L25 -58H-25z" fill="@"/><path d="M-17 -127L0 -88L17 -127L9 -129L0 -110L-9 -129z" fill="#f2c44b"/><path d="M-21 -84H21M-23 -70H23" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`,
- head:`<g fill="#c4551f" stroke="#8a3510" stroke-width="1.500"><circle cx="-23" cy="-152" r="12"/><circle cx="23" cy="-152" r="12"/><circle cx="-22" cy="-171" r="13"/><circle cx="22" cy="-171" r="13"/><circle cx="-9" cy="-184" r="13"/><circle cx="10" cy="-184" r="13"/></g>`+face(20,23,'url(#gW)','#8a3510')+`<path d="M-20 -166Q0 -178 20 -166L20 -160Q0 -171 -20 -160z" fill="#f2c44b"/>`+cheeks()+eye(-153)+dots('#c4551f',[-12,-146,1.3],[-8,-144,1.3],[9,-144,1.3],[13,-146,1.3])+mouth('M-7 -140q6 5 13 -2'),tool:fiddle(42,-122,.72,78)},
+ head:`<g fill="#c4551f" stroke="#8a3510" stroke-width="1.500"><circle cx="-23" cy="-152" r="12"/><circle cx="23" cy="-152" r="12"/><circle cx="-22" cy="-171" r="13"/><circle cx="22" cy="-171" r="13"/><circle cx="-9" cy="-184" r="13"/><circle cx="10" cy="-184" r="13"/></g>`+face(20,23,'url(#gW)','#8a3510')+`<path d="M-20 -166Q0 -178 20 -166L20 -160Q0 -171 -20 -160z" fill="#f2c44b"/>`+cheeks()+eye(-153)+dots('#c4551f',[-12,-146,1.3],[-8,-144,1.3],[9,-144,1.3],[13,-146,1.3])+mouth('M-7 -140q6 5 13 -2'),tool:fiddle(...FID.Viola)},
 'Cello 2':{coat:['#d8ab55','#6b4410'],legs:'#3a2a14',size:[1.06,1],
  body:`<path d="M-21 -127Q0 -132 21 -127Q32 -92 28 -57H-28Q-32 -92 -21 -127z" fill="@"/><path d="M-21 -126L-8 -58M21 -126L8 -58" stroke="#fffaf0" stroke-opacity=".5" stroke-width="3"/>`,
- head:face(22,24,'url(#gW)','#8d887d')+`<path d="M-23 -152Q-31 -160 -25 -170Q-19 -166 -20 -156zM23 -152Q31 -160 25 -170Q19 -166 20 -156z" fill="#ece8df" stroke="#b5afa2"/><path d="M-22 -148Q-25 -112 0 -101Q25 -112 22 -148Q12 -139 0 -142Q-12 -139 -22 -148z" fill="#f4f1ea" stroke="#b5afa2" stroke-width="1.500"/><path d="M-10 -134Q-9 -118 -3 -110M8 -134Q8 -120 4 -111" stroke="#cfc9bb" stroke-width="2" fill="none"/><path d="M-17 -165q6 -5 12 -1M5 -166q6 -4 12 1" stroke="#cfc9bb" stroke-width="5" stroke-linecap="round" fill="none"/>`+shut(-155)+mouth('M-5 -137q5 4 10 0')+cheeks(5,15,-149,.45),tool:fiddle(5,-52,1.06,7)},
+ head:face(22,24,'url(#gW)','#8d887d')+`<path d="M-23 -152Q-31 -160 -25 -170Q-19 -166 -20 -156zM23 -152Q31 -160 25 -170Q19 -166 20 -156z" fill="#ece8df" stroke="#b5afa2"/><path d="M-22 -148Q-25 -112 0 -101Q25 -112 22 -148Q12 -139 0 -142Q-12 -139 -22 -148z" fill="#f4f1ea" stroke="#b5afa2" stroke-width="1.500"/><path d="M-10 -134Q-9 -118 -3 -110M8 -134Q8 -120 4 -111" stroke="#cfc9bb" stroke-width="2" fill="none"/><path d="M-17 -165q6 -5 12 -1M5 -166q6 -4 12 1" stroke="#cfc9bb" stroke-width="5" stroke-linecap="round" fill="none"/>`+shut(-155)+mouth('M-5 -137q5 4 10 0')+cheeks(5,15,-149,.45),tool:fiddle(...FID.Cello)},
 'Flute 2':{coat:['#6f7fce','#232c66'],legs:'#1c2350',size:[1,.97],
  body:`<path d="M-19 -126Q0 -133 19 -126Q40 -98 32 -58Q22 -66 16 -57Q8 -66 0 -57Q-8 -66 -16 -57Q-22 -66 -32 -58Q-40 -98 -19 -126z" fill="@"/><path d="M-13 -118Q0 -124 13 -118Q18 -92 0 -72Q-18 -92 -13 -118z" fill="#e8dcc0"/><path d="M-8 -110q4 4 8 0q4 4 8 0M-9 -100q4.500 4 9 0q4.500 4 9 0M-6 -90q3 4 6 0q3 4 6 0" stroke="#a08c60" stroke-width="1.800" fill="none"/>`,
  head:`<path d="M-24 -164L-30 -193Q-15 -188 -7 -177zM24 -164L30 -193Q15 -188 7 -177z" fill="#3c4a96"/><ellipse cy="-155" rx="27" ry="25" fill="#5463b4" stroke="#232c66" stroke-width="3"/><circle cx="-10" cy="-157" r="12.500" fill="#f7efdc"/><circle cx="10" cy="-157" r="12.500" fill="#f7efdc"/><g class="eyes"><circle cx="-10" cy="-157" r="8" fill="#f4b223"/><circle cx="10" cy="-157" r="8" fill="#f4b223"/><circle cx="-10" cy="-157" r="4.500" fill="#1a1a1a"/><circle cx="10" cy="-157" r="4.500" fill="#1a1a1a"/></g><path d="M-4 -149L0 -140L4 -149z" fill="#c98200"/><path d="M-3 -181a9 9 0 1 0 10 9a7 7 0 1 1 -10 -9z" fill="#ffe28a"/>`,
- tool:`<path d="M-20 -135L70 -150" stroke="#8a6d1c" stroke-width="10"/><path d="M-20 -137L70 -152" stroke="#ffe9a8" stroke-width="3"/>${dots(K,[24,-143,2.2],[36,-145,2.2],[48,-147,2.2])}`},
+ tool:`<path d="M20 -141L-72 -133" stroke="#8a6d1c" stroke-width="8"/><path d="M20 -143L-72 -135" stroke="#ffe9a8" stroke-width="3"/>`},
 Violin:{coat:['#f0523a','#9b1410'],legs:'#241014',size:[.96,1.04],
  body:`<path d="M-19 -126Q0 -132 19 -126L22 -78L36 -34L11 -60H-11L-36 -34L-22 -78z" fill="@"/>${shirt}<path d="M0 -124q-9 5 -3 9q-8 4 -1 9q-4 4 4 7q8 -3 4 -7q7 -5 -1 -9q6 -4 -3 -9z" fill="#fff" stroke="#d9cfc0"/>`,
- head:face(21,26,'url(#gW)','~')+cheeks()+`<path d="M-15 -165l10 4M15 -165l-10 4" stroke="${K}" stroke-width="2.6"/>`+shut(-155)+mouth('M-4 -140q5 -3 9 1')+`<path d="M-23 -152Q-34 -186 -8 -188Q12 -200 40 -184Q27 -185 25 -179Q40 -180 45 -166Q32 -174 24 -170Q32 -164 30 -154Q18 -172 2 -172Q-14 -172 -23 -152z" fill="#43160c"/>`,tool:fiddle(40,-128,.62,78)},
+ head:face(21,26,'url(#gW)','~')+cheeks()+`<path d="M-15 -165l10 4M15 -165l-10 4" stroke="${K}" stroke-width="2.6"/>`+shut(-155)+mouth('M-4 -140q5 -3 9 1')+`<path d="M-23 -152Q-34 -186 -8 -188Q12 -200 40 -184Q27 -185 25 -179Q40 -180 45 -166Q32 -174 24 -170Q32 -164 30 -154Q18 -172 2 -172Q-14 -172 -23 -152z" fill="#43160c"/>`,tool:fiddle(...FID.Violin)},
 Viola:{coat:['#b85a8a','#5e1f45'],legs:'#3a2233',size:[1.06,.95],
  body:`<path d="M-17 -126Q0 -131 17 -126Q23 -100 32 -78Q34 -58 18 -57H-18Q-34 -58 -32 -78Q-23 -100 -17 -126z" fill="@"/><path d="M0 -118V-58" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>${dots('#f6d77a',[5,-98],[5,-84],[5,-70])}<path d="M-20 -133Q0 -120 20 -133L18 -118Q0 -108 -18 -118z" fill="#f2c44b"/><path d="M-14 -118l-5 32l11 2l3 -31z" fill="#e0ad30"/>`,
- head:`<circle cx="2" cy="-187" r="11" fill="#7a3d1c"/><path d="M-29 -150Q-32 -184 0 -184T29 -150Q30 -136 22 -134V-156H-22V-134Q-30 -136 -29 -150z" fill="#7a3d1c"/>`+face(22,23,'url(#gY)','#a0670f')+`<path d="M-22 -160Q-14 -178 0 -177Q16 -178 22 -160Q8 -170 -4 -168Q-16 -168 -22 -160z" fill="#7a3d1c"/>`+eye(-155)+`<g fill="none" stroke="${K}" stroke-width="2.2"><circle cx="-9" cy="-155" r="7.5"/><circle cx="9" cy="-155" r="7.5"/></g>`+mouth('M-7 -141q7 6 14 0'),tool:fiddle(42,-122,.72,78)},
+ head:`<circle cx="2" cy="-187" r="11" fill="#7a3d1c"/><path d="M-29 -150Q-32 -184 0 -184T29 -150Q30 -136 22 -134V-156H-22V-134Q-30 -136 -29 -150z" fill="#7a3d1c"/>`+face(22,23,'url(#gY)','#a0670f')+`<path d="M-22 -160Q-14 -178 0 -177Q16 -178 22 -160Q8 -170 -4 -168Q-16 -168 -22 -160z" fill="#7a3d1c"/>`+eye(-155)+`<g fill="none" stroke="${K}" stroke-width="2.2"><circle cx="-9" cy="-155" r="7.5"/><circle cx="9" cy="-155" r="7.5"/></g>`+mouth('M-7 -141q7 6 14 0'),tool:fiddle(...FID.Viola)},
 Cello:{coat:['#de7c40','#87310f'],legs:'#40200f',size:[1.02,1.02],
  body:`<path d="M-16 -128Q0 -133 16 -128C33 -120 27 -101 19 -96C30 -86 38 -60 24 -56H-24C-38 -60 -30 -86 -19 -96C-27 -101 -33 -120 -16 -128z" fill="@" stroke="~" stroke-width="2"/>`,
- head:`<path d="M-24 -166Q0 -198 24 -166Q34 -142 37 -112Q30 -96 22 -114L18 -146H-18L-22 -114Q-30 -96 -37 -112Q-34 -142 -24 -166z" fill="#5b2a12"/>`+face(20,24,'url(#gW)','#5b2a12')+`<path d="M-21 -156Q-20 -180 2 -180Q20 -179 21 -156Q14 -170 0 -171Q-13 -171 -21 -156z" fill="#5b2a12"/>`+cheeks()+shut(-154)+mouth('M-5 -141q5 4 10 0'),tool:fiddle(5,-52,1.06,7)},
+ head:`<path d="M-24 -166Q0 -198 24 -166Q34 -142 37 -112Q30 -96 22 -114L18 -146H-18L-22 -114Q-30 -96 -37 -112Q-34 -142 -24 -166z" fill="#5b2a12"/>`+face(20,24,'url(#gW)','#5b2a12')+`<path d="M-21 -156Q-20 -180 2 -180Q20 -179 21 -156Q14 -170 0 -171Q-13 -171 -21 -156z" fill="#5b2a12"/>`+cheeks()+shut(-154)+mouth('M-5 -141q5 4 10 0'),tool:fiddle(...FID.Cello)},
 Bass:{coat:['#74313d','#2c0d14'],legs:'#17090c',size:[1.08,1.07],
  body:`<path d="M-20 -126H20L31 -58H-31z" fill="@"/><path d="M-12 -136H12L15 -120H-15z" fill="#1b1b1f"/><path d="M-15 -120Q0 -112 15 -120" stroke="#3b3b42" stroke-width="2" fill="none"/>`,
- head:face(23,24,'url(#gK)','#0d0d0f')+`<path d="M-20 -163H20V-157Q18 -149 9 -150Q2 -151 0 -158Q-2 -151 -9 -150Q-18 -149 -20 -157z" fill="#f4b223"/>`+mouth('M-7 -142q7 3 12 -2','#fff')+`<path d="M-5 -134h10l-5 9z" fill="#8a8a92"/><path d="M-31 -170Q-30 -190 2 -189Q36 -188 30 -171Q2 -181 -31 -170z" fill="#b23345"/><path d="M4 -188l3 -7" stroke="#b23345" stroke-width="4"/>`,tool:fiddle(36,-62,1.5,4)},
+ head:face(23,24,'url(#gK)','#0d0d0f')+`<path d="M-20 -163H20V-157Q18 -149 9 -150Q2 -151 0 -158Q-2 -151 -9 -150Q-18 -149 -20 -157z" fill="#f4b223"/>`+mouth('M-7 -142q7 3 12 -2','#fff')+`<path d="M-5 -134h10l-5 9z" fill="#8a8a92"/><path d="M-31 -170Q-30 -190 2 -189Q36 -188 30 -171Q2 -181 -31 -170z" fill="#b23345"/><path d="M4 -188l3 -7" stroke="#b23345" stroke-width="4"/>`,tool:fiddle(...FID.Bass)},
 Flute:{coat:['#a5dcf5','#3a86b8'],legs:'#28617f',size:[.9,1.05],
  body:`<path d="M-12 -122Q-40 -112 -47 -78Q-37 -86 -32 -84Q-35 -74 -31 -68Q-18 -84 -10 -104z" fill="#dff3fc" stroke="#7fbddb" stroke-width="1.5"/><path d="M-13 -126Q0 -131 13 -126Q15 -98 29 -58Q20 -64 14 -57Q7 -64 0 -57Q-7 -64 -14 -57Q-20 -64 -29 -58Q-15 -98 -13 -126z" fill="@"/><path d="M-6 -112q6 5 12 0M-9 -98q9 6 18 0M-13 -82q13 7 26 0" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>`,
  head:`<path d="M-4 -174Q-26 -190 -34 -206Q-12 -202 2 -176z" fill="#dff3fc" stroke="#7fbddb"/><path d="M0 -174Q-10 -198 -8 -215Q10 -200 8 -174z" fill="#8fd0ee" stroke="#3a86b8"/><path d="M4 -174Q10 -194 24 -202Q24 -184 12 -172z" fill="#dff3fc" stroke="#7fbddb"/>`+face(22,23,'url(#gW)','#3a86b8')+cheeks()+`<g stroke="${K}" stroke-width="2.6" fill="none"><path d="M-15 -156q5 4 10 0M5 -156q5 4 10 0M-15 -154l-3 3M15 -154l3 3"/></g>`,
- tool:`<path d="M-20 -135L66 -150" stroke="#6f8287" stroke-width="9"/><path d="M-20 -137L66 -152" stroke="#e8f1f3" stroke-width="3"/>${dots(K,[24,-143,2],[36,-145,2],[48,-147,2])}`},
+ tool:`<path d="M20 -141L-70 -133" stroke="#6f8287" stroke-width="7.500"/><path d="M20 -143L-70 -135" stroke="#e8f1f3" stroke-width="3"/>`},
 Oboe:{coat:['#3e63b5','#14285e'],legs:'#10193a',size:[.95,1.03],
  body:`<path d="M-17 -128H17V-58H-17z" fill="@"/><path d="M-17 -128h34v9h-34z" fill="#fffaf0"/><path d="M0 -118V-58" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>${dots('#f4d58a',[-10,-104],[-10,-90],[-10,-76],[10,-104],[10,-90],[10,-76])}`+tie('#c1272d'),
  head:`<path d="M-1 -178L-3 -207Q-10 -208 -8 -194L-5 -178zM1 -178L3 -207Q10 -208 8 -194L5 -178z" fill="#e3bd74" stroke="#8f6a25"/><path d="M-6 -186h12v7h-12z" fill="#c1272d"/><rect x="-24" y="-180" width="48" height="49" rx="3" fill="url(#gW)" stroke="${K}" stroke-width="4"/><path d="M-24 -170H24V-180H-24z" fill="#2b2b33"/><path d="M-15 -167h11M4 -167h11" stroke="${K}" stroke-width="2.4"/><g fill="none" stroke="${K}" stroke-width="3"><circle cx="-9" cy="-157" r="6.500"/><circle cx="9" cy="-157" r="6.500"/><path d="M-2.500 -157h5"/></g>${dots(K,[-9,-157,2],[9,-157,2])}`,
@@ -484,52 +498,53 @@ Horn:{coat:['#5d8f3f','#2b4d1c'],legs:'#5a3a18',size:[1.14,.97],
 Trumpet:{coat:['#e23a34','#8c0f16'],legs:'#f3ead6',size:[1.04,1.04],
  body:`<path d="M-30 -125H30L18 -57H-18z" fill="@"/><path d="M-24 -122L15 -62" stroke="#ffd23c" stroke-width="7"/>${dots('#ffd23c',[9,-112],[9,-99],[8,-86])}<path d="M-38 -128h19v7h-19zM19 -128h19v7h-19z" fill="#ffd23c"/><path d="M-36 -121v7M-31 -121v7M-26 -121v7M26 -121v7M31 -121v7M36 -121v7" stroke="#d99c00" stroke-width="2.500"/><path d="M0 -136v14" stroke="${K}" stroke-width="9"/>`,
  head:`<path d="M-24 -178Q-30 -212 6 -212Q38 -210 42 -182Q32 -192 24 -178z" fill="#ffd23c"/><path d="M-12 -180Q-12 -204 8 -206M4 -180Q8 -198 24 -200" stroke="#d99c00" stroke-width="2.500" fill="none"/><rect x="-27" y="-179" width="54" height="43" rx="4" fill="url(#gK)"/><path d="M-27 -174H27" stroke="#ffd23c" stroke-width="4"/><g class="eyes" fill="url(#gY)"><circle cx="-11" cy="-160" r="6"/><circle cx="11" cy="-160" r="6"/></g>`,
- tool:`<path d="M-18 -148L-58 -158M-33 -151v15M-41 -153v15" stroke="#a66300" stroke-width="6"/><path d="M-18 -149L-58 -159" stroke="#ffd96b" stroke-width="2.500"/><path d="M-52 -158L-80 -183V-140z" fill="url(#gO)" stroke="#7a4700" stroke-width="2"/>`},
+ tool:`<path d="M-18 -148L-58 -158M-29 -157v21M-36 -159v22M-43 -161v22" stroke="#a66300" stroke-width="6"/><path d="M-18 -149L-58 -159" stroke="#ffd96b" stroke-width="2.500"/><path d="M-52 -158L-80 -183V-140z" fill="url(#gO)" stroke="#7a4700" stroke-width="2"/>`},
 Trombone:{coat:['#5c6270','#23262e'],legs:'#1b1d24',size:[1,1.08],
  body:`<path d="M-20 -127H20L25 -57H-25z" fill="@"/><path d="M-15 -124L-19 -58M-9 -110L-11 -58M15 -124L19 -58M9 -110L11 -58" stroke="#fff" stroke-opacity=".35" stroke-width="1.500"/>${shirt}<path d="M-3 -122h6l3 20l-6 8l-6 -8z" fill="#e08a1e"/>`,
  head:`<path d="M-21 -130V-160A21 22 0 0 1 21 -160V-130Q0 -122 -21 -130z" fill="url(#gW)" stroke="${K}" stroke-width="3.500"/>`+dash(-157)+cheeks()+`<path d="M-22 -170Q-24 -198 -8 -196Q0 -190 8 -196Q24 -198 22 -170z" fill="#3a3e49"/><path d="M-22 -177H22V-169H-22z" fill="#e08a1e"/><path d="M-37 -168Q0 -178 37 -172Q30 -162 0 -165Q-26 -163 -37 -168z" fill="#2a2d36"/>`,
- tool:`<path d="M12 -134L-52 -114M14 -128L-50 -108" stroke="#a66300" stroke-width="3"/><g class="move"><path d="M-18 -125L-76 -107q-9 7 2 10L-16 -115" fill="none" stroke="#ffc94a" stroke-width="5"/><path d="M-58 -113l4 13" stroke="#a66300" stroke-width="3"/></g><path d="M10 -133L36 -156Q36 -136 44 -118z" fill="url(#gO)" stroke="#7a4700" stroke-width="2"/>`},
+ tool:`<path d="M12 -134L-58 -112M14 -128L-56 -106" stroke="#a66300" stroke-width="3"/><g class="move"><path d="M-18 -125L-76 -107q-9 7 2 10L-16 -115" fill="none" stroke="#ffc94a" stroke-width="5"/><path d="M-58 -113l4 13" stroke="#a66300" stroke-width="3"/></g><path d="M10 -133L36 -156Q36 -136 44 -118z" fill="url(#gO)" stroke="#7a4700" stroke-width="2"/>`},
 Timpani:{coat:['#46a377','#1c5a3d'],legs:'#123324',size:[1.14,1.02],
  body:`<path d="M-27 -126Q0 -132 27 -126L29 -58H-29z" fill="@"/><path d="M-13 -126L-10 -58H10L13 -126L6 -127V-106H-6V-127z" fill="#8a5a2b"/>${dots('#ffd96b',[-7,-103,2.6],[7,-103,2.6])}`,
  head:face(28,23,'url(#gW)','#1c5a3d')+cheeks()+`<g class="eyes"><circle cx="-10" cy="-158" r="4.500"/><circle cx="10" cy="-158" r="4.500"/></g><path d="M-19 -168l13 3M19 -168l-13 3" stroke="#5b2a12" stroke-width="5"/><path d="M0 -147Q-10 -155 -27 -139Q-31 -143 -32 -148Q-32 -133 -18 -134Q-6 -135 0 -141Q6 -135 18 -134Q32 -133 32 -148Q31 -143 27 -139Q10 -155 0 -147z" fill="#5b2a12"/><path d="M-26 -165Q0 -181 26 -165L23 -172Q0 -187 -23 -172z" fill="#c1272d"/>`,
  tool:`<path d="M-62 -56H-2A30 34 0 0 1 -62 -56M2 -56H62A30 34 0 0 1 2 -56" fill="url(#gC)"/><path d="M-54 -50Q-50 -38 -42 -32M10 -50Q14 -38 22 -32" stroke="#ffe0c0" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/><path d="M-66 -57H66" stroke="#f3ead6" stroke-width="7"/><path d="M-66 -53H66M-32 -53v27M32 -53v27" stroke="#5e2008" stroke-width="2"/>`}};
 /* a music stand in front of its player, on the conductor's side. It faces the player, so we see its back and the tops of the pages */
 const stand=(x,h=0)=>{const d=x<0?1:-1;return`<g transform="translate(${x} 12)"><ellipse cy="-1" rx="17" ry="4" fill="url(#gS)"/><path d="M0 ${-44-h}V-12M0 -14L-13 0M0 -14L13 0M0 -14V2" stroke="${K}" stroke-width="3" stroke-linecap="round" fill="none"/><g transform="translate(0 ${-h}) skewY(${8*d})"><path d="M-19 -74L-1 -72V-50H-19zM19 -74L1 -72V-50H19z" fill="#fffdf5" stroke="#b9b2a2"/><path d="M-22 -67H22L20 -41H-20z" fill="#2f2f35" stroke="#111" stroke-width="1.500"/><path d="M-15 -61H15M-14 -47H14" stroke="#5b5b65" stroke-width="2"/><path d="M-22 -41H22" stroke="#111" stroke-width="4" stroke-linecap="round"/></g></g>`};
+const LOW={Cello:-15,'Cello 2':-15,Bass:-13,Timpani:14}; /* stand heights, so bow hands stay in view */
 const STANDS={'Viola 2':44,'Cello 2':-58,'Flute 2':42,Violin:44,Viola:44,Cello:-58,Bass:-60,Flute:44,Oboe:42,Clarinet:42,Bassoon:46,Horn:46,Trumpet:-42,Trombone:-42,Timpani:-90};
 const lg=(id,a,b,x=0,y=1)=>`<linearGradient id="${id}" x2="${x}" y2="${y}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`,rg=(id,a,b,o='')=>`<radialGradient id="${id}" cx=".38" cy=".3" r=".8"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"${o}/></radialGradient>`;
 const DEFS='<defs>'+Object.entries(LOOK).map(([k,v])=>lg('c'+k.replace(' ',''),...v.coat,.5)).join('')+lg('gO','#ffd467','#b97a08',.5)+rg('gW','#ffffff','#e4dccb')+rg('gY','#ffd467','#dd9510')+rg('gK','#4a4a4f','#0d0d0f')+lg('gV','#c0702f','#5f2a10',1)+lg('gC','#f39a5c','#8f3512',1)+lg('gF','#f6deb2','#d9ab6b')+lg('gM','#e2b878','#b98243')+rg('gP','#fff0cf','#e0b878')
 +`<radialGradient id="gS"><stop stop-color="#3b1d05" stop-opacity=".5"/><stop offset="1" stop-color="#3b1d05" stop-opacity="0"/></radialGradient><linearGradient id="gL" x2="0" y2="1"><stop stop-color="#ffd76a" stop-opacity="0"/><stop offset="1" stop-color="#ffdf8a" stop-opacity=".75"/></linearGradient></defs>`;
-/* arms: shoulder, elbow, hand. The last one follows the moving part of the instrument; both do for timpani */
-const ARMS={'Viola 2':[[18,-112,52,-88,77,-129],[-20,-108,0,-74,45,-92]],'Cello 2':[[22,-108,40,-88,11,-104],[-22,-108,-50,-84,-39,-42]],'Flute 2':[[18,-112,46,-104,50,-144],[-18,-112,4,-88,28,-139]],Violin:[[18,-112,48,-92,69,-132],[-20,-110,-8,-80,43,-102]],Viola:[[20,-112,52,-88,77,-129],[-22,-106,0,-74,45,-92]],Cello:[[22,-108,40,-88,11,-104],[-22,-108,-50,-84,-39,-42]],Bass:[[18,-112,34,-100,41,-126],[-20,-112,-48,-80,-25,-44]],Flute:[[14,-112,46,-104,50,-144],[-13,-112,6,-88,28,-139]],Oboe:[[17,-112,30,-92,-2,-109],[-17,-112,-34,-86,-8,-89]],Clarinet:[[17,-114,36,-92,13,-90],[-17,-114,-24,-86,7,-109]],Bassoon:[[18,-110,32,-92,12,-122],[-20,-110,-32,-80,-1,-84]],Horn:[[26,-110,30,-84,2,-88],[-28,-108,-54,-98,-44,-72]],Trumpet:[[29,-114,50,-88,22,-74],[-29,-114,-52,-116,-37,-138]],Trombone:[[20,-114,34,-112,15,-129],[-20,-114,-42,-86,-56,-106]],Timpani:[[26,-114,52,-104,42,-80],[-26,-114,-52,-104,-42,-80]]};
+/* shoulders: the player's left arm, then their right. They face us, so their left is on our right */
+const ARMS={'Viola 2':[[18,-112],[-20,-108]],'Cello 2':[[22,-108],[-22,-108]],'Flute 2':[[18,-112],[-18,-112]],Violin:[[18,-112],[-20,-110]],Viola:[[20,-112],[-22,-106]],Cello:[[22,-108],[-22,-108]],Bass:[[18,-112],[-20,-112]],Flute:[[14,-112],[-13,-112]],Oboe:[[17,-112],[-17,-112]],Clarinet:[[17,-114],[-17,-114]],Bassoon:[[18,-110],[-20,-110]],Horn:[[26,-110],[-28,-108]],Trumpet:[[29,-114],[-29,-114]],Trombone:[[20,-114],[-20,-114]],Timpani:[[26,-114],[-26,-114]]};
 const SKIN={Viola:'gY',Clarinet:'gY',Bass:'gK',Trumpet:'gK'};
 const legs=c=>`<path d="M-10 -62Q-20 -61 -19 -48L-17 -18M10 -62Q20 -61 19 -48L17 -18" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -10h-18q0 -9 12 -9q6 0 6 9zM10 -10h18q0 -9 -12 -9q-6 0 -6 9z" fill="#111"/>`;
 /* a chair with a seat and back in the player's colours; the back's shape varies */
 const BACK={round:'M-37 -58V-92Q-37 -124 0 -124T37 -92V-58z',square:'M-37 -58V-114Q-37 -120 -31 -120H31Q37 -120 37 -114V-58z',crest:'M-37 -58L-39 -112Q-20 -114 0 -127Q20 -114 39 -112L37 -58z'};
 const chair=id=>{const[a,b]=LOOK[id].coat,k=BACK[{Violin:'crest',Horn:'round',Viola:'round',Cello:'round',Flute:'crest',Bassoon:'crest',Trumpet:'crest',Clarinet:'round'}[id]||'square'];return`<path d="M-31 -54L-29 -14M31 -54L29 -14" stroke="#4a2a12" stroke-width="5" stroke-linecap="round"/><path d="${k}" fill="${b}" stroke="#7a4a22" stroke-width="6" stroke-linejoin="round"/><path d="M-37 -64H37L41 -50H-41z" fill="${a}" stroke="#7a4a22" stroke-width="3" stroke-linejoin="round"/><path d="M-41 -50H41V-44H-41z" fill="#7a4a22"/><path d="M-37 -45L-38 -2M37 -45L38 -2" stroke="#6b3d1a" stroke-width="6" stroke-linecap="round"/>`};
-const bend3=([a,b,c,d,x,y],dx=0,dy=0)=>`M${a} ${b}Q${(c+dx*.5).toFixed(1)} ${(d+dy*.5).toFixed(1)} ${(x+dx).toFixed(1)} ${(y+dy).toFixed(1)}`;
-function dress(p){const L=LOOK[p.id],dark=L.coat[1],arm=a=>`<g class="hand"><path d="${bend3(a)}" fill="none" stroke="${dark}" stroke-width="9" stroke-linecap="round"/><g>${p.id=='Timpani'?`<path d="M${a[4]} ${a[5]}l${a[4]>0?-13:13} 17" stroke="#d9b36a" stroke-width="3.500"/><circle cx="${a[4]+(a[4]>0?-13:13)}" cy="${a[5]+18}" r="6" fill="#fffaf0" stroke="${K}" stroke-width="1.5"/>`:''}<circle cx="${a[4]}" cy="${a[5]}" r="5.5" fill="url(#${SKIN[p.id]||'gW'})" stroke="${K}" stroke-width="1.5"/></g></g>`;
- return(L.body+`<g class="head">${L.head}</g>`+L.tool+ARMS[p.id].map(arm).join('')).replaceAll('"@"',`"url(#c${p.id.replace(' ','')})"`).replaceAll('"~"',`"${dark}"`)}
+function dress(p){const L=LOOK[p.id],dark=L.coat[1],skin=SKIN[p.id]||'gW',[line,fill]={gW:[K,'#f6f1e6'],gY:['#5a3a00','#f6b93a'],gK:['#9a9aa4','#26262b']}[skin],
+  arm=()=>`<g class="hand"><path fill="none" stroke="${dark}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>${p.id=='Timpani'?`<g><path d="M-5 0H25" stroke="#d9b36a" stroke-width="3" stroke-linecap="round"/><circle cx="26" r="6" fill="#fffaf0" stroke="${K}" stroke-width="1.5"/></g>`:'<g></g>'}<circle r="5.600" fill="url(#${skin})" stroke="${line}" stroke-width="1.2"/><path fill="none" stroke="${line}" stroke-width="4.800" stroke-linecap="round"/><path fill="none" stroke="${fill}" stroke-width="3.400" stroke-linecap="round"/></g>`;
+ return(L.body+`<g class="head">${L.head}</g>`+L.tool+arm()+arm()).replaceAll('"@"',`"url(#c${p.id.replace(' ','')})"`).replaceAll('"~"',`"${dark}"`)}
 /* dances. q: beats so far; p.hit: 1 on a note, then fades; p.hold: 1 while a note lasts; p.high: pitch, in octaves from home; p.bow: -1 to 1, turning on each note.
-   all moves everything, top the body above the seat, head the head, by how far the moving part of the instrument travels */
+   all moves everything, top the body above the seat, head the head. Hands are separate: see plan() and hands() */
 /* go: how much of the dance shows, 0 while resting */
 let go=1;
 const PI=Math.PI,sin=Math.sin,snap=x=>Math.tanh(5*x),turn=(a,y=-60)=>`rotate(${(a*go).toFixed(2)} 0 ${y})`,move=(x,y)=>`translate(${(x*go).toFixed(2)} ${(y*go).toFixed(2)})`,size=(x,y,o=0)=>`translate(0 ${o}) scale(${(1+(x-1)*go).toFixed(3)} ${(1+(y-1)*go).toFixed(3)}) translate(0 ${-o})`;
 const DANCE={
-'Viola 2':(p,q)=>({top:turn(5*sin(PI*q)-3*p.hit),head:turn(-9*sin(PI*q/2),-134),by:p.bow*15}), /* sways against the other viola */
-'Cello 2':(p,q)=>({all:turn(3*sin(PI*q),0),head:turn(4+5*Math.max(0,sin(PI*q)),-134),by:p.bow*15}), /* rocks, as on a porch */
+'Viola 2':(p,q)=>({top:turn(5*sin(PI*q)-3*p.hit),head:turn(-9*sin(PI*q/2),-134)}), /* sways against the other viola */
+'Cello 2':(p,q)=>({all:turn(3*sin(PI*q),0),head:turn(4+5*Math.max(0,sin(PI*q)),-134)}), /* rocks, as on a porch */
 'Flute 2':(p,q)=>({top:move(0,-3*p.swell)+turn(2*sin(PI*q/2)),head:turn(15*sin(PI*q/2),-134)}), /* still, but for the owl's head */
-Violin:(p,q,t)=>({top:turn(6*sin(PI*q)+p.hold*1.3*sin(t*38)),head:turn(-7-5*sin(PI*q),-134),by:p.bow*17}),
-Viola:(p,q)=>({all:move(4*sin(PI*q),-2*Math.abs(sin(PI*q))),top:turn(-3*sin(PI*q)),head:turn(7*sin(PI*q),-134),by:p.bow*15}),
-Cello:(p,q)=>({top:turn(8*sin(PI*q/2)),head:turn(9*sin(PI*q/2-.7),-134),by:p.bow*16}),
-Bass:(p,q)=>({top:move(0,3*Math.abs(sin(PI*q)))+turn(2*sin(PI*q/2)),head:turn(9*Math.max(0,sin(2*PI*q)),-134),by:p.bow*12}),
+Violin:(p,q,t)=>({top:turn(6*sin(PI*q)),head:turn(-7-5*sin(PI*q),-134)}),
+Viola:(p,q)=>({all:move(4*sin(PI*q),-2*Math.abs(sin(PI*q))),top:turn(-3*sin(PI*q)),head:turn(7*sin(PI*q),-134)}),
+Cello:(p,q)=>({top:turn(8*sin(PI*q/2)),head:turn(9*sin(PI*q/2-.7),-134)}),
+Bass:(p,q)=>({top:move(0,3*Math.abs(sin(PI*q)))+turn(2*sin(PI*q/2)),head:turn(9*Math.max(0,sin(2*PI*q)),-134)}),
 Flute:(p,q,t)=>({all:move(5*sin(PI*q/2),-7-8*p.high-4*sin(PI*q)),top:turn(5*sin(PI*q/2+.6))}),
 Oboe:(p,q)=>({top:turn(5*snap(sin(PI*q)))}),
 Clarinet:(p,q)=>({top:`translate(0 -58) skewX(${(11*go*sin(PI*q)).toFixed(2)}) translate(0 58)`+turn(-5*sin(PI*q+.8))}),
 Bassoon:(p,q)=>({all:move(5*p.bow,-15*p.hit),top:turn(6*p.bow)}),
 Horn:(p,q)=>({top:size(1+.13*p.swell,1+.07*p.swell,-60)+turn(2.5*sin(PI*q/2))}),
 Trumpet:(p,q)=>({all:move(2.5*snap(sin(PI*q)),0),top:move(0,-6*p.hit)+turn(11*p.hit)}),
-Trombone:(p,q)=>({all:move(5*sin(PI*q/2),0),top:turn(-5*sin(PI*q/2+.9)),by:-9+13*p.high}),
-Timpani:(p,q)=>({all:size(1+.06*p.hit,1-.07*p.hit),top:turn(4*snap(sin(PI*q/2))),head:turn(4*p.bow,-134),by:p.hit})};
+Trombone:(p,q)=>({all:move(5*sin(PI*q/2),0),top:turn(-5*sin(PI*q/2+.9))}),
+Timpani:(p,q)=>({head:turn(4*p.bow+3*snap(sin(PI*q/2)),-134)})};
 /* who they are: what they want in life, then what they feel now, with how lively it makes them, 0 to 1. All made up */
 const SOUL={
 'Viola 2':{want:'to be the favorite viola',rest:[['watching the viola',.7],['practicing a smile',.4],['sure it was a joke',.9]],play:[['agreeing loudly',1],['saying it better',.8]],front:'the favorite!',told:'was that for me?',end:'bowing again'},
@@ -568,7 +583,7 @@ Bassoon:[[1.3,(e,x)=>({top:turn(1.6*e*sin(x*22))})],look(10,1.2),look(-10,1.2)],
 Horn:[[5,(e,x)=>({head:turn(x<4.4?13*(x/4.4)**2:13*(5-x)/.6,-134)})],[3,e=>({top:size(1+.03*e,1+.03*e,-60)})]], /* nods off and wakes; a deep breath */
 Trumpet:[[1.2,e=>({all:move(0,-2.5*e),top:turn(1.5*e)})],look(-9,1.5),look(9,1.5)], /* sits up straighter, looks for the parade */
 Trombone:[shift(-4,4),[1.6,e=>({head:turn(7*e,-134)})]], /* leans back, tips the hat */
-Timpani:[[2.6,e=>({top:turn(4*e),head:turn(6*e,-134)})],look(-8,1.8)], /* bends an ear to the drum */
+Timpani:[[2.6,e=>({head:turn(9*e,-134)})],look(-8,1.8)], /* bends an ear to the drum */
 'Viola 2':[look(-11,1.6),look(-11,.8),shift(3)], /* checks on the other viola, twice */
 'Cello 2':[[3.4,e=>({head:turn(8*e,-134)})],nod(4,2.4)], /* chin to chest, nods at a memory */
 'Flute 2':[look(22,3.2),look(-22,3.2)]}; /* turns only the head, like an owl */
@@ -577,8 +592,6 @@ function rest(p,t){const S=10+p.i*3.7%8,u=t+p.i*5.3,n=Math.floor(u/S),A=REST[p.i
  const r=Math.min(.45,d/3),q=Math.min(1,x/r,(d-x)/r);return f(q*q*(3-2*q),x)}
 /* and nobody bows the same way: [depth, speed] */
 const BOW={'Viola 2':[20,1.8],'Cello 2':[8,.4],'Flute 2':[-7,.6],Violin:[24,1.1],Viola:[9,2.3],Cello:[18,.5],Bass:[5,.7],Flute:[13,1.9],Oboe:[16,1.4],Clarinet:[-12,.9],Bassoon:[27,2.6],Horn:[11,.8],Trumpet:[19,1.6],Trombone:[-9,.45],Timpani:[14,2.1]};
-/* which way the moving part travels: direction in degrees and scale */
-const TRAVEL={'Viola 2':[78,.72],'Cello 2':[7,1.06],Violin:[78,.62],Viola:[78,.72],Cello:[7,1.06],Bass:[4,1.5],Trombone:[163,1]};
 function dance(p,q,t,dt,on){
  const ease=(k,to,v)=>p[k]=(p[k]||0)+(to-(p[k]||0))*Math.min(1,dt*v);
  ease('go',on&&p.inn&&AC.currentTime<(p.until||0)+.9?1:0,4);p.hold=on&&AC.currentTime<(p.until||0)?1:0;ease('swell',p.hold,p.hold?2.2:5);ease('bow',p.side||1,9);ease('high',Math.max(-1,Math.min(1,((p.n??p.reg)-p.reg)/12)),7);
@@ -586,9 +599,92 @@ function dance(p,q,t,dt,on){
  go=p.go*(.65+.5*(p.zest||.5));const d=DANCE[p.id](p,q*tm+ah,t);go=1-p.go;const c=rest(p,t);
  p.all.setAttribute('transform',(d.all||'')+(c.all||''));p.head.setAttribute('transform',(d.head||'')+(c.head||'')+`rotate(${(9*sin(PI*3*p.hey)*p.hey).toFixed(2)} 0 -134)`);go=1;
  p.bob.setAttribute('transform',ended?turn(BOW[p.id][0]*sin(t*BOW[p.id][1]+p.i)**2):(d.top||'')+(c.top||''));
- if(p.id=='Timpani')p.hands.forEach((h,j)=>{const y=(j==(p.side>0?0:1)?-24*p.hit:0)-4;reach2(p,h,j,0,y)});
- else if(TRAVEL[p.id]){const[a,s]=TRAVEL[p.id],b=d.by*p.go,r=a*PI/180;p.tool.setAttribute('transform',p.id=='Trombone'?`translate(${b*Math.cos(r)} ${b*sin(r)})`:`translate(${b} 0)`);reach2(p,p.hands[1],1,b*s*Math.cos(r),b*s*sin(r))}}
-function reach2(p,h,j,dx,dy){h.firstChild.setAttribute('d',bend3(ARMS[p.id][j],dx,dy));h.lastChild.setAttribute('transform',`translate(${dx.toFixed(1)} ${dy.toFixed(1)})`)}
+ hands(p,now())}
+/* ---- hands ----
+   plan() works out, for every note, how a player would really play it; hands() then moves them there just before the note sounds.
+   Strings: which string, how far along it (a string's length halves every octave), which finger, and which way the bow goes.
+   Woodwinds: simplified fingering charts. Brass: harmonic series plus valves or slide. Timpani: which drum and which hand. */
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,w)=>a+(b-a)*w,ease3=x=>{x=clamp(x);return x*x*(3-2*x)};
+/* open strings, then how many semitones the hand spans and which finger takes each */
+const STRINGS={Violin:[[55,62,69,76],[0,1,1,2,3,3]],Viola:[[48,55,62,69],[0,1,1,2,3,3]],Cello:[[36,43,50,57],[0,1,2,3]],Bass:[[28,33,38,43],[0,1,3]]};
+/* fingers down, left hand then right, little finger last; from the lowest note up */
+const WIND={
+Flute:[60,'11101111 11101111 11101110 11101111 11101101 11101001 11100011 11100001 11110001 11000001 10001001 10000001 10000001 00000001 01101110 01101111 11101101 11101001 11100011 11100001 11110001 11000001 10001001 10000001 10000001 00000001 01100001 11111111 11001101 10101001 10100011 01100001 00110001 01001001 00001000 10100000 11111000'],
+Oboe:[58,'11101111 11101111 11101111 11101111 11101110 11101111 11101100 11101010 11101000 11100000 11110000 11000000 11001000 10000000 10001000 01101111 01101110 01101111 11101100 11101010 11101000 11100000 11110000 11000000 11001000 10000000 10001000 01100000 01110001 01101001 01101100'],
+Clarinet:[50,'11101111 11101111 11111110 11101110 11101111 11101100 11101000 11100100 11100000 11110000 11000000 11001000 10000000 00000000 10000000 00000000 10000000 10000000 10000000 11101111 11101111 11111110 11101110 11101111 11101100 11101000 11100100 11100000 11110000 11000000 11001000 10000000 00000000 01101100 01101001 01100001 01100000 01110000'],
+Bassoon:[34,'11101111 11101111 11101111 11101111 11101111 11101111 11101111 11101111 11101111 11101110 11101111 11101100 11101101 11101000 11100000 11100100 11000000 10100000 10000000 00000000 01101111 01101110 01101111 11101100 11101101 11101000 11100000 11100100 11000000 11001100 10101000 11001000 01101100 01100000']};
+for(const k in WIND)WIND[k][1]=WIND[k][1].split(' ').map(f=>[...f].map(Number));
+const VALVES=['000','010','100','110','011','101','111'].map(f=>[...f,0].map(Number)),PARTIALS=[2,3,4,5,6,8,9,10,12,15,16].map(h=>Math.round(12*Math.log2(h)));
+/* how many semitones the valves or slide must lower the open tube, whose lowest harmonic is f, to sound n */
+const lower=(n,f,was)=>{let best=0,c=1e9;for(let k=0;k<7;k++)if(PARTIALS.includes(n+k-f)){const w=was==null?k:Math.abs(k-was)+k*.2;if(w<c){c=w;best=k}}return best};
+/* the keys: from, to, then where along it each hand sits, which side it comes from, and the space between fingers */
+const KEYS_AT={Flute:[[20,-140],[-70,-132],[.42,.74],[-1,-1],4.6],Oboe:[[0,-142],[-10,-72],[.4,.74],[-1,1],5],Clarinet:[[1,-138],[16,-76],[.36,.76],[-1,1],5],Bassoon:[[37,-204],[-12,-50],[.52,.82],[-1,1],5.4],Horn:[[-5,-104],[-5,-76],[.5],[-1],5.2],Trumpet:[[-26,-157],[-46,-162],[.5],[1],7]};
+function plan(p){
+ const S=STRINGS[p.kin],W=WIND[p.kin],lo=S?S[0][0]:W?W[0]:{Horn:35,Trumpet:52,Trombone:40}[p.kin]||0,hi=S?S[0][3]+26:W?W[0]+W[1].length-1:{Horn:77,Trumpet:85,Trombone:74}[p.kin]||127,N=[];
+ /* notes struck together: the hand follows the highest */
+ for(const e of ev){if(e.p!=p.i||e.x)continue;let n=Math.round(e.n);while(n<lo)n+=12;while(n>hi)n-=12;const z=N.at(-1);if(z&&e.t-z.t<.025){if(n>z.n)z.n=n;z.e=Math.max(z.e,e.t+e.d)}else N.push({t:e.t,e:e.t+e.d,n,v:e.v,pz:e.pz})}
+ N.forEach((x,i)=>{if(N[i+1])x.e=Math.min(x.e,N[i+1].t)});p.notes=N;p.sticks=null;
+ if(S){const[open,F]=S,span=F.length-1;let P=2,str=1,bow=.3,down=false,last=-9;
+  for(const x of N){let c=1e9,to;
+   open.forEach((o,i)=>{const k=x.n-o;if(k<0||k>26)return;const at=k==0?P:k<P?k:k>P+span?k-span:P,w=Math.abs(at-P)+Math.abs(i-str)*.7+at*.12+(k==0&&x.e-x.t>.6?1.5:0);if(w<c){c=w;to=[i,k,at]}});
+   [x.i,x.k,x.P]=to;x.f=x.k?F[x.k-x.P]:-1;P=x.P;str=x.i;
+   /* the bow turns on every note. After a rest it goes back for a down-bow. Longer and louder notes use more bow */
+   const gap=x.t-last;if(gap>.3){down=true;bow=.12+.3*(1-clamp((x.e-x.t)*.8))}else down=!down;
+   x.b0=bow;const go=clamp((x.e-x.t)*(.35+.5*x.v),.05,.8);x.b1=bow=down?Math.min(.93,bow+go):Math.max(.06,bow-go);last=x.e}}
+ else if(W)N.forEach(x=>x.f=W[1][x.n-lo]);
+ else if(p.kin=='Trumpet')N.forEach(x=>x.f=VALVES[lower(x.n,46)]);
+ else if(p.kin=='Horn')N.forEach(x=>x.f=VALVES[lower(x.n,x.n<56?29:34)]);
+ else if(p.kin=='Trombone'){let k=0;N.forEach(x=>x.k=k=lower(x.n,34,k))}
+ else if(p.kin=='Timpani'){const u=[...new Set(N.map(x=>x.n))].sort((a,b)=>a-b),m=u[u.length>>1];p.sticks=[[],[]];let h=0,was=-9;
+  /* the lower drum is on the player's left. Quick notes alternate hands; otherwise the nearer hand plays */
+  N.forEach(x=>{const d=u.length<2||x.n<m?0:1;h=x.t-was<.4?1-h:d;was=x.t;p.sticks[h].push({...x,d})})}}
+/* the last note begun by time t; -1 before the first */
+const upto=(N,t)=>{let a=0,b=N.length;while(a<b){const m=a+b>>1;N[m].t<=t?a=m+1:b=m}return a-1};
+/* how far along the move from note a to note b is, moving only in the last moments before b */
+const toward=(a,b,t,s)=>b?ease3(1-(b.t-t)/Math.min(s,a?(b.t-a.t)*.6:s)):0;
+/* shoulder to hand through an elbow. Both parts of the arm are the same length; elbows hang down, and look shorter where they point at us */
+function armTo(p,j,[x,y],tips){
+ const[sx,sy]=ARMS[p.id][j],dx=x-sx,dy=y-sy,D=Math.hypot(dx,dy)||1,l=Math.max(38,D/2+.6),h=Math.sqrt(l*l-D*D/4),sg=p.sg[j]??=dx+(j?1:-1)*.6*dy>0?1:-1,E=p.hands[j].children,ex=-sg*dy/D,ey=sg*dx/D+.9,el=Math.hypot(ex,ey)||1,hh=h*.74/el;
+ E[0].setAttribute('d',`M${sx} ${sy}L${(sx+dx/2+ex*hh).toFixed(1)} ${(sy+dy/2+ey*hh).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`);
+ E[2].setAttribute('cx',x.toFixed(1));E[2].setAttribute('cy',y.toFixed(1));
+ const d=tips.map(([a,b,c,e])=>`M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${e.toFixed(1)}`).join('');E[3].setAttribute('d',d);E[4].setAttribute('d',d)}
+const grip=([x,y],dx,dy)=>[-1,0,1].map(k=>[x-k*dy*.5,y+k*dx*.5,x+dx-k*dy*.6,y+dy+k*dx*.6]);
+function hands(p,t){
+ const N=p.notes||[],go=p.go||0,i=upto(N,t),b=N[i+1],a=N[i]||b;
+ if(STRINGS[p.kin])return strings(p,t,a,b,go);
+ if(p.id=='Timpani')return timpani(p,t,go);
+ if(p.id=='Trombone'){ /* each position is a semitone lower, and a little farther out than the last */
+  const k=a?mix(a.k,b?b.k:a.k,toward(a,b,t,.13))*go:0,x=(2**(k/12)-1)/.414*42;p.slide=k;p.tool.setAttribute('transform',`translate(${(-.956*x).toFixed(1)} ${(.292*x).toFixed(1)})`);
+  const h=[-55-.956*x,-107+.292*x];armTo(p,1,h,grip(h,1,-7));return armTo(p,0,[14,-125],grip([14,-125],-3,-7))}
+ const[A,B,at,side,sp]=KEYS_AT[p.kin],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,w=toward(a,b,t,.05);
+ at.forEach((f,j)=>{const nx=-uy*side[j],ny=ux*side[j],cx=mix(A[0],B[0],f),cy=mix(A[1],B[1],f),h=[cx+nx*10,cy+ny*10],arm=p.id=='Trumpet'?1:j;
+  armTo(p,arm,h,(at.length>1?[0,1,2,3]:[0,1,2]).map(k=>{const on=a?mix(a.f[j*4+k],(b||a).f[j*4+k],w):0,up=mix(2.5,mix(5.5,-.5,on),go),q=(k-(at.length>1?1.5:1))*sp;return[h[0]+ux*q*.6,h[1]+uy*q*.6,cx+ux*q+nx*up,cy+uy*q+ny*up]}))});
+ if(p.id=='Horn')armTo(p,1,[-46,-72],grip([-46,-72],6,-3)); /* the right hand stays in the bell */
+ if(p.id=='Trumpet')armTo(p,0,[-33,-133],grip([-33,-133],-4,-6))} /* the left hand holds the trumpet up */
+function strings(p,t,a,b,go){
+ const[X,Y,s,r0,len]=FID[p.id],r=r0*PI/180,c=Math.cos(r),n=sin(r),pt=(x,y)=>[X+x*c-s*y*n,Y+x*n+s*y*c],big=r0<45,F=STRINGS[p.kin][1],stop=k=>-70+84*(1-2**(-k/12)); /* from the nut at -70 to the bridge at 14 */
+ a??={P:2,i:1,k:0,f:-1,t:1e9,e:1e9,b0:.3,b1:.3};
+ /* left hand: slides to its place, then a finger comes down; long notes get vibrato */
+ const w=toward(a,b,t,.14),P=mix(a.P,b?b.P:a.P,w),x=w>.7?b:a,on=x.f>=0&&go>.3&&(x==b||t<a.e+.08),
+  vib=a.k&&t<a.e&&a.e-a.t>.4?clamp((t-a.t-.12)/.25)*(big?2:1.3)*sin(2*PI*5.6*t)*go:0,y0=stop(P+(F.length-1)/2),H=pt(9,y0+vib/s);
+ p.stop=on?x:null;
+ armTo(p,0,H,[0,1,2,3].map(k=>{const down=on&&x.f==k,z=stop(down?x.k:P+F.indexOf(k<0?0:F.includes(k)?k:3)-(F.includes(k)?0:.6)),A=pt(7,y0+(vib+(k-1.5)*2.6)/s),T=pt(down?0:4.5,z+vib*(down?.6:1)/s);return[...A,...T]}));
+ /* right hand: the bow stays square to the string and tilts to change strings; it lifts for rests */
+ const q=b?mix(a.i,b.i,toward(a,b,t,.07)):a.i,gap=b?b.t-a.e:0,v=b&&t>a.e&&gap>.001?clamp((t-a.e)/gap):0,sp=t<a.t?a.b0:t<=a.e?mix(a.b0,a.b1,clamp((t-a.t)/Math.max(.01,a.e-a.t))):b?mix(a.b1,b.b0,ease3(v)):a.b1,
+  lift=Math.max(1-go,gap>.3?sin(PI*v):0),an=r+(big?PI:0)+(big?q-1.5:1.5-q)*.1+lift*(big?-.2:.2),C=pt((q-1.5)*1.3,5),ux=Math.cos(an),uy=sin(an);
+ let h=[C[0]+ux*sp*len,C[1]+uy*sp*len-3*lift],turn_=an+PI;p.bowAt=sp;
+ const z=mix(a.pz?1:0,b?(b.pz?1:0):a.pz?1:0,w); /* plucked: the hand comes to the strings and pulls away on each note */
+ if(z){const g=t>=a.t?7*Math.exp(-(t-a.t)*7)*(1-w):0,k=pt((big?-1:1)*7,-14);h=[mix(h[0],k[0]+ux*g,z),mix(h[1],k[1]+uy*g,z)];turn_+=z*(big?-.9:.9)}
+ p.tool.setAttribute('transform',`translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${(turn_*180/PI).toFixed(1)})`);
+ armTo(p,1,h,[0,1,2].map(k=>{const cx=Math.cos(turn_),cy=sin(turn_),q=k*2.8-1;return[h[0]+cx*q*.6,h[1]+cy*q*.6,h[0]+cx*(q+3),h[1]+cy*(q+3)]}))}
+function timpani(p,t,go){
+ [0,1].forEach(j=>{const N=p.sticks?.[j]||[],i=upto(N,t),a=N[i],b=N[i+1],g=b?b.t-(a?a.t:b.t-9):9,R=Math.min(.42,g*.7),H=Math.min(30,80*g),z=b?1-(b.t-t)/R:-1;
+  let y=a?11*(1-Math.exp(-(t-a.t)*13)):11; /* the stick bounces off, lifts, and falls faster and faster until the note */
+  if(z>0){const y0=y;y=z<.55?mix(y0,Math.max(H,y0),ease3(z/.55)):Math.max(H,y0)*(1-((z-.55)/.45)**2)}
+  const home=j?1:0,drum=mix(a?a.d:home,b?b.d:a?a.d:home,ease3(1-((b?b.t:1e9)-t)/Math.min(.5,g*.9))),o=j?-1:1,tx=mix(32,-32,drum)+o*5,ty=-63,yy=y*go+9*(1-go);
+  const m=[tx,ty-yy],h=[tx+o*17,ty-20-yy*.35];(p.tip??=[])[j]=yy;
+  armTo(p,j,h,grip(h,-o*4,3));const an=Math.atan2(m[1]-h[1],m[0]-h[0]),L=Math.hypot(m[0]-h[0],m[1]-h[1]);
+  p.hands[j].children[1].setAttribute('transform',`translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${(an*180/PI).toFixed(1)}) scale(${(L/26).toFixed(3)} 1)`)})}
 let tall,VB,box,CS,C0; /* CS, C0: the conductor's size and place */
 function scene(){
  tall=innerWidth<700;VB=tall?[0,-30,600,1125]:[0,-60,1440,820];box=[...VB];
@@ -601,14 +697,14 @@ function scene(){
  const order=[...PL].sort((a,b)=>(tall?a.t[1]-b.t[1]:a.w[1]-b.w[1]));
  const s=tall?.76:1,c=tall?[300,1035]:[720,692];CS=tall?1.08:1.3;C0=c;
  $('#pit').setAttribute('class',tall?'tall':'');$('#pit').setAttribute('viewBox',VB.join(' '));
- conduct.key=null;$('#pit').innerHTML=floor+`<g id="cues">${PL.map(()=>'<path d=""/>').join('')}</g>`+order.map(p=>{const[x,y]=tall?p.t:p.w;return`<g class="pl" data-i="${p.i}" tabindex="0" role="button" aria-label="${p.id}: ask the conductor to pay attention to them" transform="translate(${x} ${y})"><title>${p.id} wants ${SOUL[p.id].want}</title><path class="beam" d="M-12 ${tall?-250:-330}H12L${tall?60:78} 0Q0 ${tall?24:30} ${tall?-60:-78} 0z" fill="url(#gL)"/><ellipse class="spot" rx="${tall?62:80}" ry="${tall?16:21}"/><ellipse rx="${tall?38:48}" ry="${tall?9:12}" fill="url(#gS)"/><g transform="scale(${s})"><g transform="scale(${LOOK[p.id].size.join(' ')})">${chair(p.id)}<g class="all">${legs(LOOK[p.id].legs)}<g class="bob">${dress(p)}</g></g></g>${stand(STANDS[p.id],p.id=='Timpani'?14:0)}</g></g>`}).join('')
+ conduct.key=null;$('#pit').innerHTML=floor+`<g id="cues">${PL.map(()=>'<path d=""/>').join('')}</g>`+order.map(p=>{const[x,y]=tall?p.t:p.w;return`<g class="pl" data-i="${p.i}" tabindex="0" role="button" aria-label="${p.id}: ask the conductor to pay attention to them" transform="translate(${x} ${y})"><title>${p.id} wants ${SOUL[p.id].want}</title><path class="beam" d="M-12 ${tall?-250:-330}H12L${tall?60:78} 0Q0 ${tall?24:30} ${tall?-60:-78} 0z" fill="url(#gL)"/><ellipse class="spot" rx="${tall?62:80}" ry="${tall?16:21}"/><ellipse rx="${tall?38:48}" ry="${tall?9:12}" fill="url(#gS)"/><g transform="scale(${s})"><g transform="scale(${LOOK[p.id].size.join(' ')})">${chair(p.id)}<g class="all">${legs(LOOK[p.id].legs)}<g class="bob">${dress(p)}</g></g></g>${stand(STANDS[p.id],LOW[p.id]||0)}</g></g>`}).join('')
  +`<g class="pl" data-i="c" tabindex="0" role="button" aria-label="Conductor: change the tempo" transform="translate(${c})"><ellipse rx="${46*CS}" ry="${10*CS}" fill="url(#gS)"/><g transform="scale(${CS})"><g id="turn"><path d="M-12 -52L-17 -6M12 -52L17 -6" stroke="#1d1d21" stroke-width="11" stroke-linecap="round"/><path d="M-13 -4h-19q1 -9 13 -9zM13 -4h19q-1 -9 -13 -9z" fill="#0b0b0c"/><g id="lean">
 <path d="M-20 -119Q0 -126 20 -119Q27 -92 25 -70Q33 -44 45 -18Q27 -22 12 -46L0 -62L-12 -46Q-27 -22 -45 -18Q-33 -44 -25 -70Q-27 -92 -20 -119z" fill="url(#gK)" stroke="#0b0b0c"/><path d="M-10 -121L-12 -66L0 -58L12 -66L10 -121z" fill="#fffaf0"/><path d="M-13 -80h26l-1 15l-12 8l-12 -8z" fill="#c1272d"/><path d="M-20 -119L-8 -84L-15 -92L-24 -97zM20 -119L8 -84L15 -92L24 -97z" fill="#3a3a41"/><path d="M0 -116l-11 -6v12zM0 -116l11 -6v12z" fill="#c1272d"/><circle cx="17" cy="-101" r="4.500" fill="#e4573d"/><circle cx="17" cy="-101" r="1.800" fill="#ffd96b"/>${dots('#f4b223',[0,-104,1.8],[0,-94,1.8])}
 <g id="chead"><g id="mane"><path d="M-22 -138Q-42 -142 -41 -160Q-46 -178 -28 -182Q-20 -200 -2 -190Q12 -204 24 -188Q42 -188 38 -168Q48 -152 23 -138Q30 -160 14 -168Q-6 -176 -18 -164Q-26 -154 -22 -138z" fill="#ece8df" stroke="#8d887d" stroke-width="1.500"/><path d="M-32 -152Q-36 -168 -22 -176M30 -150Q38 -166 24 -178M-6 -182Q4 -190 14 -182" stroke="#b5afa2" stroke-width="2" fill="none"/></g><ellipse cy="-146" rx="23" ry="25" fill="url(#gW)" stroke="#8d887d" stroke-width="2"/>${cheeks(4.5,15,-138)}<path d="M-22 -160Q-12 -178 4 -172Q18 -174 22 -158Q8 -168 -4 -165Q-14 -166 -22 -160z" fill="#ece8df"/>
 <g id="face"><g fill="#fff" stroke="#1a1a1a" stroke-width="1.300"><ellipse class="ce" cx="-9" cy="-149" rx="6" ry="5"/><ellipse class="ce" cx="9" cy="-149" rx="6" ry="5"/></g><g id="pup"><circle cx="-9" cy="-149" r="2.600"/><circle cx="9" cy="-149" r="2.600"/></g><path id="brow" stroke="#5a554c" stroke-width="4" stroke-linecap="round" fill="none"/><path id="cm" stroke="#1a1a1a" stroke-width="2.500" stroke-linecap="round" fill="#7a1512"/></g></g>
 <g id="la"><path d="" fill="none" stroke="#2b2b30" stroke-width="11" stroke-linecap="round"/><g id="hand"><path d="M-6 9h12v6h-12z" fill="#fffaf0"/><g class="h point"><path d="M2 0V-19" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round"/><path d="M2 0V-19" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></g><g class="h open"><path d="M-6 -2L-11 -15M-2 -4L-4 -19M2 -4L4 -19M6 -2L11 -14M-6 4L-15 -2" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><path d="M-6 -2L-11 -15M-2 -4L-4 -19M2 -4L4 -19M6 -2L11 -14M-6 4L-15 -2" stroke="#fff" stroke-width="3.800" stroke-linecap="round"/></g><circle r="8.500" fill="url(#gW)" stroke="#1a1a1a" stroke-width="1.500"/><path class="h fist" d="M-5 -4v5M-1.500 -5v5M2 -5v5M5.500 -4v5" stroke="#1a1a1a" stroke-width="1.300"/></g></g>
 <g id="ra"><path d="" fill="none" stroke="#2b2b30" stroke-width="11" stroke-linecap="round"/><path d="" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle r="7.500" fill="url(#gW)" stroke="#1a1a1a" stroke-width="1.500"/><circle r="8" fill="#ffe28a" opacity=".6"/></g></g></g></g><path id="trail" fill="none" stroke="${R}" stroke-width="2.5"/><text class="nm" y="${tall?24:30}">Conductor</text><text class="st" y="${tall?44:50}"></text></g>${PL.map(p=>{const[x,y]=tall?p.t:p.w;return`<g class="lb" transform="translate(${x} ${y})"><text class="nm" y="${tall?34:40}">${p.id}</text><text class="st" y="${tall?53:59}"></text></g>`}).join('')}<g id="bub"><rect rx="12"/><path/><text class="to"></text><text class="q"></text><text class="q"></text></g>`;
- PL.forEach(p=>{p.el=$(`.pl[data-i="${p.i}"]`);['all','bob','head'].forEach(k=>p[k]=p.el.querySelector('.'+k));p.tool=p.el.querySelector('.move');p.hands=[...p.el.querySelectorAll('.hand')];p.saying='';p.lb=document.querySelectorAll('.lb')[p.i];p.st=p.lb.querySelector('.st')});if(cur)labels()}
+ PL.forEach(p=>{p.el=$(`.pl[data-i="${p.i}"]`);['all','bob','head'].forEach(k=>p[k]=p.el.querySelector('.'+k));p.tool=p.el.querySelector('.move');p.hands=[...p.el.querySelectorAll('.hand')];p.saying='';p.sg=[];p.lb=document.querySelectorAll('.lb')[p.i];p.st=p.lb.querySelector('.st');hands(p,now())});if(cur)labels()}
 const names=a=>a.length>3?a.length+' players':a.map((j,i)=>(i?i==a.length-1?' and ':', ':'')+'the '+PL[j].name).join('');
 function labels(){if(!cast.length||!PL[0].el)return;const k=where(now()).k;
  PL.forEach((p,j)=>{p.inn=cast[k][j];p.front=p.inn&&lead[k]==j&&playing;p.el.classList.toggle('lead',p.front)})}
@@ -665,7 +761,7 @@ const sk=e=>{const b=$('#wave').getBoundingClientRect(),f=(e.clientX-b.left)/b.w
  const i=Math.max(0,Math.min(RN-1,Math.floor(f*RN))),v=Math.max(0,Math.min(1,(b.bottom-e.clientY)/b.height)),from=lastI??[i,v],n=Math.max(1,Math.abs(i-from[0]));
  for(let z=0;z<=n;z++)ramp[Math.round(from[0]+(i-from[0])*z/n)]=from[1]+(v-from[1])*z/n;lastI=[i,v];mine();wave();later()};
 const mine=()=>{if(shape){shape='';presets()}};
-function presets(){const L=[['Steady, 0'],...ARCS[cur.id]];$('#shapes').innerHTML=L.map(a=>`<button aria-pressed="${a[0]==shape}">${a[0]}</button>`).join('');
+function presets(){const L=[['Steady, 0'],['Bare melody, −5',[0,0],[1,0]],...ARCS[cur.id]];$('#shapes').innerHTML=L.map(a=>`<button aria-pressed="${a[0]==shape}">${a[0]}</button>`).join('');
  [...$('#shapes').children].forEach((b,i)=>b.onclick=()=>{const[name,...pts]=L[i];shape=name;ramp=!i?flat():pts.length?through(pts):own(cur);presets();wave();later()})}
 $('#wave').onpointerdown=e=>{lastI=null;$('#wave').setPointerCapture(e.pointerId);sk(e)};$('#wave').onpointermove=e=>{if(e.buttons)sk(e)};
 $('#wave').onkeydown=e=>{const u={ArrowUp:.1,ArrowDown:-.1}[e.key];if(u){e.preventDefault();mine();const c=frac(now())*(RN-1);ramp=ramp.map((v,i)=>Math.max(0,Math.min(1,v+u*Math.max(0,1-Math.abs(i-c)/12))));wave();later()}};
