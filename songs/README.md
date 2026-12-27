@@ -2,6 +2,11 @@
 
 Each file holds one part per player, converted from free scores. Every piece runs to the end of its score or movement; `bumblebee.js` is our own shorter form. The players' embellishments are added in the browser.
 
+The arrangements for fifteen players were made by an AI, Claude, as rules in `tools/songs.py`. No human arranger was involved. The second viola, cello, and flute play:
+
+- **Fifth and Seventh:** the second violin part (viola), the lower cello and bassoon notes (cello), and the lower flute notes (flute, which also covers second violin in the Fifth).
+- **Other pieces:** inner lines, doubled lines, or simple harmony we added.
+
 | File | Source | License | What we changed |
 |---|---|---|---|
 | `grieg.js` | [Mutopia: Dans l'antre du roi de la montagne](https://www.mutopiaproject.org/ftp/GriegE/O46/Dans_l_antre_du_roi_de_la_montagne/) | CC0 | Piano score, orchestrated |
@@ -12,5 +17,5 @@ Each file holds one part per player, converted from free scores. Every piece run
 | `gymnopedie.js` | [Mutopia: Gymnopédie No. 1](https://www.mutopiaproject.org/ftp/SatieE/gymnopedie_1/) | CC0 | Piano score, orchestrated |
 | `nachtmusik.js` | [Mutopia: Eine kleine Nachtmusik, 1st movement](https://www.mutopiaproject.org/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/) | CC0 | String parts; winds and brass added |
 | `air.js` | [Mutopia: Air, BWV 1068](https://www.mutopiaproject.org/ftp/BachJS/BWV1068/bach-air/), typeset by jeff covey | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | String parts; winds and brass added |
-| `bumblebee.js` | Melody entered by hand | Public domain melody | Accompaniment and form are ours |
+| `bumblebee.js` | Melody entered by hand | Public domain melody | Accompaniment and form are Claude's |
 | `seventh.js` | [Mutopia: Symphony No. 7, 2nd movement](https://www.mutopiaproject.org/ftp/BeethovenLv/O92/Symphony7_2/) | CC0 | Full score; trombone plays second violin |
