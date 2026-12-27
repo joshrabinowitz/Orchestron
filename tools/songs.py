@@ -1,4 +1,4 @@
-"""Build songs/*.js: download the free scores, then give each of the sixteen players and the singer a part.
+"""Build songs/*.js: download the free scores, then give each of the sixteen players, the first baritone, and the soprano a part.
 
 Run: python3 tools/songs.py [output folder, default songs/]
 
@@ -50,7 +50,7 @@ def roots(voices,L,w):
         best=max(((h[r]*1.2+max(h[(r+q)%12]*1.0 for q in[t])+h[(r+7)%12]*.8+h[(r+10)%12]*.3+(.35*sum(h) if r==low%12 else 0),r,t) for r in range(12) for t in(3,4)))
         last=(best[1],best[2]);out.append(last)
     return out
-# The singer, written by hand: he sings only in the slow, lyrical pieces, at chosen moments: long quiet notes
+# The first baritone, written by hand: he sings only in the slow, lyrical pieces, at chosen moments: long quiet notes
 # under other players and a few phrases of the tune. 'beat note length', or (player or 'tune', from, to, semitones to move)
 VOX={'air':['52 A3 1, 53 B3 2, 55 C#4 1, 56 A#3 1, 57 B3 3, 72 A3 1, 73 G3 1, 74 F#3 2.5'],
  'moonlight':['147 C#3 1, 148 C3 2, 150 D#3 1, 151 C#3 1, 152 C3 2, 154 D3 1, 155 C#3 1, 156 C3 2.5, 192 G#3 4, 196 A3 2, 198 G#3 5, 272 C#3 5'],

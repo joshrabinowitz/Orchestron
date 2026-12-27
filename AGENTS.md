@@ -71,6 +71,8 @@ diverging from it.
   `index.html`, or browsers may pair old songs with the new page and break
 - Rebuild the recordings (Mac only): `python3 tools/sounds.py`. The files change
   slightly on every run because they contain timestamps.
+- The scripts keep downloads in `tools/cache/`, which isn't in git. In a worktree, link the main folder's copy there first, and
+  remove the link before committing.
 - Deploy: push to `main`. GitHub Pages publishes it within a few minutes.
 - Check changes at desktop and phone widths, and play at least one piece.
 

@@ -121,7 +121,7 @@ def parts():
      'Timpani':[(3*b-3,d,n) for b,d,n in((57,1,43),(59,3,50),(60,3,50),(65,1,43),(69,1,43),(72,2,50),(73,1,43),(79,2,50),(82,2,43),(85,2,50),(86,2,43))],
      'Celesta':chime(20,'G5 B5 D6 G6 D6 B5')+chime(36,'G5 B5 D6 G6 D6 B5')+up(T((61,64)),12)+up(T((87,88)),12)+chime(91,'G5 B5 D6 G6 D6 B5')+chime(95,'G5 B5 D6 G6 B6 D7')}
     return {k:sorted(v) for k,v in out.items()},[(t,d,n) for t,d,v,b in V for n in(*v,b)]
-# the singer's long notes: 'beat note length', as in songs.py
+# the first baritone's long notes: 'beat note length', as in songs.py
 SING=['180 E4 3, 183 D4 3, 186 D#4 3, 189 D4 3, 237 D#4 3, 240 C4 3, 243 D4 3, 258 D4 3, 261 D#4 3, 264 D4 3, 267 D#4 3, 270 D4 3, 273 E4 3, 276 D4 6, 282 B3 6']
 # the soprano's
 HIGH='180 C5 3, 183 B4 3, 186 C5 3, 189 A4 3, 237 G4 3, 240 A4 3, 243 B4 3, 270 B4 3, 273 C5 3, 276 B4 3, 279 A4 3, 282 G4 6'
