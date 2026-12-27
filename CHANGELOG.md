@@ -3,6 +3,12 @@
 What changed in each version of [Orrrchestra](https://joshrabinowitz.github.io/Orchestron/), newest first.
 Versions before 0.2.7 were filled in later, from the commit history.
 
+## Unreleased
+
+- The musicians and the conductor change their expressions: happy, dreamy, curious, amazed, laughing, winking. Nobody looks sad, grumpy, or angry.
+- With several leads, someone always plays the whole tune.
+- Choosing the same conductor again, or moving along the piece, keeps you there when a piece ends.
+
 ## 0.2.9 (2026-12-27)
 
 - When a piece ends, the conductor bows and walks off, and the next conductor walks on and starts the next piece in the list.

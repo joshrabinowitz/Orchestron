@@ -28,6 +28,7 @@ in the user's chat with a friend.
   note), and it is always clear who they are talking to. By
   default they are very traditional: the written notes, well emphasized and impeccably
   timed. With a style on, their requests change notes and style more than volume.
+- The musicians and the conductor go through changes of facial expression, but never look sad, grumpy, or angry.
 - Each player has a personality, a motivation, and a current mood, even at rest. They
   never all sway together. When not playing they mostly just sit, with a small personal
   gesture now and then.

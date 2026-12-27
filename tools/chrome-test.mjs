@@ -29,7 +29,7 @@ const dir = mkdtempSync('/tmp/headless-chrome.');
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir,
   '--no-first-run', '--mute-audio', '--autoplay-policy=no-user-gesture-required', '--window-size=1300,1000', 'about:blank'], {stdio: 'ignore'});
 const gone = new Promise(r => chrome.on('exit', r));
-process.on('exit', () => { chrome.kill('SIGKILL'); rmSync(`${SLOTS}/${slot}`, {recursive: true, force: true}) });
+process.on('exit', () => { chrome.kill('SIGKILL'); rmSync(`${SLOTS}/${slot}`, {recursive: true, force: true}); try { rmSync(dir, {recursive: true, force: true, maxRetries: 5}) } catch {} });
 for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(1));
 setTimeout(() => { console.log(`STOPPED after ${SECONDS} seconds`); process.exit(1) }, SECONDS * 1000);
 
