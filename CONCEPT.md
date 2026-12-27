@@ -88,6 +88,15 @@ This file holds the idea and the user's current decisions. Past versions: `CHANG
   little violin.
 - **Für Elise, Eine kleine Nachtmusik, and the Sugar Plum Fairy:** unhurried by default.
 
+## To decide: how the Vocal conductor follows the voice rule
+
+Vocal has the baritone sing on a fixed pattern, so he also sings notes that may not be especially ear-pleasing. The options:
+
+1. **By fit (Claude recommends):** the page picks long notes that blend with the chord, sit in his warm range, and don't clash with
+   the tune. He sings less, but still in every piece.
+2. **By hand:** his notes are picked for each piece, with the user listening to each one. The most control, and the most work.
+3. **An exception:** Vocal stays as it is.
+
 ## Not built yet
 
 - Rehearsals, arguments, and wrong notes. Players don't listen to each other or change between performances.
