@@ -3,14 +3,32 @@
 What changed in each version of [Orrrchestra](https://joshrabinowitz.github.io/Orchestron/), newest first.
 Versions before 0.2.7 were filled in later, from the commit history.
 
-## Unreleased
+## 0.2.12 (2026-12-27)
 
 - A new piece, *Evening Waltz*, composed for this orchestra by an AI, `ant:opus-5.6:~low`.
+
+## 0.2.11 (2026-12-27)
+
+- New seats for everyone: strings and the singer in front, woodwinds behind them, brass along the back. The sound moves with them.
+- A progress bar shows when the recorded instruments are still loading.
+- Links to the page show a description and a picture.
+
+## 0.2.10 (2026-12-27)
+
+- A new bassoon player: a sleepy bear in striped pajamas and a nightcap, who wants five more minutes. The jester is gone.
+- The players' captions are more cheerful.
+- The musicians and the conductor change their expressions: happy, dreamy, curious, amazed, laughing, winking. Nobody looks sad, grumpy, or angry.
+- With several leads, someone always plays the whole tune.
+- Choosing the same conductor again, or moving along the piece, keeps you there when a piece ends.
+
+## 0.2.9 (2026-12-27)
+
 - When a piece ends, the conductor bows and walks off, and the next conductor walks on and starts the next piece in the list.
   Press pause to stay where you are.
 - The applause is gone.
 - The soprano is gone. The baritone is now the only singer.
-- He only sings long, held, single notes. With Vocal, these float around the tune, which the instruments now carry.
+- He only sings long, held, single notes. With Vocal, these float around the tune, which the instruments now
+  carry, and he rests every other phrase except at the peaks.
 - When a player who shares the tune sits out, someone takes all of the missing part.
 - Several players can lead at once. All are favored, and each has their own line.
 - At intensity -5, a lead you choose plays the melody.

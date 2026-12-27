@@ -1,4 +1,4 @@
-/* Runs one check of the page in headless Chrome, and always closes it. Why: CHROME-OVERLOAD.md
+/* Runs one check of the page in headless Chrome, and always closes it. Why: docs/chrome-testing.md
    node tools/chrome-test.mjs <index.html or URL> <check.mjs> [--still]
    The check exports: default async ({ev, send, sleep, errs}) => {...}; ev runs JavaScript in the page.
    --still: don't animate the page. Use it for any check that doesn't look at the drawing. */
@@ -13,6 +13,7 @@ const [page, check] = process.argv.slice(2), sleep = ms => new Promise(r => setT
 const running = () => execSync('ps -axo command').toString().split('\n').filter(l => /Google Chrome.*--headless/.test(l) && l.startsWith('/') && !l.includes('--type=')).length;
 
 /* take a slot, or wait up to a minute for one; every session on this Mac shares them */
+if (/^https?:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[|[^/]*\.local\b)/i.test(page)) { console.log('REFUSED: no local network addresses. Open the file, or the published page.'); process.exit(2) }
 let slot;
 const take = () => {
   if (running() >= MOST || loadavg()[0] > cpus().length * 2) return;
@@ -27,9 +28,11 @@ if (slot == null) { console.log('BUSY: too many test Chromes, or the Mac is over
 
 const dir = mkdtempSync('/tmp/headless-chrome.');
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir,
-  '--no-first-run', '--mute-audio', '--autoplay-policy=no-user-gesture-required', '--window-size=1300,1000', 'about:blank'], {stdio: 'ignore'});
+  '--no-first-run', '--mute-audio', '--disable-background-networking', '--disable-component-update',
+  '--disable-features=MediaRouter,DialMediaRouteProvider,GlobalMediaControls,WebRtcHideLocalIpsWithMdns', /* never look for devices on the local network */
+  '--autoplay-policy=no-user-gesture-required', '--window-size=1300,1000', 'about:blank'], {stdio: 'ignore'});
 const gone = new Promise(r => chrome.on('exit', r));
-process.on('exit', () => { chrome.kill('SIGKILL'); rmSync(`${SLOTS}/${slot}`, {recursive: true, force: true}) });
+process.on('exit', () => { chrome.kill('SIGKILL'); rmSync(`${SLOTS}/${slot}`, {recursive: true, force: true}); try { rmSync(dir, {recursive: true, force: true, maxRetries: 5}) } catch {} });
 for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(1));
 setTimeout(() => { console.log(`STOPPED after ${SECONDS} seconds`); process.exit(1) }, SECONDS * 1000);
 
