@@ -5,6 +5,7 @@ Versions before 0.2.7 were filled in later, from the commit history.
 
 ## Unreleased
 
+- A new piece, *Evening Waltz*, composed for this orchestra by an AI, `ant:opus-5.6:~low`.
 - When a piece ends, the conductor bows and walks off, and the next conductor walks on and starts the next piece in the list.
   Press pause to stay where you are.
 - The applause is gone.

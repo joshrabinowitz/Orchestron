@@ -1,6 +1,6 @@
 # Songs
 
-Each file holds one part per player, converted from free scores. Every piece runs to the end of its score or movement; `bumblebee.js` is our own shorter form. The players' embellishments are added in the browser.
+Each file holds one part per player, converted from free scores, except `evening.js`, an original piece. Every piece runs to the end of its score or movement; `bumblebee.js` is our own shorter form. The players' embellishments are added in the browser.
 
 The arrangements for sixteen players were made by an AI, Claude, as rules in `tools/songs.py`. No human arranger was involved. The second viola, cello, and flute play:
 
@@ -23,4 +23,5 @@ The celesta leads `sugarplum.js`, as Tchaikovsky wrote it. Its few notes in `eli
 | `air.js` | [Mutopia: Air, BWV 1068](https://www.mutopiaproject.org/ftp/BachJS/BWV1068/bach-air/), typeset by jeff covey | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | String parts; winds and brass added |
 | `bumblebee.js` | Melody entered by hand | Public domain melody | Accompaniment and form are Claude's |
 | `sugarplum.js` | [Piano four hands arrangement by E. Langer](https://archive.org/details/suiteforfullorch00tcha) (New York: G. Schirmer, 1918), entered by hand in `tools/sugarplum.py` | Public domain | Orchestrated by Claude, not from Tchaikovsky's full score |
+| `evening.js` | Composed for this orchestra in `tools/evening.py` | Original, by an AI, `ant:opus-5.6:~low`, 2026 | Not based on any score |
 | `seventh.js` | [Mutopia: Symphony No. 7, 2nd movement](https://www.mutopiaproject.org/ftp/BeethovenLv/O92/Symphony7_2/) | CC0 | Full score; trombone plays second violin |

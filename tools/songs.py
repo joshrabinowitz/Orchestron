@@ -56,6 +56,7 @@ VOX={'air':['52 A3 1, 53 B3 2, 55 C#4 1, 56 A#3 1, 57 B3 3, 72 A3 1, 73 G3 1, 74
  'moonlight':['147 C#3 1, 148 C3 2, 150 D#3 1, 151 C#3 1, 152 C3 2, 154 D3 1, 155 C#3 1, 156 C3 2.5, 192 G#3 4, 196 A3 2, 198 G#3 5, 272 C#3 5'],
  'gymnopedie':['36 B3 3, 39 A3 3, 42 B3 3, 45 A3 3, 117 B3 3, 120 A3 3, 123 G#3 3, 126 E3 3, 129 A3 3, 138 A3 5'],
  'seventh':[('Viola', 68, 99, 0), '207 D3 2, 209 C#3 1, 210 B2 1, 211 C#3 1, 212 D3 1, 213 E3 1, 214 F#3 1, 215 G#3 1, 216 B3 1, 217 A3 1.5, 447 E4 2, 449 C#4 1, 450 A3 1, 451 C#4 1, 452 C#4 1, 453 B3 2, 455 A3 1, 456 G#3 1, 457 A3 1, 458 B3 1, 459 C#4 1, 460 D4 1, 461 E4 1, 462 D4 1, 463 C#4 1.5']}
+import evening;VOX['evening']=evening.SING
 def sung(lines,lo,hi,tune,P,u):
     o={}
     for x in lines:
@@ -207,3 +208,7 @@ song(10,'sugarplum','Dance of the Sugar Plum Fairy','Pyotr Ilyich Tchaikovsky, 1
  {'Celesta':(bars(ur,*TUNE)+bars(ul,*TUNE)+cad,0,0),'Flute':(top(up),0,0),'Flute 2':(rest(up)+top(bars(ur,(5,20),(37,52))),1.2,0),'Clarinet':(top(dn)+[x for x in run if x not in deep],0,0),'Oboe':(answers+rest(rest(dn)),0,0),'Bassoon':(deep+rest(dn),0,0),
   'Violin':(top(ch),0,0),'Viola':(top(rest(ch)),0,0),'Viola 2':(rest(rest(ch))+trip,0,0),'Cello':(top(lb),0,0),'Cello 2':(rest(lb)+[x for x in lowB if x[2]==47],0,0),'Bass':([x for x in top(lb,False) if x[2]<56]+[x for x in lowB if x[2]==35],0,0),'Horn':(held,0,0)},
  [ur,ul,lr,ll],1,cover(top([x for x in ur if x not in up]+up+dn+answers),ch,8))
+# 12 Evening Waltz: composed for this orchestra, see evening.py
+p,harm=evening.parts()
+song(11,'evening','Evening Waltz','ant:opus-5.6:~low, 2026','Begins at dusk','Ends with the lamps lit',.72,1.05,3,12,288,7,0,1,[(12,.25),(36,.4,.7),(60,.45,.6),(84,.5,.7),(108,.6,.6),(132,.4),(156,.6,.8),(180,.85,.85),(192,.4,0),(216,.85),(246,1,.95),(258,.6,0),(288,.3,.2)],'An original piece, composed for these players by an AI, ant:opus-5.6:~low, in tools/evening.py.',
+ {k:(v,{'Trumpet':5,'Trombone':4,'Flute 2':1.5}.get(k,0),0) for k,v in p.items()},[harm],1,evening.TUNE)

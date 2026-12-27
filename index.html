@@ -114,7 +114,7 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 <section id="style"><div class="sh"><h2>Change the style</h2><p>Slide while it plays, and mix as many as you like. “Set all to zero” brings everyone back to the written notes.</p></div>
 <div class="acts"><button id="dice">Surprise me</button><button id="zero">Set all to zero</button><button id="real" aria-pressed="true">Sound: recorded</button><small id="realnote"></small></div>
 <div class="sls" id="sty"></div><h3 class="rh">Around the world</h3><div class="sls" id="reg"></div></section>
-<footer>The players start from the written notes. Move a slider and they rearrange their part by rule, not from a script. The music is by <span class="cmp"></span>, arranged for these players by an AI, Claude. The scores are free editions from the <a href="https://www.mutopiaproject.org/">Mutopia Project</a>, except <i>Flight of the Bumblebee</i>, whose melody was entered by hand and whose accompaniment is Claude’s, and the <i>Sugar Plum Fairy</i>, entered by hand from a 1918 piano edition (<a href="https://github.com/joshrabinowitz/Orchestron/blob/main/songs/README.md">sources and licenses</a>). The singer’s wordless part is also Claude’s; his voice is from <a href="https://doi.org/10.5281/zenodo.1193957">VocalSet</a> by Wilkins, Seetharaman, Wahl, and Pardo (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited). Each world slider borrows a few traits from a large and varied region; it is a sketch, not the real tradition.</footer>
+<footer>The players start from the written notes. Move a slider and they rearrange their part by rule, not from a script. The music is by <span class="cmp"></span>, arranged for these players by an AI, Claude. The scores are free editions from the <a href="https://www.mutopiaproject.org/">Mutopia Project</a>, except <i>Flight of the Bumblebee</i>, whose melody was entered by hand and whose accompaniment is Claude’s, and the <i>Sugar Plum Fairy</i>, entered by hand from a 1918 piano edition, and <i>Evening Waltz</i>, composed for this orchestra by an AI, ant:opus-5.6:~low (<a href="https://github.com/joshrabinowitz/Orchestron/blob/main/songs/README.md">sources and licenses</a>). The singer’s wordless part is also Claude’s; his voice is from <a href="https://doi.org/10.5281/zenodo.1193957">VocalSet</a> by Wilkins, Seetharaman, Wahl, and Pardo (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited). Each world slider borrows a few traits from a large and varied region; it is a sketch, not the real tradition.</footer>
 </main>
 <!-- raise v whenever the song files change, so browsers do not mix old songs with a new page -->
 <script src="songs/grieg.js?v=5"></script>
@@ -127,6 +127,7 @@ footer a{color:inherit}footer{color:var(--grey);padding-top:22px;padding-bottom:
 <script src="songs/air.js?v=7"></script>
 <script src="songs/bumblebee.js?v=6"></script>
 <script src="songs/seventh.js?v=7"></script>
+<script src="songs/evening.js?v=1"></script>
 <script src="songs/sugarplum.js?v=3"></script>
 <script>
 const $=s=>document.querySelector(s),R='#d4351c',B='#1e5c9b',O='#c98200',G='#2e7d57',K='#1a1a1a',Y='#f4b223',W='#fff';
@@ -297,6 +298,7 @@ nachtmusik:[['Grand entrances'],['Garden party',[0,.5],[.15,.3],[.3,.55],[.5,.3]
 air:[['One long breath'],['Sunrise',[0,.05],[.7,.75],[1,.85]],['Candlelight',[0,.45],[.6,.3],[1,.03]]],
 bumblebee:[['One bee, then the hive'],['Fly-by',[0,.05],[.5,1],[1,.05]],['Angrier and angrier',[0,.2],[.3,.5],[.33,.3],[.65,.75],[.68,.5],[1,1]]],
 seventh:[['The procession arrives'],['Passing by',[0,.05],[.5,.9],[1,.05]],['Slow march',[0,.1],[1,.9]]],
+evening:[['Dusk to lamplight'],['Two dances',[0,.15],[.3,.5],[.42,.2],[.85,.8],[1,.2]],['Last light',[0,.6],[.5,.35],[1,.05]]],
 sugarplum:[['Tiptoe'],['Music box',[0,.3],[.5,.45],[1,.15]],['Sugar rush',[0,.3],[.38,.6],[.6,1],[.75,.7],[1,1]]]};
 const flat=()=>Array(RN).fill(BASE);let shape='Steady, 0',score=flat(); /* score: the piece's own arc, which the conductor follows */
 const through=pts=>flat().map((_,i)=>{const x=i/(RN-1),b=Math.max(1,pts.findIndex(p=>x<=p[0])),[p,q]=[pts[b-1],pts[b]];return p[1]+(q[1]-p[1])*(1-Math.cos(Math.PI*(x-p[0])/(q[0]-p[0])))/2});

@@ -1,6 +1,6 @@
 # Orrrchestra
 
-An art piece: sixteen AI players, a singer, and a conductor you choose perform eleven classical pieces in your browser.
+An art piece: sixteen AI players, a singer, and a conductor you choose perform eleven classical pieces, and one written for them, in your browser.
 
 **See and hear it:** [joshrabinowitz.github.io/Orchestron](https://joshrabinowitz.github.io/Orchestron/)
 
@@ -19,7 +19,7 @@ The players start by playing what is written. Move a style slider and they chang
 - **Room:** move the players to a studio, chamber room, recital hall, concert hall, cathedral, or outdoors. Set the echo, your seat, and the tone, or add an old-record sound.
 - **Style:** mix in jazz, swing, avant-garde, or rhythms and scales from twelve world regions.
 - **Zoom:** see the whole pit or one player.
-- **Pieces:** choose from eleven at the top of the page, from Bach to Rimsky-Korsakov, oldest first.
+- **Pieces:** choose from twelve at the top of the page, oldest first, from Bach to a new waltz by an AI, `ant:opus-5.6:~low`.
 
 ## How it works
 

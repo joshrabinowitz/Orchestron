@@ -73,6 +73,9 @@ in the user's chat with a friend.
 - Toccata: straight time, with swing saved for a few key moments. Less is more.
 - Gymnopédie: opens the page; woodwinds play slightly ahead of the beat.
 - Sugar Plum Fairy: celesta alone on the tune, over plucked strings; woodwinds take the middle.
+- Evening Waltz: the one original, composed by an AI because the user asked for an ear-pleasing classical piece.
+  The user chose its credit: the slug, `ant:opus-5.6:~low`.
+  The flute has the tune first, the cello has the dark middle, and everyone returns together.
 - Bumblebee: mellow; starts with one or two players and builds in number and speed, led
   by woodwinds and low strings, with little violin.
 
